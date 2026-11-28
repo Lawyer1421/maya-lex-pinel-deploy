@@ -294,3 +294,63 @@ Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director M
 - **Estado esperado tras el paso 3:** 92,381 filas, 13,149 visibles y 8,177 V5.
 
 **Conclusión:** staging coincide en todo con el paquete firmado y con el ensayo de §5. Producción (pasos 0–3) puede ejecutarse **cuando el CLO lo autorice expresamente**. El paso 99 sigue sin autorizar.
+
+## 10. Constancia de ejecución y auditoría en producción
+
+**Ejecución.**
+- El CLO autorizó y ejecutó `out/ola15-lgm/ejecutar_prod.ps1` (`thgrhueckkjdutjvcufp`, pasos 0–3) el 2026-11-28, desde la rama `feat/fase2-ola15-lgm-paquete-d5-d8`.
+- Terminó con `OK: pasos completados.`
+- El paso 99 (reversión) no se ejecutó y **sigue sin autorizar**.
+
+**Auditoría.** La hizo Claude Code el 2026-11-28, solo con consultas `begin transaction read only` … `rollback`; no escribió nada.
+
+**10.1 Conteos globales**, frente al estado previo de §9.3:
+
+| | Antes | Después | Esperado |
+|---|---|---|---|
+| Filas | 92,294 | **92,381** | 92,381 |
+| Visibles | 13,062 | **13,149** | 13,149 |
+| V5 | 8,090 | **8,177** | 8,177 |
+| Huella de destino (V5 del 2026-11-21) | 360 | 360 | 360 |
+
+**10.2 Lote `OLA15_LGM_2016_01`:**
+
+| Comprobación | Resultado |
+|---|---|
+| Filas / visibles en V5 | 87 / 87 |
+| PRIMARY vigentes / CONTEXT derogadas | 86 / 1 |
+| CONTEXT vigentes / derogadas PRIMARY / vigencia NULL | 0 / 0 / 0 |
+| Sin `num_articulo_norm` / números distintos | 1 / 86 |
+| `sha256(contenido) = hash_contenido = metadata.article_sha256` | 87 |
+| Huella del lote: md5 de `id\|hash`, ordenado en `C` | `e9af934c1bf5c90c42761519f82d95c3` (la misma del paquete local y de staging) |
+| Embeddings de 384 dimensiones con norma 1, ninguno en cero | 87 |
+| Suma de componentes de cada embedding frente a la caché firmada | 87/87 coinciden; idénticas a las de staging |
+| `promocion_ola` OLA15, `promocion_fecha` 2026-11-28 y `adjudicacion` = este pliego | 87 |
+| `vigente_desde` 2010-07-28 / 2016-07-04 | 86 / 1 |
+| Residuos de `clasificacion_propuesta` | 0 |
+| Fecha de inserción (`created_at`, paso 1) | 2026-11-28 20:15:19 UTC |
+
+**10.3 Respaldo `biblioteca_vectores_ola15_lgm_2016_01_backup`:**
+- 0 filas: producción no tenía filas de la LGM.
+- RLS activa, 0 políticas.
+- Ningún privilegio para `anon`, `authenticated` ni `PUBLIC`.
+
+**10.4 Las dos versiones del art. 47** (en producción):
+
+1. **RPC exacta.** `resolver_articulo_exacto('LEY_GARANTIAS_MOBILIARIAS', '47')` devuelve **1 fila**, `…:47`, vigente, `ba57fe64…`, que empieza «ARTÍCULO 47.- ADMINISTRADOR DEL REGISTRO.- El Registro debe…».
+2. **Barrido 1–86:** 86/86 números devuelven exactamente una fila vigente con su id; son 86 ids distintos y la fila de 2010 no sale.
+3. **Consulta exacta de la aplicación** (`num_articulo = '47'`, `codigo`, vigentes): del lote, solo `…:47`. La de 2010 solo aparece con `es_norma_vigente = false`.
+4. **Búsqueda semántica en el peor caso** (embedding de la fila de 2010):
+   - con solo vigentes, la de 2010 no sale y `…:47` sale primero;
+   - lo mismo con el filtro `02_CIVIL`;
+   - sin filtro de vigencia, la de 2010 sale marcada `false`.
+5. **Fila histórica:** `num_articulo_norm` NULL, `false`, CONTEXT, `DEROGADO`, `derogado_desde` 2016-07-04, `version_vigente_id` → `…:47`, `87060dad…`.
+6. **Corrección C2:** la fila `OLA12_LP_2007_01:LEY_PROPIEDAD:28` sigue CONTEXT, sin cambios.
+7. **RPC de producción:** md5 de `prosrc` `37735385…` / `4392a97a…`, sin cambios.
+
+**10.5 Estado de las reservas tras la carga:**
+- **R6 (abierta):** el detector todavía no reconoce la LGM. «artículo 47 de la Ley de Garantías Mobiliarias» no se asocia a ningún instrumento, y el guardián CLO trata las 87 filas como CONTEXT (`SIN_INSTRUMENT_ID`). Falla cerrado hasta el PR de código.
+- **R7 (abierta):** se evaluará y ajustará en ese mismo PR.
+- **R1 y R2:** siguen abiertas.
+
+**Conclusión:** la OLA 15 está **CERRADA EN PRODUCCIÓN**. Las 87 filas son idénticas byte a byte al paquete firmado. Ninguna fila ajena cambió: los totales crecen exactamente en 87 y la huella de destino y la corrección C2 están intactas.
