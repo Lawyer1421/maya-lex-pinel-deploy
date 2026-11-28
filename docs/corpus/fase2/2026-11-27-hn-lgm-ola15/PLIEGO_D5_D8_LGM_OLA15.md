@@ -243,3 +243,54 @@ Dos puntos que el CLO decide:
 El paso 99 no está autorizado. Claude Code no ejecuta SQL en ninguna base: el CLO corre los `.ps1` en su terminal.
 
 Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director Maya Lex · Fecha: **2026-11-28** · *Registrada por Claude Code por orden expresa del CLO. Antes de registrarla se verificó que las 9 huellas de §3 y el manifiesto (`6b2b8fa6…`) coinciden con el paquete regenerado, y que el ejecutor reconoce la fórmula en modo `--simular` (sin conexión).*
+
+## 9. Constancia de ejecución y auditoría en staging
+
+**Ejecución.**
+- El CLO ejecutó `out/ola15-lgm/ejecutar_staging.ps1` (`aicakncgtuiiuomflkqj`, pasos 1–4) el 2026-11-28, desde la rama `feat/fase2-ola15-lgm-paquete-d5-d8` (commit `8b2dac0`).
+- Terminó con `OK: pasos completados.`
+
+**Auditoría.** La hizo Claude Code el 2026-11-28, solo con consultas `begin transaction read only` … `rollback`; no escribió nada.
+
+**9.1 Conteos, huellas y embeddings** (lote `OLA15_LGM_2016_01` en staging):
+
+| Comprobación | Resultado | Esperado |
+|---|---|---|
+| Filas del lote | 87 | 87 |
+| Visibles en V4 (`revision_pendiente = false`, `estado_v = 'V4'`) | 87 | 87 |
+| PRIMARY vigentes | 86 | 86 |
+| CONTEXT derogadas | 1 | 1 |
+| CONTEXT vigentes / derogadas PRIMARY / vigencia NULL | 0 / 0 / 0 | 0 / 0 / 0 |
+| Sin `num_articulo_norm` / números normalizados distintos | 1 / 86 | 1 / 86 |
+| `sha256(contenido) = hash_contenido = metadata.article_sha256` | 87 | 87 |
+| Huella del lote: md5 de `id\|hash`, ordenado en `C` | `e9af934c1bf5c90c42761519f82d95c3` | `e9af934c1bf5c90c42761519f82d95c3` (paquete local) |
+| Embeddings de 384 dimensiones con norma 1 (± 1e-3), ninguno en cero | 87 | 87 |
+| Suma de componentes de cada embedding frente a la caché firmada (`embeddings_cache.jsonl`) | 87/87 coinciden (± 6e-5) | 87 |
+| `vigente_desde` 2010-07-28 / 2016-07-04 | 86 / 1 | 86 / 1 |
+| Identidad: `02_CIVIL`, `codigo`, `mayalex_normativos`, `HN`, instrumento y `norm_id` | 87 | 87 |
+| `adjudicacion` = este pliego y `matriz_sha256` = `15bece35…` | 87 | 87 |
+| Residuos de `clasificacion_propuesta` | 0 | 0 |
+| Staging en total / filas V5 en staging | 1,172 (1,085 + 87) / 0 | 1,172 / 0 |
+| RPC de staging (md5 de `prosrc`) | `37735385…` / `4392a97a…` | iguales a producción |
+
+**9.2 Las dos versiones del art. 47** (en staging):
+
+1. **RPC exacta.** `resolver_articulo_exacto('LEY_GARANTIAS_MOBILIARIAS', '47')` devuelve **1 fila**, `…:47`, vigente, `ba57fe64…`, que empieza «ARTÍCULO 47.- ADMINISTRADOR DEL REGISTRO.- El Registro debe…» (texto del D.50-2016).
+2. **Barrido 1–86** por la misma RPC: 86/86 números devuelven exactamente una fila vigente con su id; son 86 ids distintos. La fila de 2010 no sale por ningún número.
+3. **Consulta exacta de la aplicación** (`search.ts`: `num_articulo = '47'`, `codigo`, vigentes): de la LGM solo `…:47`. Las demás filas son de otros instrumentos, que la aplicación separa por identidad. La de 2010 solo aparece con `es_norma_vigente = false`, paso que el código no ejecuta.
+4. **Búsqueda semántica en el peor caso**, consultando con el embedding de la propia fila de 2010:
+   - con solo vigentes, la de 2010 no sale y `…:47` sale **primero**;
+   - lo mismo con el filtro de materia `02_CIVIL`;
+   - sin filtro de vigencia, la de 2010 sale primero, marcada `es_norma_vigente = false`.
+5. **Guardián CLO**, con la metadata V4 de staging:
+   - la fila de 2010 queda CONTEXT, con `VIGENCIA_FALSE_EXCLUIDA` y `ROL_DECLARADO_CONTEXT`;
+   - la de 2016 queda CONTEXT por `SIN_INSTRUMENT_ID` (reserva R6, hasta el PR de código).
+6. **Fila histórica:** `num_articulo_norm` NULL, `false`, CONTEXT, `DEROGADO`, `derogado_desde` 2016-07-04, `version_vigente_id` → `…:47`, `87060dad…`.
+
+**9.3 Producción antes del paso 0** (solo lectura, 2026-11-28):
+- 0 filas de la LGM; no existe el respaldo `biblioteca_vectores_ola15_lgm_2016_01_backup`.
+- 92,294 filas, 13,062 visibles y 8,090 V5.
+- Huella de destino del ejecutor: 360 V5 del 2026-11-21.
+- **Estado esperado tras el paso 3:** 92,381 filas, 13,149 visibles y 8,177 V5.
+
+**Conclusión:** staging coincide en todo con el paquete firmado y con el ensayo de §5. Producción (pasos 0–3) puede ejecutarse **cuando el CLO lo autorice expresamente**. El paso 99 sigue sin autorizar.
