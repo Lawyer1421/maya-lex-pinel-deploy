@@ -48,3 +48,11 @@ class BundleError(CyberlexError):
 
 class PlantillaError(CyberlexError):
     """Una plantilla normativa o sus campos del caso no son válidos."""
+
+
+class IngestaRechazada(CyberlexError):
+    """Un insumo externo no puede convertirse en expediente sin riesgo."""
+
+    def __init__(self, mensaje: str, informe: dict | None = None):
+        super().__init__(mensaje)
+        self.informe = informe

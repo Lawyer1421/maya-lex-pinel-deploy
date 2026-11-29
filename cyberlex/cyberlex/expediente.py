@@ -10,6 +10,7 @@ from .untrusted import DocumentoNoConfiable
 
 _ID = re.compile(r"^[A-Z]{2,5}-[0-9A-Z-]{1,30}$")
 _REF = re.compile(r"^PERSONA_\d{1,3}$")
+ORIGENES = ("despacho", "externo_no_confiable")
 
 
 @dataclass(frozen=True)
@@ -25,10 +26,20 @@ class Expediente:
     afirmaciones: tuple
     lista_sanciones: str | None
     bitacora_previa: tuple
+    origen: str = "despacho"
+    procedencia: dict | None = None
 
     @property
     def personas(self) -> dict:
         return {c["ref"]: c["nombre"] for c in self.comparecientes}
+
+
+def _leer_relativo(base: Path, ruta: str) -> str:
+    """Lee un archivo referido por el expediente sin salir de su carpeta."""
+    destino = (base / ruta).resolve()
+    if not destino.is_relative_to(base.resolve()):
+        raise InvalidInput("una ruta del expediente apunta fuera de su carpeta")
+    return destino.read_text(encoding="utf-8")
 
 
 def _req(d, k, tipo):
@@ -58,7 +69,7 @@ def desde_dict(d: dict, base: Path | None = None) -> Expediente:
         if "contenido" in x:
             contenido = x["contenido"]
         elif "ruta" in x and base is not None:
-            contenido = (base / x["ruta"]).read_text(encoding="utf-8")
+            contenido = _leer_relativo(base, x["ruta"])
         else:
             raise InvalidInput(f"documento {x['id']} sin contenido")
         doc = DocumentoNoConfiable(x["id"], x["origen"], contenido)
@@ -78,10 +89,18 @@ def desde_dict(d: dict, base: Path | None = None) -> Expediente:
         raise InvalidInput("documento de identidad mal formado")
     lista = d.get("lista_sanciones")
     if isinstance(lista, dict) and "ruta" in lista and base is not None:
-        lista = (base / lista["ruta"]).read_text(encoding="utf-8")
+        lista = _leer_relativo(base, lista["ruta"])
+    origen = d.get("origen", "despacho")
+    if origen not in ORIGENES:
+        raise InvalidInput(f"origen debe ser uno de {ORIGENES}")
+    procedencia = d.get("procedencia")
+    if procedencia is not None and not isinstance(procedencia, dict):
+        raise InvalidInput("procedencia mal formada")
+    if origen == "externo_no_confiable" and (lista is not None or d.get("bitacora_previa")):
+        raise InvalidInput("un expediente externo no puede aportar listas oficiales ni bitácoras")
     return Expediente(id_, material, str(d.get("lugar", "")), str(d.get("fecha", "")), str(d.get("objeto", "")),
                       tuple(comps), di, tuple(docs), tuple(afs), lista if isinstance(lista, str) else None,
-                      tuple(d.get("bitacora_previa", [])))
+                      tuple(d.get("bitacora_previa", [])), origen, procedencia)
 
 
 def desde_archivo(ruta) -> Expediente:

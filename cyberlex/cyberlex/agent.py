@@ -156,6 +156,7 @@ class Agente:
         alcance_id = (alcance_artefacto or {}).get("cuerpo", {}).get("id")
         bit.registrar("agente.inicio", {"objetivo": objetivo.value, "sesion": self._sesion.session_id,
                                         "modo": self._sesion.modo.value,
+                                        "origen_insumos": getattr(expediente, "origen", "despacho"),
                                         "alcance": alcance_id if isinstance(alcance_id, str) and len(alcance_id) < 40 else None,
                                         "plan": list(plan)})
 

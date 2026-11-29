@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cyberlex"
-version = "0.1.0"
+version = "1.0.0"
 description = "Agente local de debida diligencia notarial: sin red, sin modelo, plan fijo, bitácora encadenada y firma reservada al Notario Titular."
 readme = "README.md"
 requires-python = ">=3.10"

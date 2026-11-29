@@ -90,3 +90,11 @@ class TestFrontera(unittest.TestCase):
         texto = (RAIZ / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn("dependencies = []", texto)
         self.assertIn('pkcs11 = ["python-pkcs11>=0.7.0"]', texto)
+
+
+class TestVersion(unittest.TestCase):
+    def test_version_unica(self):
+        import cyberlex
+        texto = (RAIZ / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn(f'version = "{cyberlex.__version__}"', texto)
+        self.assertEqual(cyberlex.__version__, "1.0.0")

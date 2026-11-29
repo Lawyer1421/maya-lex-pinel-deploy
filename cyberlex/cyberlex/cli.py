@@ -26,13 +26,15 @@ from .agent import Agente, Objetivo
 from .audit import Bitacora
 from .errors import CyberlexError, DemoKeyRejected, ExportRejected
 from .expediente import desde_archivo
-from .modes import RegistroSesiones
+from .modes import Material, RegistroSesiones
 from .protocolo import Protocolo
 from .rules import REGLAS
 from . import solicitudes as sol
 from . import _verificador_autonomo as va
 from . import bundle
 from . import plantillas_alcance
+from . import ingesta
+from .errors import IngestaRechazada
 from .signing import ROLES, ClaveLocalEd25519, Firmante, RegistroFirmantes, es_clave_demo, firmar
 
 DOMINIOS_CLI = {"sesion": "SESSION", "alcance": "SCOPE"}
@@ -257,6 +259,23 @@ def cmd_instanciar_alcance(a):
     return 0
 
 
+def cmd_ingestar_externo(a):
+    informe_ruta = Path(a.informe or f"{a.salida}.ingesta.json")
+    try:
+        exp, informe = ingesta.ingestar_bytes(Path(a.entrada).read_bytes(), id_expediente=a.id, material=a.material,
+                                              plataforma=a.plataforma, estricto=a.estricto)
+    except IngestaRechazada as e:
+        if e.informe:
+            _escribir(informe_ruta, e.informe)
+        raise
+    _escribir(a.salida, exp)
+    _escribir(informe_ruta, informe)
+    print(f"expediente {exp['id']} ({exp['material']}, origen {exp['origen']}) listo: {a.salida}")
+    print(f"campos purgados {len(informe['purgados'])} (de control {informe['campos_de_control_purgados']}) · "
+          f"documentos con alarmas {informe['documentos_con_alarmas']} · informe: {informe_ruta}")
+    return 0
+
+
 def cmd_reglas(_a):
     for r in REGLAS:
         print(f"{r.id}  {r.clase:26s} {r.descripcion}")
@@ -354,6 +373,14 @@ def main(argv=None) -> int:
     p.add_argument("--confirmo-citas", action="store_true",
                    help="el titular declara haber verificado las citas normativas contra fuente oficial")
     p.set_defaults(f=cmd_instanciar_alcance)
+    p = sp.add_parser("ingestar-externo", help="convierte un JSON externo (p. ej. Maya Lex) en expediente no confiable")
+    for k in ("entrada", "id", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--material", choices=[m.value for m in Material], required=True)
+    p.add_argument("--plataforma", default="maya_lex")
+    p.add_argument("--informe", help="por defecto: <salida>.ingesta.json")
+    p.add_argument("--estricto", action="store_true", help="rechaza también documentos con alarmas de inyección")
+    p.set_defaults(f=cmd_ingestar_externo)
     p = sp.add_parser("reglas", help="lista las 40 reglas de inyección")
     p.set_defaults(f=cmd_reglas)
     a = ap.parse_args(argv)

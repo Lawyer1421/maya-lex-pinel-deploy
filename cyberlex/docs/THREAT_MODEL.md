@@ -55,3 +55,12 @@ Riesgo residual de la frontera:
 | Sello RFC 3161 | Se comprueba que el sello corresponde a `acta.firmada.json`, que PKIStatus es concedido y, al solicitarlo, el nonce. La firma y la cadena X.509 de la TSA se verifican fuera (`openssl ts -verify`). La TSA elegida es decisión del despacho. |
 | Determinismo binario | Garantizado con la misma versión de zlib; otra versión puede producir otro SHA-256 del ZIP con el mismo contenido verificado. |
 
+## Frontera de ingesta (plataformas externas)
+
+| Límite | Estado |
+|---|---|
+| Hechos falsos bien formados | La ingesta impide que un insumo externo dé órdenes o se haga pasar por control, pero no puede saber si un hecho es verdadero. Las afirmaciones se cotejan contra sus fuentes y la firma humana es el último filtro. |
+| El escáner es heurístico | Una instrucción redactada para evadir las 40 reglas puede pasar a un campo de metadatos. No cambia el plan (arquitectura), pero aparece en el acta como texto del insumo. |
+| La etiqueta de material la pone el operador | Igual que en el resto del sistema: `--material` es una declaración del operador. |
+| Contenido de documentos con instrucciones | Se conserva como evidencia (puede ser la prueba misma del fraude). Use `--estricto` si la política del despacho prefiere rechazarlo. |
+

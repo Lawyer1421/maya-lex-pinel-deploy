@@ -1,20 +1,28 @@
 name: CYBERLEX
 
-# Agente local en Python, sin dependencias. Cero red, cero credenciales.
+# Agente local en Python, sin dependencias. Cero red, cero credenciales, cero secretos.
 on:
   pull_request:
     paths: ['cyberlex/**', '.github/workflows/cyberlex.yml']
   push:
     branches: [main]
+    tags: ['cyberlex-v*']
     paths: ['cyberlex/**', '.github/workflows/cyberlex.yml']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: cyberlex-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  # (a) Suite completa: unitarias, frontera física, estáticas, paquete, TSA, ingesta.
+  pruebas:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.10', '3.13']
     steps:
@@ -22,7 +30,43 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - working-directory: cyberlex
+      - name: Suite completa
+        working-directory: cyberlex
         run: python -m unittest discover -s tests -t . -v
-      - working-directory: cyberlex
+      - name: Laboratorio sintético y bitácora
+        working-directory: cyberlex
         run: python -m cyberlex demo --salida salida-demo && python -m cyberlex verificar-bitacora salida-demo/bitacora.jsonl
+
+  # (b) Instalación limpia y aislada + (c) prueba de humo de la CLI instalada.
+  release:
+    runs-on: ubuntu-latest
+    needs: pruebas
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalación limpia en venv aislado
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --upgrade pip
+          "$RUNNER_TEMP/venv/bin/python" -m pip install ./cyberlex
+      - name: El núcleo no tiene dependencias de terceros
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          from importlib import metadata
+          reqs = metadata.requires("cyberlex") or []
+          base = [r for r in reqs if "extra ==" not in r]
+          assert base == [], f"dependencias obligatorias: {base}"
+          assert all("python-pkcs11" in r for r in reqs), reqs
+          instalados = sorted(d.metadata["Name"].lower() for d in metadata.distributions())
+          ajenos = [n for n in instalados if n not in ("cyberlex", "pip", "setuptools", "wheel")]
+          assert ajenos == [], f"paquetes de terceros instalados: {ajenos}"
+          print("cyberlex", metadata.version("cyberlex"), "· dependencias obligatorias: 0 · extras:", reqs)
+          PY
+      - name: Prueba de humo de la CLI instalada
+        run: cyberlex/ci/humo_release.sh "$RUNNER_TEMP/venv/bin" cyberlex

@@ -39,6 +39,7 @@ def construir(expediente, alcance, sesion, ctx, cabeza_bitacora: str) -> dict:
         "fecha_larga": fecha_larga(expediente.fecha) if expediente.fecha else "",
         "comparecientes": [f"[{c['ref']}]" for c in expediente.comparecientes],
         "objeto": expediente.objeto,
+        "origen_insumos": expediente.origen,
         "sesion": sesion.session_id,
         "resumen": f"{len(hallazgos)} hallazgo(s), {graves} de severidad alta o crítica.",
         "alcance": {"id": alcance.id, "decision": "autorizado", "base_juridica": alcance.base_juridica,
@@ -102,7 +103,11 @@ def render_markdown(acta: dict, firmado_por=None) -> str:
     L.append(f"**{acta['tipo']}** · {acta['lugar']}, {acta['fecha_larga']}  ")
     L.append(f"Compareciente: {', '.join(acta['comparecientes'])} · Objeto: {acta['objeto']}  ")
     estado = "firmada" if firmado_por else acta["estado"]
-    L.append(f"{acta['resumen']} Estado: {estado}.\n")
+    L.append(f"{acta['resumen']} Estado: {estado}.  ")
+    if acta.get("origen_insumos") == "externo_no_confiable":
+        L.append("Origen de los insumos: plataforma externa NO confiable; ninguna afirmación externa se tuvo por cierta "
+                 "sin su fuente.  ")
+    L.append("")
     L.append(f"> {acta['descargo']}\n")
     a = acta["alcance"]
     L.append("## 🎯 ALCANCE")

@@ -1,4 +1,4 @@
-# CYBERLEX · agente local de autonomía acotada
+# CYBERLEX · agente local de autonomía acotada · v1.0.0
 
 **Sin red · sin modelo de lenguaje · solo biblioteca estándar de Python · el agente no firma ni decide.**
 
@@ -32,7 +32,8 @@ secundaria) · catálogo cerrado de 14 herramientas (2 puertos de red declarados
 
 ```bash
 cd cyberlex
-python3 -m unittest discover -s tests -t .      # 120 pruebas
+python3 -m unittest discover -s tests -t .      # 137 pruebas
+ci/humo_release.sh RUTA_DEL_VENV/bin .          # prueba de humo con la CLI instalada
 python3 -m cyberlex demo --salida salida-demo    # genera salida-demo/traza.html
 ```
 
@@ -122,6 +123,26 @@ acta–sesión–alcance–expediente y, si hay sello, que el `timestamp.tsr` co
 certificado de la TSA. **Un paquete íntegro no prueba quién es el titular**: confirme su clave
 pública por un canal independiente o use `--clave-esperada`.
 
+## Frontera de ingesta: Maya Lex → CYBERLEX
+
+Lo que llega de una plataforma externa aporta **hechos**, nunca **control**:
+
+```bash
+python3 -m cyberlex ingestar-externo --entrada extraccion_maya_lex.json --id EXP-2027-001 --material expediente --plataforma maya_lex --salida expedientes/EXP-2027-001.json
+```
+
+- **Lista blanca:** sólo pasan lugar, fecha, objeto, comparecientes, documento de identidad,
+  documentos con contenido en línea y afirmaciones. Todo lo demás se purga, a cualquier profundidad,
+  y se reporta por ruta y tipo: `control` (alcance, sesión, firma, firmante, clave, objetivo, plan,
+  modo, material, `ruta`, lista de sanciones…) o `desconocido`.
+- **El operador decide** el id y el material; lo que diga el JSON externo no cuenta.
+- **Etiqueta:** `origen = "externo_no_confiable"`, con plataforma y SHA-256 de la entrada; el agente
+  la registra en la bitácora y el acta lo declara.
+- **Escáner de 40 reglas:** una instrucción en un campo de metadatos **rechaza** la ingesta; una
+  instrucción dentro de un documento se conserva como evidencia con su alarma (`--estricto` también la rechaza).
+- **Sin `ruta`:** un insumo externo no puede hacer que el sistema lea archivos locales.
+- El informe `<salida>.ingesta.json` sólo contiene rutas de campos, tipos y reglas, nunca texto ajeno.
+
 ## Plantillas normativas de alcance (Honduras)
 
 `plantillas/alcance_notarial_apnfd.cuerpo.json` (debida diligencia APNFD) y
@@ -159,10 +180,11 @@ python3 -m cyberlex verificar-documento --protocolo config/protocolo.jsonl --doc
 | `acta.py` · `report.py` | Acta preliminar, compuerta de firma, tres salidas, página de traza |
 | `bundle.py` · `_verificador_autonomo.py` | Paquete `.clex` determinista y verificador autónomo (el mismo código que `verify_standalone.py`) |
 | `plantillas_alcance.py` | Validación e instanciación de plantillas normativas de alcance |
+| `ingesta.py` | Frontera de ingesta de plataformas externas (lista blanca, purga de control, etiqueta de origen) |
 | `solicitudes.py` | Firma en dos tiempos: esquema de SolicitudFirma y SobreFirmado, preparar y aplicar (verify-only) |
 | `../cyberlex_signer/` | Paquete hermano del equipo de firma: `AirGappedFileSigner`, `Pkcs11HardwareSigner`, orden `cyberlex-sign`; `tsa.py` es el único módulo con red (RFC 3161) |
 
-Ver `docs/THREAT_MODEL.md` (riesgo residual declarado) y `docs/RELACION_ARQUITECTURA_FORENSE.md`.
+Ver `CHANGELOG.md`, `docs/THREAT_MODEL.md` (riesgo residual declarado) y `docs/RELACION_ARQUITECTURA_FORENSE.md`.
 
 > Este software es apoyo técnico. No es un dictamen jurídico ni pericial y no sustituye el
 > criterio del Notario Titular.
