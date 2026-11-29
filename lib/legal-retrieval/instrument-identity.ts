@@ -28,7 +28,9 @@ export type InstrumentoNormalizado =
   | 'REGLAMENTO_LEY_MUNICIPALIDADES'
   | 'LEY_MUNICIPALIDADES'
   // OLA 14 (D8 del expediente OLA14_LGAP, firmado el 2026-11-26).
-  | 'LEY_GENERAL_ADMINISTRACION_PUBLICA';
+  | 'LEY_GENERAL_ADMINISTRACION_PUBLICA'
+  // OLA 15 (D8 del pliego D5–D8 de la LGM, firmado el 2026-11-28).
+  | 'LEY_GARANTIAS_MOBILIARIAS';
 
 /**
  * Cierre de los nombres de las leyes V5 en la `fuente` real: nada más que «de Honduras» opcional y luego «(Decreto…)», una coma o el final.
@@ -89,10 +91,13 @@ export const RE_FUENTE_POR_INSTRUMENTO: Record<InstrumentoNormalizado, RegExp> =
   LEY_LAVADO_ACTIVOS: fuenteV5(String.raw`ley\s+especial\s+contra\s+el\s+lavado\s+de\s+activos`),
   LEY_PROCEDIMIENTO_ADMINISTRATIVO: fuenteV5(String.raw`ley\s+de\s+procedimientos?\s+administrativos?`),
   // Conectores de CONECTOR_RLMUN (exact-resolver.ts), incluidas las locuciones preposicionales («conforme a», «en aplicación de»…).
-  REGLAMENTO_LEY_MUNICIPALIDADES: fuenteV5(String.raw`reglamento\s+(?:general\s+)?(?:de|a|para|sobre|conforme\s+a|con\s+arreglo\s+a|(?:en|de)\s+(?:aplicaci[oó]n|ejecuci[oó]n|desarrollo)\s+de)\s+(?:la\s+)?(?:nueva\s+)?ley\s+de\s+municipalidades`),
+  REGLAMENTO_LEY_MUNICIPALIDADES: fuenteV5(String.raw`reglamento\s+(?:general\s+)?(?:de|a|para|sobre|seg[uú]n|conforme\s+a|con\s+arreglo\s+a|relativo\s+a|aplicable\s+a|en\s+virtud\s+de|de\s+conformidad\s+con|(?:en|de)\s+(?:aplicaci[oó]n|ejecuci[oó]n|desarrollo)\s+de)\s+(?:la\s+)?(?:nueva\s+)?ley\s+de\s+municipalidades`),
   LEY_MUNICIPALIDADES: fuenteV5(String.raw`ley\s+de\s+municipalidades`),
   // «Ley General de la Administración Pública de Honduras (Decreto No. 146-86)»; la «Ley para Optimizar la Administración Pública» no coincide.
   LEY_GENERAL_ADMINISTRACION_PUBLICA: fuenteV5(String.raw`ley\s+general\s+de\s+(?:la\s+)?administraci[oó]n\s+p[uú]blica`),
+  // OLA 15: «Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)». Anclado: el «Reglamento del Registro de Garantías
+  // Mobiliarias» (Acuerdo 2074-2010), un comentario o la «Ley Modelo Interamericana sobre Garantías Mobiliarias» no coinciden.
+  LEY_GARANTIAS_MOBILIARIAS: fuenteV5(String.raw`ley\s+de\s+garant[ií]as\s+mobiliarias`),
 };
 
 /**

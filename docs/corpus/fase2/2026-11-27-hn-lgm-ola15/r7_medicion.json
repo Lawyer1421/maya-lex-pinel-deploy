@@ -1,0 +1,374 @@
+{
+  "fecha": "2026-11-28",
+  "k": 5,
+  "resumen": {
+    "bateria_47_top5_antes": 3,
+    "bateria_47_top5_despues": 8,
+    "controles_ok_antes": 5,
+    "controles_ok_despues": 5,
+    "controles_con_47_insertado": 0,
+    "total": {
+      "bateria": 8,
+      "controles": 8
+    }
+  },
+  "bateria": [
+    {
+      "q": "¿Quién administra el Registro de Garantías Mobiliarias?",
+      "posicion47": 46,
+      "antes": [
+        "41",
+        "43",
+        "14",
+        "15",
+        "39"
+      ],
+      "despues": [
+        "41",
+        "43",
+        "14",
+        "15",
+        "47"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "¿Qué institución administra el Registro de Garantías Mobiliarias en Honduras?",
+      "posicion47": 26,
+      "antes": [
+        "42",
+        "80",
+        "12",
+        "39",
+        "43"
+      ],
+      "despues": [
+        "42",
+        "80",
+        "12",
+        "39",
+        "47"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "¿El Instituto de la Propiedad administra el Registro de Garantías Mobiliarias?",
+      "posicion47": 2,
+      "antes": [
+        "83",
+        "47",
+        "39",
+        "43",
+        "15"
+      ],
+      "despues": [
+        "83",
+        "47",
+        "39",
+        "43",
+        "15"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "¿Puede el Registro de Garantías Mobiliarias autorizar centros asociados?",
+      "posicion47": 5,
+      "antes": [
+        "52",
+        "43",
+        "55",
+        "15",
+        "47"
+      ],
+      "despues": [
+        "52",
+        "43",
+        "55",
+        "15",
+        "47"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "¿Quién determina las tasas registrales del Registro de Garantías Mobiliarias y en qué se invierten?",
+      "posicion47": 18,
+      "antes": [
+        "15",
+        "8",
+        "83",
+        "42",
+        "30"
+      ],
+      "despues": [
+        "15",
+        "8",
+        "83",
+        "42",
+        "47"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "¿Qué relación tiene el Registro Mercantil de Francisco Morazán con el Registro de Garantías Mobiliarias?",
+      "posicion47": 2,
+      "antes": [
+        "15",
+        "47",
+        "14",
+        "54",
+        "35"
+      ],
+      "despues": [
+        "15",
+        "47",
+        "14",
+        "54",
+        "35"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "¿Debe existir una base de datos común nacional para las inscripciones de garantías mobiliarias?",
+      "posicion47": 31,
+      "antes": [
+        "8",
+        "43",
+        "44",
+        "39",
+        "15"
+      ],
+      "despues": [
+        "8",
+        "43",
+        "44",
+        "39",
+        "47"
+      ],
+      "complemento": "47"
+    },
+    {
+      "q": "Según la Ley de Garantías Mobiliarias, ¿quién administra el Registro?",
+      "posicion47": 27,
+      "antes": [
+        "41",
+        "8",
+        "43",
+        "39",
+        "14"
+      ],
+      "despues": [
+        "41",
+        "8",
+        "43",
+        "39",
+        "47"
+      ],
+      "complemento": "47"
+    }
+  ],
+  "controles": [
+    {
+      "q": "¿Cuánto tiempo dura la inscripción de una garantía mobiliaria?",
+      "posicion47": 72,
+      "antes": [
+        "71",
+        "19",
+        "81",
+        "43",
+        "35"
+      ],
+      "despues": [
+        "71",
+        "19",
+        "81",
+        "43",
+        "35"
+      ],
+      "complemento": null,
+      "esperados": [
+        "45"
+      ],
+      "antesOk": false,
+      "despuesOk": false,
+      "desplazado": null
+    },
+    {
+      "q": "¿Qué es la garantía específica para compra en las garantías mobiliarias?",
+      "posicion47": 77,
+      "antes": [
+        "53",
+        "46",
+        "19",
+        "8",
+        "39"
+      ],
+      "despues": [
+        "53",
+        "46",
+        "19",
+        "8",
+        "39"
+      ],
+      "complemento": "19",
+      "esperados": [
+        "19",
+        "46",
+        "53"
+      ],
+      "antesOk": true,
+      "despuesOk": true,
+      "desplazado": null
+    },
+    {
+      "q": "¿Qué protección tiene el comprador de un bien sujeto a garantía mobiliaria?",
+      "posicion47": 77,
+      "antes": [
+        "52",
+        "14",
+        "70",
+        "6",
+        "53"
+      ],
+      "despues": [
+        "52",
+        "14",
+        "70",
+        "6",
+        "53"
+      ],
+      "complemento": "52",
+      "esperados": [
+        "52"
+      ],
+      "antesOk": true,
+      "despuesOk": true,
+      "desplazado": null
+    },
+    {
+      "q": "¿Cómo se cancela la inscripción de una garantía mobiliaria?",
+      "posicion47": 64,
+      "antes": [
+        "71",
+        "43",
+        "46",
+        "14",
+        "8"
+      ],
+      "despues": [
+        "71",
+        "43",
+        "46",
+        "14",
+        "8"
+      ],
+      "complemento": "71",
+      "esperados": [
+        "71"
+      ],
+      "antesOk": true,
+      "despuesOk": true,
+      "desplazado": null
+    },
+    {
+      "q": "¿Qué elementos debe contener el contrato de garantía mobiliaria?",
+      "posicion47": 77,
+      "antes": [
+        "11",
+        "6",
+        "14",
+        "37",
+        "7"
+      ],
+      "despues": [
+        "11",
+        "6",
+        "14",
+        "37",
+        "7"
+      ],
+      "complemento": "11",
+      "esperados": [
+        "11"
+      ],
+      "antesOk": true,
+      "despuesOk": true,
+      "desplazado": null
+    },
+    {
+      "q": "¿Cuándo entró en vigencia la Ley de Garantías Mobiliarias?",
+      "posicion47": 77,
+      "antes": [
+        "81",
+        "2",
+        "3",
+        "80",
+        "14"
+      ],
+      "despues": [
+        "81",
+        "2",
+        "3",
+        "80",
+        "14"
+      ],
+      "complemento": null,
+      "esperados": [
+        "86"
+      ],
+      "antesOk": false,
+      "despuesOk": false,
+      "desplazado": null
+    },
+    {
+      "q": "¿Se puede otorgar un mandato irrevocable en las garantías mobiliarias?",
+      "posicion47": 77,
+      "antes": [
+        "72",
+        "74",
+        "25",
+        "14",
+        "18"
+      ],
+      "despues": [
+        "72",
+        "74",
+        "25",
+        "14",
+        "18"
+      ],
+      "complemento": "72",
+      "esperados": [
+        "72",
+        "73"
+      ],
+      "antesOk": true,
+      "despuesOk": true,
+      "desplazado": null
+    },
+    {
+      "q": "¿Quién puede acceder al Registro de Garantías Mobiliarias para buscar información?",
+      "posicion47": 59,
+      "antes": [
+        "8",
+        "39",
+        "43",
+        "12",
+        "41"
+      ],
+      "despues": [
+        "8",
+        "39",
+        "43",
+        "12",
+        "41"
+      ],
+      "complemento": "41",
+      "esperados": [
+        "48"
+      ],
+      "antesOk": false,
+      "despuesOk": false,
+      "desplazado": null
+    }
+  ]
+}

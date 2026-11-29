@@ -115,6 +115,17 @@ export const IDENTIFICADORES_DOCUMENTALES: Partial<Record<InstrumentoNormalizado
   LEY_MUNICIPALIDADES: ['134-90'],               // Ley de Municipalidades de Honduras (Decreto No. 134-90)
   REGLAMENTO_LEY_MUNICIPALIDADES: ['018-93'],    // Reglamento General de la Ley de Municipalidades (Acuerdo No. 018-93)
   LEY_GENERAL_ADMINISTRACION_PUBLICA: ['146-86'], // Ley General de la Administración Pública (Decreto No. 146-86)
+  LEY_GARANTIAS_MOBILIARIAS: ['182-2009'],       // Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)
+};
+
+/**
+ * Códigos de un decreto que REFORMA el instrumento pero trata además de otras materias: solo se admiten como coherentes con el instrumento
+ * cuando la consulta lo nombra («Ley de Garantías Mobiliarias, reformada por el Decreto 50-2016»), nunca lo identifican por sí solos. El
+ * D.50-2016 (La Gaceta 34,076) regula sobre todo la regularización tributaria y la tasa vehicular; solo su art. 10 reforma el art. 47 de la
+ * LGM. «Artículo 2 del Decreto 50-2016» no es la LGM: sin nombre queda SPECIFIC_UNRESOLVED (fail-close). D8 de la OLA 15, 2026-11-28.
+ */
+export const IDENTIFICADORES_REFORMADORES: Partial<Record<InstrumentoNormalizado, readonly string[]>> = {
+  LEY_GARANTIAS_MOBILIARIAS: ['50-2016'],
 };
 
 /**
@@ -261,7 +272,7 @@ const CODIGO_A_INSTRUMENTO: ReadonlyMap<string, InstrumentoNormalizado> = (() =>
 })();
 
 const verificadoPara = (codigo: string, instrumento: InstrumentoNormalizado): boolean =>
-  (IDENTIFICADORES_DOCUMENTALES[instrumento] ?? []).includes(codigo);
+  (IDENTIFICADORES_DOCUMENTALES[instrumento] ?? []).includes(codigo) || (IDENTIFICADORES_REFORMADORES[instrumento] ?? []).includes(codigo);
 
 /**
  * Palabras que siguen a una clase: hasta puntuación, máximo seis, sin pasar a una

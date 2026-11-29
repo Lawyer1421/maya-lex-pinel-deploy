@@ -58,6 +58,7 @@ function etiquetaInstrumento(instrumento: CanonicalLegalReference['instrumento']
     REGLAMENTO_LEY_MUNICIPALIDADES: 'Reglamento General de la Ley de Municipalidades',
     LEY_MUNICIPALIDADES: 'Ley de Municipalidades',
     LEY_GENERAL_ADMINISTRACION_PUBLICA: 'Ley General de la Administración Pública',
+    LEY_GARANTIAS_MOBILIARIAS: 'Ley de Garantías Mobiliarias',
   };
   return etiquetas[instrumento];
 }
