@@ -248,7 +248,66 @@ El paso 99 no está autorizado. Claude Code no ejecuta SQL en ninguna base: el o
 
 Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director Maya Lex · Fecha: **2026-11-29** · *Registrada por Claude Code por orden expresa del CLO. Antes de registrarla se verificó que las 9 huellas de §3, el manifiesto (`13e175f2…`), `rows.jsonl` (`80758f76…`) y `manifiesto_articulos.json` (`5f77054e…`) coinciden con el paquete regenerado, y que el ejecutor reconoce la fórmula en modo `--simular` (sin conexión).*
 
-## 9. Reproducir
+## 9. Constancia de ejecución y auditoría en staging
+
+**Ejecución (operador, 2026-11-29).**
+- Comando: `ejecutar_staging.ps1` (`aicakncgtuiiuomflkqj`), pasos 1–4, desde la rama `feat/fase2-ola16-rrgm-paquete-d5-d8`.
+- Resultado: «OK: pasos completados.». El operador informó 32 filas visibles V4, 28 PRIMARY vigentes, 4 CONTEXT históricas, 32 embeddings y 32 huellas SHA-256.
+
+**Auditoría de solo lectura (Claude Code, 2026-11-29).** Cada consulta se hizo en `begin transaction read only … rollback`, con `SET LOCAL statement_timeout = '60s'`, a través del MCP de Supabase. **No se escribió en ninguna base.**
+
+### 9.1 Conteos, huellas y embeddings
+
+| Comprobación | Staging | Esperado |
+|---|---:|---:|
+| Filas de la tabla (antes 1,172) | 1,204 | 1,204 |
+| Filas del lote | 32 | 32 |
+| Visibles V4 | 32 | 32 |
+| PRIMARY vigentes | 28 | 28 |
+| CONTEXT derogadas | 4 | 4 |
+| Derogadas PRIMARY (prohibido) | 0 | 0 |
+| Sin `num_articulo_norm` (todas CONTEXT con `false`) | 4 (4) | 4 (4) |
+| `num_articulo_norm` distintos | 28 | 28 |
+| Embeddings presentes y no nulos (≠ vector cero) | 32 | 32 |
+| SHA-256 del contenido correcto | 32 | 32 |
+| `vigente_desde` 2011-03-14 / 2020-02-04 | 28 / 4 | 28 / 4 |
+| Materia `02_CIVIL` / `fuente_tipo` `codigo` | 32 / 32 | 32 / 32 |
+| `adjudicacion` = este pliego / `matriz_sha256` = `bb25ff37…` | 32 / 32 | 32 / 32 |
+| Reserva `R2-RRGM` en la metadata | 32 | 32 |
+| Enlaces histórica → vigente / vigente → histórica | 4 / 4 | 4 / 4 |
+| Constancias del expediente §4 (D5(c)) | 3 | 3 |
+| Filas del instrumento fuera del lote | 0 | 0 |
+
+- **Huellas de contenido:** md5 de las 32 parejas `id|hash_contenido` en staging = `98d1c21331457e1c08cc526cef3848db`. Es idéntico al calculado sobre `rows.jsonl` del paquete firmado (`80758f76…`), así que las **32 huellas SHA-256 son las firmadas**.
+- **Manifiesto:** `manifiesto_paquete.json` local = `13e175f25bd9b777f28cffc12dac9d6327ae92bbcaec6d1b23906e2699eac015`, el citado en §3. El ejecutor exigió además la huella de cada SQL antes de correrlo.
+- **Embeddings:** para cada una de las 32 filas, el primer componente, el último y la suma de los 384 coinciden con el paquete (diferencia máxima 3·10⁻⁷, redondeo de `real`). La norma está entre 0.999999 y 1.000001 en todas.
+- **RPC de staging:** mismo cuerpo que producción y que el ensayo (md5 de `prosrc` `3773538539da7da81472ab8f9fd9cee5` / `4392a97aebc5ae90860a8ed2caa8124e`).
+
+### 9.2 Reserva R3 sobre staging real
+
+1. **Barrido 1–28** por `resolver_articulo_exacto('REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS', n, 20)`:
+   - 28 filas, una por número, ninguna nula, 28 ids distintos, todas vigentes;
+   - cada número devuelve su id esperado (`…:n`) y **ninguna histórica** sale por ningún número;
+   - md5 de los `id|hash` devueltos = `910bdc8ca53aa1857147d2ca274ffa3e`, idéntico al de las 28 filas vigentes del paquete firmado;
+   - los arts. 2, 5, 9 y 11 devuelven el texto consolidado de 2020: `080dd001…`, `e105324f…`, `0443485a…`, `fbfb85e4…`.
+2. **Consulta exacta de la aplicación** (`num_articulo = n`, `fuente_tipo = 'codigo'`, visibles), para 2, 5, 9 y 11:
+   - con `es_norma_vigente = true`, del lote solo la versión vigente (`…:2`, `…:5`, `…:9`, `…:11`);
+   - con `false`, solo la histórica (`…:N-TEXTO-2011`), paso que la aplicación ya no ejecuta.
+3. **Semántica con solo vigentes, peor caso** (`buscar_biblioteca_v3` con el embedding real de cada fila de 2011, `k = 20`): en los 4 casos, 20 resultados, **0 históricas**, y la versión vigente de 2020 sale en la **posición 1**.
+4. **Semántica sin filtro de vigencia** (`k = 40`): cada histórica sale en la posición 1, marcada `es_norma_vigente = false`. El guardián CLO la degrada a CONTEXT (`VIGENCIA_FALSE_EXCLUIDA`), como en el ensayo.
+5. **Barrido semántico completo:** 32 consultas con solo vigentes, una con el embedding de cada fila del lote: **640 resultados, 0 filas históricas**.
+
+### 9.3 Producción (solo lectura, misma fecha)
+
+92,381 filas, 13,149 visibles, 8,177 V5; 0 filas del lote o del instrumento; el respaldo `biblioteca_vectores_ola16_rrgm_2020_01_backup` no existe. **Producción sigue intacta.**
+
+### 9.4 Conclusión
+
+La promoción en staging coincide con lo firmado y con el ensayo PGlite: conteos, huellas, embeddings y R3, en las tres rutas. No hay hallazgos.
+
+**Producción (`thgrhueckkjdutjvcufp`, pasos 0–3) queda en condiciones de ejecutarse cuando el CLO lo autorice expresamente.** El paso 99 sigue sin autorizar.
+
+## Anexo · Reproducir
 
 ```powershell
 npx tsx scripts/olas/ola16-rrgm.ts --ensayar
