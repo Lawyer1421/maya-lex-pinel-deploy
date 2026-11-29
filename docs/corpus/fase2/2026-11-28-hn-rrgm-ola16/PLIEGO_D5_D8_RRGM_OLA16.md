@@ -1,6 +1,6 @@
 # Pliego D5–D8 · OLA 16 · Reglamento del Registro de Garantías Mobiliarias (Acuerdo No. 2074-2010, reformado por el Acuerdo No. 001-2020)
 
-**Estado:** D1–D8 FIRMADAS (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · ejecución autorizada solo en staging; producción y paso 99 sin autorizar (§8)
+**Estado:** D1–D8 FIRMADAS (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · staging ejecutado y auditado (§9) · producción autorizada expresamente, ejecutada (pasos 0–3) y auditada el 2026-11-29 (§10): **OLA 16 CERRADA EN PRODUCCIÓN** · paso 99 sin autorizar
 
 **Lote:** `OLA16_RRGM_2020_01` · **Instrumento:** `HN:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` · **Fecha de corte:** 2026-11-29
 **Generador:** `scripts/olas/ola16-rrgm.ts` (sobre `scripts/olas/paquete-ola.ts`, sin cambios) · **Paquete:** `out/ola16-rrgm/paquete/` (no versionado; se regenera byte a byte)
@@ -306,6 +306,87 @@ Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director M
 La promoción en staging coincide con lo firmado y con el ensayo PGlite: conteos, huellas, embeddings y R3, en las tres rutas. No hay hallazgos.
 
 **Producción (`thgrhueckkjdutjvcufp`, pasos 0–3) queda en condiciones de ejecutarse cuando el CLO lo autorice expresamente.** El paso 99 sigue sin autorizar.
+
+## 10. Constancia de ejecución y auditoría en producción
+
+**Ejecución (operador, 2026-11-29).**
+- El CLO **autorizó expresamente** la producción tras la auditoría de staging (§9).
+- Comando: `ejecutar_prod.ps1 -DesdePaso 0 -HastaPaso 3` (`thgrhueckkjdutjvcufp`), desde la rama `feat/fase2-ola16-rrgm-paquete-d5-d8`.
+- Resultado: «OK: pasos completados.».
+- El paso 99 (reversión) **no se ejecutó y sigue sin autorizar**.
+
+**Auditoría de solo lectura (Claude Code, 2026-11-29).** Cada consulta se hizo en `begin transaction read only … rollback`, con `SET LOCAL statement_timeout = '60s'`, a través del MCP de Supabase. **No se escribió en ninguna base.**
+
+### 10.1 Totales de producción
+
+| | Antes (§0, §9.3) | Después | Esperado | Diferencia |
+|---|---:|---:|---:|---:|
+| Filas | 92,381 | **92,413** | 92,413 | +32 |
+| Visibles | 13,149 | **13,181** | 13,181 | +32 |
+| V5 | 8,177 | **8,209** | 8,209 | +32 |
+
+### 10.2 Lote `OLA16_RRGM_2020_01`
+
+| Comprobación | Producción | Esperado |
+|---|---:|---:|
+| Filas / visibles V5 | 32 / 32 | 32 / 32 |
+| PRIMARY vigentes (todas con materia `02_CIVIL`) | 28 (28) | 28 (28) |
+| CONTEXT derogadas (las 4 de 2011, sin `num_articulo_norm`, `false`) | 4 (4) | 4 (4) |
+| Derogadas PRIMARY (prohibido) | 0 | 0 |
+| `num_articulo_norm` distintos | 28 | 28 |
+| Embeddings reales (≠ vector cero) | 32 | 32 |
+| SHA-256 del contenido correcto | 32 | 32 |
+| `vigente_desde` 2011-03-14 / 2020-02-04 | 28 / 4 | 28 / 4 |
+| `fuente_tipo` `codigo` / `adjudicacion` = este pliego / `matriz_sha256` `bb25ff37…` | 32 / 32 / 32 | 32 / 32 / 32 |
+| `promocion_fecha` / `promocion_ola` | 2026-11-29 / OLA16 | 2026-11-29 / OLA16 |
+| Reserva `R2-RRGM` en la metadata | 32 | 32 |
+| Enlaces histórica → vigente / vigente → histórica | 4 / 4 | 4 / 4 |
+| Constancias del expediente §4 (D5(c)) | 3 | 3 |
+| Filas del instrumento fuera del lote | 0 | 0 |
+
+- **Huellas:** el md5 de las 32 parejas `id|hash_contenido` es `98d1c21331457e1c08cc526cef3848db`, idéntico al del paquete firmado (`rows.jsonl` `80758f76…`) y al de staging (§9). Las 32 huellas SHA-256 son las firmadas.
+- **Embeddings:** para las 32 filas, el primer componente, el último y la suma coinciden con el paquete (diferencia máxima 3·10⁻⁷).
+- **Respaldo** `biblioteca_vectores_ola16_rrgm_2020_01_backup`:
+  - existe, con **0 filas** (no había filas previas del Reglamento);
+  - **RLS activa** y sin políticas;
+  - **sin privilegios** para `anon` ni `authenticated` (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES y TRIGGER).
+- **Sin daños colaterales:** el lote de la LGM (`OLA15_LGM_2016_01`) sigue con 87 filas y md5 `id|hash` `e9af934c1bf5c90c42761519f82d95c3`, el mismo de su cierre. Las RPC de producción no cambiaron (`37735385…` / `4392a97a…`).
+
+### 10.3 Reserva R3 en producción
+
+1. **Barrido 1–28** por `resolver_articulo_exacto`:
+   - 28 filas, una por número, 28 ids distintos, todas vigentes y cada una con su id esperado;
+   - **ninguna histórica**;
+   - md5 `id|hash` = `910bdc8ca53aa1857147d2ca274ffa3e`, el de las 28 vigentes del paquete;
+   - los arts. 2, 5, 9 y 11 devuelven el texto de 2020: `080dd001…`, `e105324f…`, `0443485a…`, `fbfb85e4…`.
+2. **Consulta exacta de la aplicación** para 2, 5, 9 y 11: con `es_norma_vigente = true`, del lote solo la versión vigente; con `false`, solo la histórica (paso que la aplicación ya no ejecuta). Como hoy, la consulta por número sin instrumento también trae artículos homónimos de otras normas (21–22 por número); la aplicación los separa por instrumento.
+3. **Semántica con solo vigentes, peor caso** (embedding de cada fila de 2011): en los 4 casos, 20 resultados, **0 históricas**, y la versión de 2020 en la **posición 1**.
+4. **Semántica sin filtro de vigencia:** cada histórica sale en la posición 1, marcada `false`, y el guardián CLO la excluye (`VIGENCIA_FALSE_EXCLUIDA`).
+   - *Nota:* en el caso del art. 2, esta búsqueda sin filtro devolvió 15 resultados en lugar de 20. Es el recorte del pool por el filtro posterior al índice HNSW, ya medido como **M-HNSW** (`docs/retrieval/MEDICION_M_HNSW_2026-11-29.md`). No afecta al aislamiento.
+5. **Barrido semántico completo:** 32 consultas con solo vigentes, una con el embedding de cada fila del lote: **640 resultados (20 por consulta), 0 filas históricas**.
+
+### 10.4 Conclusión
+
+La OLA 16 queda **cerrada en producción**:
+- 32 filas V5, con las huellas firmadas y los embeddings del paquete;
+- las 4 versiones históricas de 2011 quedan aisladas por todas las rutas (R3);
+- el respaldo está blindado, y ninguna fila ajena ni ninguna RPC cambió.
+
+No hay hallazgos nuevos.
+
+**Pendientes:**
+1. **PR documental:** versionar los 4 SQL ejecutados en producción (00–03) en `docs/corpus/produccion-ejecutada/ola16-rrgm/`, como en la OLA 15.
+2. **PR de código D8 (R4):**
+   - registrar `REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` como fundamento citable (catálogo, detector, gate, guardianes);
+   - añadir el lote a `verificar-firmadas.ts` (16 paquetes);
+   - cerrar de raíz el hallazgo **B-R7-RGM**.
+
+   Hasta entonces, las filas salen CONTEXT en la aplicación (`SIN_INSTRUMENT_ID`), que falla cerrado.
+3. **Reservas abiertas:**
+   - `R2-RRGM` (barrido de reformas posteriores a febrero de 2020);
+   - `R4` (cierra con el PR D8);
+   - el paso 99 sigue sin autorizar.
+4. **Fuera de esta OLA:** el candidato **C3** (art. 42(5) de la LGM), que se atenderá a continuación por decisión del CLO.
 
 ## Anexo · Reproducir
 
