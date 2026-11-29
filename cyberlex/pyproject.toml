@@ -12,8 +12,14 @@ license = { text = "Propietario — Firma Legal Fredy Pinel" }
 # ASI04 · cadena de suministro: cero dependencias. Solo biblioteca estándar.
 dependencies = []
 
+[project.optional-dependencies]
+# Sólo para Pkcs11HardwareSigner (equipo de firma). El núcleo no la necesita ni la importa.
+pkcs11 = ["python-pkcs11>=0.7.0"]
+
 [project.scripts]
 cyberlex = "cyberlex.cli:main"
+cyberlex-sign = "cyberlex_signer.cli:main"
 
 [tool.setuptools]
-packages = ["cyberlex"]
+# cyberlex: núcleo verify-only, cero dependencias · cyberlex_signer: lado de la firma
+packages = ["cyberlex", "cyberlex_signer"]

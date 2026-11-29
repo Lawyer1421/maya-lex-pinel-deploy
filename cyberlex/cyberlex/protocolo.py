@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .audit import GENESIS
 from .canon import payload_hash, sha256_obj
-from .errors import IntegrityError
+from .errors import FirmaRechazada, IntegrityError
 from .signing import verificar_dominio
 
 
@@ -41,19 +41,41 @@ class Protocolo:
     def cabeza(self) -> str:
         return self.asientos[-1]["hash"] if self.asientos else GENESIS
 
-    def sellar(self, datos: bytes, acto: str, archivo: str, proveedor, firmante: str,
-               ahora: datetime | None = None) -> dict:
+    def preparar_asiento(self, datos: bytes, acto: str, archivo: str, firmante: str, sellado: str) -> dict:
+        """Asiento sin firma. Determinista: mismos datos, protocolo y sello → mismo hash."""
         if any(a["acto"] == acto for a in self.asientos):
             raise ValueError(f"el acto {acto} ya está sellado; un sello no se reemplaza")
         a = {"seq": len(self.asientos) + 1, "acto": acto, "archivo": Path(archivo).name, **huellas(datos),
-             "sellado": (ahora or datetime.now(timezone.utc)).isoformat(), "prev": self.cabeza, "firmante": firmante}
+             "sellado": sellado, "prev": self.cabeza, "firmante": firmante}
         a["hash"] = sha256_obj(_cuerpo(a))
-        a["firma"] = proveedor.sign_domain("PROTOCOLO", payload_hash(a["hash"])).hex()
+        return a
+
+    def _anexar(self, a: dict) -> dict:
         self.asientos.append(a)
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
         with self.ruta.open("a", encoding="utf-8") as f:
             f.write(json.dumps(a, ensure_ascii=False, sort_keys=True) + "\n")
         return a
+
+    def sellar(self, datos: bytes, acto: str, archivo: str, proveedor, firmante: str,
+               ahora: datetime | None = None) -> dict:
+        """Sellado directo (compatibilidad): firma en el mismo proceso con un SignerProvider."""
+        a = self.preparar_asiento(datos, acto, archivo, firmante, (ahora or datetime.now(timezone.utc)).isoformat())
+        a["firma"] = proveedor.sign_domain("PROTOCOLO", payload_hash(a["hash"])).hex()
+        return self._anexar(a)
+
+    def incorporar(self, asiento: dict, firma_hex: str, registro, **metadatos) -> dict:
+        """Sellado en dos tiempos: añade un asiento preparado con una firma externa, verificándola antes."""
+        if asiento.get("seq") != len(self.asientos) + 1 or asiento.get("prev") != self.cabeza:
+            raise FirmaRechazada("el protocolo cambió desde que se preparó el asiento")
+        if sha256_obj(_cuerpo(asiento)) != asiento.get("hash"):
+            raise FirmaRechazada("el asiento preparado fue alterado")
+        f = registro.obtener(asiento["firmante"])
+        if f is None or f.rol != "notario_titular":
+            raise FirmaRechazada("el firmante del asiento no es un Notario Titular registrado")
+        if not verificar_dominio(f.clave_publica, "PROTOCOLO", payload_hash(asiento["hash"]), bytes.fromhex(firma_hex)):
+            raise FirmaRechazada("la firma del asiento no verifica en el dominio PROTOCOLO")
+        return self._anexar(dict(asiento, firma=firma_hex, **metadatos))
 
     def verificar_cadena(self, registro) -> bool:
         prev = GENESIS

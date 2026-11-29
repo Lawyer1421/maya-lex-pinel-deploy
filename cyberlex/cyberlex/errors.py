@@ -32,3 +32,11 @@ class ModeError(CyberlexError):
 
 class DemoKeyRejected(CyberlexError):
     """Se intentó usar la clave pública de demostración fuera del laboratorio."""
+
+
+class SolicitudInvalida(CyberlexError):
+    """Una SolicitudFirma o un SobreFirmado no cumple el esquema determinista."""
+
+
+class FirmaRechazada(CyberlexError):
+    """Un SobreFirmado no corresponde a su solicitud, al artefacto o al registro."""

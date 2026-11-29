@@ -32,7 +32,7 @@ secundaria) · catálogo cerrado de 14 herramientas (2 puertos de red declarados
 
 ```bash
 cd cyberlex
-python3 -m unittest discover -s tests -t .      # 50 pruebas
+python3 -m unittest discover -s tests -t .      # 80 pruebas
 python3 -m cyberlex demo --salida salida-demo    # genera salida-demo/traza.html
 ```
 
@@ -52,6 +52,40 @@ python3 -m cyberlex firmar-acta --acta salida/EXP-2027-001/acta_preliminar.json 
 python3 -m cyberlex exportar --acta salida/EXP-2027-001/acta_preliminar.json --firma salida/EXP-2027-001/firma.json --registro config/firmantes.json --tipo ejecutivo --salida salida/EXP-2027-001/ejecutivo.md
 ```
 
+## Frontera física de custodia: firma en dos tiempos (recomendado)
+
+La clave privada del titular **nunca** está en el equipo del agente. Entre los dos
+equipos sólo viajan dos archivos JSON, por medio extraíble:
+
+```
+ EQUIPO DEL AGENTE (verify-only)              EQUIPO DE FIRMA (aislado, o token PKCS#11)
+ ─────────────────────────────────            ──────────────────────────────────────────
+ cyberlex preparar-firma-acta ──► solicitud.json ──► cyberlex-sign firmar-solicitud
+                                                      (muestra el resumen, pide confirmación,
+                                                       firma con dominio, autoverifica)
+ cyberlex aplicar-firma-acta  ◄── sobre.json     ◄──┘
+   valida request_id, dominio, firmante, payload_sha256 RECALCULADO desde el acta,
+   clave registrada (nunca la demo) y firma Ed25519 → firma.json → exportar
+```
+
+```bash
+# Una sola vez, en el equipo de firma: exportar la pública para el registro del agente
+cyberlex-sign exportar-publica --clave /media/usb/titular.key --id NOT-PINEL --nombre "Notario Titular" --salida firmante.json
+# Equipo del agente (tiempo 1)
+python3 -m cyberlex preparar-firma-acta --acta salida/EXP-2027-001/acta_preliminar.json --firmante NOT-PINEL --salida /media/usb/solicitud.json
+# Equipo de firma
+cyberlex-sign firmar-solicitud --solicitud /media/usb/solicitud.json --clave /media/usb/titular.key --salida /media/usb/sobre.json
+# Equipo del agente (tiempo 2)
+python3 -m cyberlex aplicar-firma-acta --acta salida/EXP-2027-001/acta_preliminar.json --solicitud /media/usb/solicitud.json --sobre /media/usb/sobre.json --registro config/firmantes.json --salida salida/EXP-2027-001/firma.json
+```
+
+Lo mismo para sesiones y alcances (`preparar-firma --dominio sesion|alcance` → `aplicar-firma`) y
+para el protocolo (`preparar-sellar` → `aplicar-sellar`). Con token o HSM: `pip install 'cyberlex[pkcs11]'`
+y `cyberlex-sign firmar-solicitud --pkcs11-modulo /ruta/modulo.so --token NOTARIA --etiqueta-clave titular`
+(el PIN se pide por teclado o se lee de `CYBERLEX_PKCS11_PIN`, nunca como argumento).
+Las órdenes directas `firmar`, `firmar-acta` y `sellar` se conservan por compatibilidad, pero
+exigen la clave secreta en el mismo equipo.
+
 Sellado de protocolo (Fase 1 del borrador forense):
 
 ```bash
@@ -70,6 +104,8 @@ python3 -m cyberlex verificar-documento --protocolo config/protocolo.jsonl --doc
 | `audit.py` · `custody.py` · `protocolo.py` | Bitácora, cadena de custodia, sellado de actos |
 | `pseudonym.py` · `mrz.py` · `sources.py` · `sanctions.py` · `registral.py` · `alerts.py` | Herramientas del catálogo |
 | `acta.py` · `report.py` | Acta preliminar, compuerta de firma, tres salidas, página de traza |
+| `solicitudes.py` | Firma en dos tiempos: esquema de SolicitudFirma y SobreFirmado, preparar y aplicar (verify-only) |
+| `../cyberlex_signer/` | Paquete hermano del equipo de firma: `AirGappedFileSigner`, `Pkcs11HardwareSigner`, orden `cyberlex-sign` |
 
 Ver `docs/THREAT_MODEL.md` (riesgo residual declarado) y `docs/RELACION_ARQUITECTURA_FORENSE.md`.
 

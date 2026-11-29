@@ -17,3 +17,31 @@ el código **no** cubre y que el despacho debe asumir o mitigar fuera del softwa
 | Entrada falsa pero bien formada | Produce un veredicto falso y trazable. La firma humana es el último filtro. |
 | Sello de tiempo local | El reloj del equipo puede alterarse. Para valor probatorio frente a terceros, combine con un sello de tiempo cualificado externo (RFC 3161) — no implementado. |
 | Base jurídica | El código no afirma normas hondureñas. La base jurídica la consigna y verifica el Notario Titular en el alcance firmado. |
+
+## Frontera física de custodia
+
+La firma y la verificación están en paquetes y equipos distintos:
+
+| Lado | Paquete | Tiene clave privada | Dependencias |
+|---|---|---|---|
+| Agente (preparar, ejecutar, aplicar, exportar) | `cyberlex` | No: sólo claves públicas | Ninguna |
+| Firma (equipo aislado o token) | `cyberlex_signer` | Sí, en archivo 0600 en medio extraíble, o dentro del token PKCS#11 | `python-pkcs11` sólo si se usa token |
+
+Controles que el código hace cumplir (pruebas en `tests/test_frontera.py` y `tests/test_firma_dos_tiempos.py`):
+
+- El núcleo no importa `cyberlex_signer` ni `pkcs11`; las seis órdenes `preparar-*`/`aplicar-*` no tocan funciones de clave.
+- `aplicar-*` exige coincidencia exacta de `request_id`, `dominio` y `firmante_id`; recalcula `payload_sha256` desde el artefacto original (acta, documento y estado del protocolo); exige la clave pública registrada; rechaza siempre la clave de demostración; y verifica la firma Ed25519 en el dominio de la solicitud.
+- El firmante valida la solicitud, muestra un resumen y pide confirmación, firma con prefijo de dominio y **autoverifica** antes de emitir el sobre.
+- `AirGappedFileSigner` exige en POSIX archivo regular, no enlace simbólico, del usuario actual y con permisos 0600.
+
+Riesgo residual de la frontera:
+
+| Límite | Estado |
+|---|---|
+| «Aislado» es una práctica, no un control del software | El código no puede comprobar que el equipo de firma no tenga red ni que la clave esté en un medio extraíble. Es disciplina del despacho. |
+| El titular firma un hash | En ACTA y PROTOCOLO el resumen muestra un hash, no el contenido. El titular debe comparar el `payload_sha256` con el que muestra el equipo del agente, o revisar el acta impresa antes de firmar. |
+| `modo_custodia` es una declaración | La firma no prueba si se hizo con archivo o con token; el campo es trazabilidad, no evidencia. Sólo una atestación del dispositivo podría probarlo (no implementado). |
+| Sin caducidad de solicitudes | Un sobre válido puede aplicarse más tarde mientras el artefacto no cambie. Para el protocolo, el sello de tiempo es `emitido_en` de la solicitud; si el protocolo avanzó, se rechaza. |
+| Doble de PKCS#11 en pruebas | La integración con `python-pkcs11` se probó con un doble que verifica el mecanismo `EDDSA` y los datos firmados, no contra un token real. Validar con el dispositivo del despacho (p. ej. SoftHSM2 o el token físico) antes de usarlo en producción. |
+| Archivo de clave en Windows | Los permisos 0600 no se pueden verificar de forma portable; exige `exigir_permisos_600=False` consciente. |
+

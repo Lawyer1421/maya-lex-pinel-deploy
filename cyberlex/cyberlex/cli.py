@@ -4,6 +4,12 @@ Las órdenes `generar-clave`, `firmar`, `firmar-acta` y `sellar` son de la
 ESTACIÓN DEL TITULAR y usan su clave secreta (vía custody.SignerProvider). La
 orden `ejecutar` (el agente) sólo usa el registro de claves públicas.
 
+Firma en dos tiempos (frontera física de custodia): `preparar-firma`,
+`preparar-firma-acta` y `preparar-sellar` emiten una SolicitudFirma; el equipo
+aislado la firma con `cyberlex-sign`; `aplicar-firma`, `aplicar-firma-acta` y
+`aplicar-sellar` verifican el SobreFirmado. Ninguna de estas seis órdenes lee
+una clave privada.
+
 La clave de DEMOSTRACIÓN se rechaza siempre en la CLI, salvo en `demo`: ni se
 puede firmar con ella ni cargar un registro que la contenga.
 """
@@ -23,6 +29,7 @@ from .expediente import desde_archivo
 from .modes import RegistroSesiones
 from .protocolo import Protocolo
 from .rules import REGLAS
+from . import solicitudes as sol
 from .signing import ROLES, ClaveLocalEd25519, Firmante, RegistroFirmantes, es_clave_demo, firmar
 
 DOMINIOS_CLI = {"sesion": "SESSION", "alcance": "SCOPE"}
@@ -154,6 +161,61 @@ def cmd_verificar_documento(a):
     return 0 if r["estado"] == "integro" else 4
 
 
+# ---- Firma en dos tiempos: órdenes verify-only ---------------------------------
+
+def _escribir_json_det(ruta, d):
+    _escribir(ruta, sol.a_json(d))
+
+
+def _resumen_solicitud(s, ruta):
+    print(f"solicitud {s['request_id']} · dominio {s['dominio']} · firmante {s['firmante_id']}")
+    print(f"payload_sha256 {s['payload_sha256']}")
+    print(f"llévela al equipo de firma: {ruta}")
+
+
+def cmd_preparar_firma(a):
+    s = sol.preparar_firma(_leer(a.cuerpo), DOMINIOS_CLI[a.dominio], a.firmante)
+    _escribir_json_det(a.salida, s)
+    _resumen_solicitud(s, a.salida)
+    return 0
+
+
+def cmd_preparar_firma_acta(a):
+    s = sol.preparar_firma_acta(_leer(a.acta), a.firmante)
+    _escribir_json_det(a.salida, s)
+    _resumen_solicitud(s, a.salida)
+    return 0
+
+
+def cmd_preparar_sellar(a):
+    s = sol.preparar_sellar(Protocolo(a.protocolo), Path(a.documento).read_bytes(), a.acto, a.documento, a.firmante)
+    _escribir_json_det(a.salida, s)
+    _resumen_solicitud(s, a.salida)
+    return 0
+
+
+def cmd_aplicar_firma(a):
+    art = sol.aplicar_firma(_leer(a.solicitud), _leer(a.sobre), _registro(a.registro))
+    _escribir(a.salida, art)
+    print(f"artefacto {art['dominio']} firmado y verificado ({art['modo_custodia']}): {a.salida}")
+    return 0
+
+
+def cmd_aplicar_firma_acta(a):
+    f = sol.aplicar_firma_acta(_leer(a.acta), _leer(a.solicitud), _leer(a.sobre), _registro(a.registro))
+    _escribir(a.salida, f)
+    print(f"firma del acta verificada ({f['modo_custodia']}): {a.salida}")
+    return 0
+
+
+def cmd_aplicar_sellar(a):
+    x = sol.aplicar_sellar(Protocolo(a.protocolo), Path(a.documento).read_bytes(), a.acto, a.documento,
+                           _leer(a.solicitud), _leer(a.sobre), _registro(a.registro))
+    _escribir(a.salida, x)
+    print(f"acto {x['acto']} sellado · seq {x['seq']} · {x['modo_custodia']} · recibo: {a.salida}")
+    return 0
+
+
 def cmd_reglas(_a):
     for r in REGLAS:
         print(f"{r.id}  {r.clase:26s} {r.descripcion}")
@@ -207,11 +269,36 @@ def main(argv=None) -> int:
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--acto")
     p.set_defaults(f=cmd_verificar_documento)
+    p = sp.add_parser("preparar-firma", help="[verify-only] solicitud de firma de sesión o alcance")
+    for k in ("cuerpo", "firmante", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--dominio", choices=tuple(DOMINIOS_CLI), required=True)
+    p.set_defaults(f=cmd_preparar_firma)
+    p = sp.add_parser("preparar-firma-acta", help="[verify-only] solicitud de firma del hash del acta")
+    for k in ("acta", "firmante", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_preparar_firma_acta)
+    p = sp.add_parser("preparar-sellar", help="[verify-only] solicitud de sello de protocolo")
+    for k in ("protocolo", "documento", "acto", "firmante", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_preparar_sellar)
+    p = sp.add_parser("aplicar-firma", help="[verify-only] verifica el sobre y emite el artefacto firmado")
+    for k in ("solicitud", "sobre", "registro", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_aplicar_firma)
+    p = sp.add_parser("aplicar-firma-acta", help="[verify-only] verifica el sobre contra el acta y emite su firma")
+    for k in ("acta", "solicitud", "sobre", "registro", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_aplicar_firma_acta)
+    p = sp.add_parser("aplicar-sellar", help="[verify-only] verifica el sobre y añade el acto al protocolo")
+    for k in ("protocolo", "documento", "acto", "solicitud", "sobre", "registro", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_aplicar_sellar)
     p = sp.add_parser("reglas", help="lista las 40 reglas de inyección")
     p.set_defaults(f=cmd_reglas)
     a = ap.parse_args(argv)
     try:
         return a.f(a)
-    except CyberlexError as e:
+    except (CyberlexError, OSError, json.JSONDecodeError) as e:
         print(f"{type(e).__name__}: {e}", file=sys.stderr)
         return 2
