@@ -1,7 +1,9 @@
 """Caso de LABORATORIO sintético. Ningún dato corresponde a una persona real.
 
 La clave de demostración se deriva de una frase pública: es una clave de
-juguete, conocida por todos. Jamás debe firmar nada real.
+juguete, conocida por todos. Jamás debe firmar nada real. Por eso
+`RegistroFirmantes` rechaza `CLAVE_DEMO_PUBLICA` salvo con `permitir_demo=True`,
+que sólo activa este módulo y las pruebas de laboratorio.
 """
 import hashlib
 from dataclasses import replace
@@ -14,9 +16,11 @@ from .errors import EscalationError
 from .expediente import desde_dict
 from .modes import Material, RegistroSesiones, responder_frase
 from .mrz import construir_td3
-from .signing import Firmante, RegistroFirmantes, firmar
+from .signing import ClaveLocalEd25519, Firmante, RegistroFirmantes, firmar
 
 CLAVE_DEMO = hashlib.sha256(b"CYBERLEX-DEMO-CLAVE-PUBLICA-SOLO-LABORATORIO-SINTETICO").digest()
+CLAVE_DEMO_PUBLICA = ed25519.public_key(CLAVE_DEMO)
+PROVEEDOR_DEMO = ClaveLocalEd25519(CLAVE_DEMO)
 TITULAR = "NOT-PINEL"
 INICIO = datetime(2027, 1, 1, 15, 0, tzinfo=timezone.utc)
 
@@ -34,7 +38,7 @@ RECIBO = ("Recibo de pago sintético a favor de Ana Sintética Prueba, DNI 0801-
 
 def registro() -> RegistroFirmantes:
     return RegistroFirmantes([Firmante(TITULAR, "notario_titular", "Notario Titular (clave DEMO)",
-                                       ed25519.public_key(CLAVE_DEMO))])
+                                       CLAVE_DEMO_PUBLICA)], permitir_demo=True)
 
 
 def caso(id_="LAB-2027-001", material="laboratorio") -> dict:
@@ -70,7 +74,7 @@ def _sesion(sid, modo, rol, case_ref="", auditado=""):
          "issued_at": "2027-01-01T00:00:00Z", "expires_at": "2027-01-02T00:00:00Z"}
     if auditado:
         c["audited_holder_id"] = auditado
-    return firmar(c, CLAVE_DEMO, TITULAR)
+    return firmar(c, PROVEEDOR_DEMO, TITULAR, dominio="SESSION")
 
 
 def sesiones() -> RegistroSesiones:
@@ -88,7 +92,7 @@ def alcance(proposito="debida_diligencia", expediente="LAB-2027-001", acciones=N
     return firmar({"id": "ALC-2027-001", "expediente": expediente, "acciones": acciones, "proposito": proposito,
                    "base_juridica": "[A consignar y verificar por el Notario Titular]",
                    "consentimiento_informado": True, "vigente_desde": "2027-01-01", "vigente_hasta": "2027-01-31"},
-                  CLAVE_DEMO, TITULAR)
+                  PROVEEDOR_DEMO, TITULAR, dominio="SCOPE")
 
 
 def ejecutar_demo() -> dict:

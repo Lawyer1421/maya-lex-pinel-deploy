@@ -29,7 +29,7 @@ class Alcance:
 
 def verificar_alcance(artefacto: dict, registro: RegistroFirmantes, sesion: Sesion,
                       expediente_id: str, ahora: datetime) -> Alcance:
-    emisor = verificar(artefacto, registro, roles=("notario_titular",))
+    emisor = verificar(artefacto, registro, roles=("notario_titular",), dominio="SCOPE")
     if emisor is None:
         raise AuthorizationError("alcance sin firma válida del Notario Titular")
     c = artefacto["cuerpo"]

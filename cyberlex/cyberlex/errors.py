@@ -28,3 +28,7 @@ class ExportRejected(CyberlexError):
 
 class ModeError(CyberlexError):
     """El modo de sesión no admite el objetivo, el material, el alcance o la acción."""
+
+
+class DemoKeyRejected(CyberlexError):
+    """Se intentó usar la clave pública de demostración fuera del laboratorio."""

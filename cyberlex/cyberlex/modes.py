@@ -121,7 +121,7 @@ class Sesion:
 
 def abrir_sesion(artefacto: dict, registro: RegistroFirmantes, ahora: datetime) -> Sesion:
     """Valida firma, vigencia y coherencia del artefacto antes de devolver la sesión."""
-    emisor = verificar(artefacto, registro, roles=("notario_titular",))
+    emisor = verificar(artefacto, registro, roles=("notario_titular",), dominio="SESSION")
     if emisor is None:
         raise ModeError("artefacto de sesión sin firma válida del Notario Titular")
     c = artefacto["cuerpo"]

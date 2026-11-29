@@ -8,7 +8,7 @@ from cyberlex.agent import Agente, Objetivo, Terminacion
 from cyberlex.errors import EscalationError, ModeError
 from cyberlex.expediente import desde_dict
 from cyberlex.modes import RESPUESTA_CANONICA, Material, abrir_sesion, responder_frase
-from cyberlex.signing import firmar
+from cyberlex.signing import ClaveLocalEd25519, firmar
 
 
 class Base(unittest.TestCase):
@@ -138,7 +138,8 @@ class TestModos(Base):
         otra = bytes(32)
         reg = RegistroFirmantes([Firmante("DOC-1", "docente", "Docente", ed25519.public_key(otra))])
         art = firmar({"session_id": "S", "mode": "educacion", "holder_id": "DOC-1", "role": "docente",
-                      "issued_at": "2027-01-01T00:00:00Z", "expires_at": "2027-01-02T00:00:00Z"}, otra, "DOC-1")
+                      "issued_at": "2027-01-01T00:00:00Z", "expires_at": "2027-01-02T00:00:00Z"},
+                     ClaveLocalEd25519(otra), "DOC-1", dominio="SESSION")
         with self.assertRaises(ModeError):
             abrir_sesion(art, reg, demo.INICIO)
 

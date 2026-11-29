@@ -1,8 +1,11 @@
 """Línea de órdenes de CYBERLEX.
 
-Las órdenes `generar-clave`, `firmar` y `firmar-acta` son de la ESTACIÓN DEL
-TITULAR y usan su clave secreta. La orden `ejecutar` (el agente) sólo usa el
-registro de claves públicas.
+Las órdenes `generar-clave`, `firmar`, `firmar-acta` y `sellar` son de la
+ESTACIÓN DEL TITULAR y usan su clave secreta (vía custody.SignerProvider). La
+orden `ejecutar` (el agente) sólo usa el registro de claves públicas.
+
+La clave de DEMOSTRACIÓN se rechaza siempre en la CLI, salvo en `demo`: ni se
+puede firmar con ella ni cargar un registro que la contenga.
 """
 import argparse
 import json
@@ -15,12 +18,14 @@ from . import acta as acta_mod
 from . import ed25519
 from .agent import Agente, Objetivo
 from .audit import Bitacora
-from .errors import CyberlexError, ExportRejected
+from .errors import CyberlexError, DemoKeyRejected, ExportRejected
 from .expediente import desde_archivo
 from .modes import RegistroSesiones
 from .protocolo import Protocolo
 from .rules import REGLAS
-from .signing import ROLES, Firmante, RegistroFirmantes, firmar
+from .signing import ROLES, ClaveLocalEd25519, Firmante, RegistroFirmantes, es_clave_demo, firmar
+
+DOMINIOS_CLI = {"sesion": "SESSION", "alcance": "SCOPE"}
 
 
 def _leer(ruta):
@@ -36,8 +41,17 @@ def _escribir(ruta, contenido, nuevo=True):
                     json.dumps(contenido, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def _clave(ruta) -> bytes:
-    return bytes.fromhex(Path(ruta).read_text(encoding="utf-8").strip())
+def _clave(ruta) -> ClaveLocalEd25519:
+    """Carga la clave secreta del titular como SignerProvider. Rechaza la clave demo."""
+    proveedor = ClaveLocalEd25519(bytes.fromhex(Path(ruta).read_text(encoding="utf-8").strip()))
+    if es_clave_demo(proveedor.public_key_bytes()):
+        raise DemoKeyRejected("la clave de DEMOSTRACIÓN no puede firmar fuera del laboratorio")
+    return proveedor
+
+
+def _registro(ruta) -> RegistroFirmantes:
+    """Registro de producción: nunca admite la clave pública de demostración."""
+    return RegistroFirmantes.desde_archivo(ruta, permitir_demo=False)
 
 
 def cmd_demo(a):
@@ -66,7 +80,7 @@ def cmd_generar_clave(a):
     fd = os.open(sec, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write(s.hex() + "\n")
-    reg = RegistroFirmantes.desde_archivo(a.registro) if Path(a.registro).exists() else RegistroFirmantes([])
+    reg = _registro(a.registro) if Path(a.registro).exists() else RegistroFirmantes([])
     d = reg.a_dict()
     d["firmantes"] = [x for x in d["firmantes"] if x["id"] != a.id]
     d["firmantes"].append({"id": a.id, "rol": a.rol, "nombre": a.nombre, "clave_publica": ed25519.public_key(s).hex()})
@@ -77,13 +91,13 @@ def cmd_generar_clave(a):
 
 
 def cmd_firmar(a):
-    _escribir(a.salida, firmar(_leer(a.cuerpo), _clave(a.clave), a.firmante))
+    _escribir(a.salida, firmar(_leer(a.cuerpo), _clave(a.clave), a.firmante, dominio=DOMINIOS_CLI[a.dominio]))
     print(f"artefacto firmado: {a.salida}")
     return 0
 
 
 def cmd_ejecutar(a):
-    reg = RegistroFirmantes.desde_archivo(a.registro)
+    reg = _registro(a.registro)
     sesion = RegistroSesiones.desde_archivo(a.sesiones).abrir(a.sesion, reg, datetime.now(timezone.utc))
     out = Path(a.salida)
     out.mkdir(parents=True, exist_ok=True)
@@ -111,7 +125,7 @@ def cmd_firmar_acta(a):
 def cmd_exportar(a):
     firma = _leer(a.firma) if a.firma and Path(a.firma).exists() else None
     try:
-        texto = acta_mod.exportar(_leer(a.acta), firma, RegistroFirmantes.desde_archivo(a.registro), a.tipo)
+        texto = acta_mod.exportar(_leer(a.acta), firma, _registro(a.registro), a.tipo)
     except ExportRejected as e:
         print(f"rechazado: {e}", file=sys.stderr)
         return 3
@@ -134,7 +148,7 @@ def cmd_sellar(a):
 
 
 def cmd_verificar_documento(a):
-    r = Protocolo(a.protocolo).verificar(Path(a.documento).read_bytes(), RegistroFirmantes.desde_archivo(a.registro),
+    r = Protocolo(a.protocolo).verificar(Path(a.documento).read_bytes(), _registro(a.registro),
                                          a.acto)
     print(json.dumps(r, ensure_ascii=False, indent=2))
     return 0 if r["estado"] == "integro" else 4
@@ -159,9 +173,11 @@ def main(argv=None) -> int:
     p.add_argument("--secreta", required=True)
     p.add_argument("--registro", required=True)
     p.set_defaults(f=cmd_generar_clave)
-    p = sp.add_parser("firmar", help="[titular] firma un cuerpo de alcance o de sesión")
+    p = sp.add_parser("firmar", help="[titular] firma un cuerpo de sesión o de alcance con su dominio")
     for k in ("cuerpo", "clave", "firmante", "salida"):
         p.add_argument(f"--{k}", required=True)
+    p.add_argument("--dominio", choices=tuple(DOMINIOS_CLI), required=True,
+                   help="sesion → CYBERLEX:SESSION:v1 · alcance → CYBERLEX:SCOPE:v1")
     p.set_defaults(f=cmd_firmar)
     p = sp.add_parser("ejecutar", help="ejecuta el agente sobre un expediente")
     for k in ("expediente", "alcance", "registro", "sesiones", "sesion", "objetivo", "salida"):

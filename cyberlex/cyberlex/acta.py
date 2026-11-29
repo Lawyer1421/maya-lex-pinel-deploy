@@ -5,10 +5,10 @@ desbloquea las tres salidas: ejecutivo, tecnico, anexo_notarial.
 """
 import json
 
-from . import ed25519
-from .canon import sha256_obj
+from .canon import payload_hash, sha256_obj
 from .clock import fecha_larga
 from .errors import ExportRejected
+from .signing import verificar_dominio
 from .sources import MARCOS_VERIFICADOS
 
 DESCARGO = ("CYBERLEX opera bajo estricta ética. Este documento es un ACTA PRELIMINAR de apoyo técnico, no un "
@@ -70,17 +70,21 @@ def sha256_acta(acta: dict) -> str:
     return sha256_obj(acta)
 
 
-def firmar_acta(acta: dict, clave_secreta: bytes, firmante_id: str) -> dict:
-    """Uso exclusivo de la estación del titular. El agente no llama a esta función."""
+def firmar_acta(acta: dict, firmante, firmante_id: str) -> dict:
+    """Uso exclusivo de la estación del titular. El agente no llama a esta función.
+
+    `firmante` cumple custody.SignerProvider. Dominio: ACTA.
+    """
     h = sha256_acta(acta)
-    return {"acta_sha256": h, "firmante": firmante_id, "firma": ed25519.sign(clave_secreta, h.encode()).hex()}
+    return {"dominio": "ACTA", "acta_sha256": h, "firmante": firmante_id,
+            "firma": firmante.sign_domain("ACTA", payload_hash(h)).hex()}
 
 
 def verificar_firma(acta: dict, firma: dict | None, registro):
     if not firma:
         return None
     h = sha256_acta(acta)
-    if firma.get("acta_sha256") != h:
+    if firma.get("dominio") != "ACTA" or firma.get("acta_sha256") != h:
         return None
     f = registro.obtener(firma.get("firmante", ""))
     if f is None or f.rol != "notario_titular":
@@ -89,7 +93,7 @@ def verificar_firma(acta: dict, firma: dict | None, registro):
         sig = bytes.fromhex(firma["firma"])
     except (KeyError, ValueError):
         return None
-    return f if ed25519.verify(f.clave_publica, h.encode(), sig) else None
+    return f if verificar_dominio(f.clave_publica, "ACTA", payload_hash(h), sig) else None
 
 
 def render_markdown(acta: dict, firmado_por=None) -> str:

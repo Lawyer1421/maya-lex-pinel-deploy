@@ -5,18 +5,18 @@ registra SHA-256 y SHA3-256 del archivo, el sello de tiempo local y el hash
 del acto anterior; el titular firma (Ed25519) el hash del asiento. Alterar un
 solo byte del documento lo vuelve «alterado» al verificar.
 
-El sellado es un acto del TITULAR (usa su clave secreta). La verificación sólo
-necesita claves públicas.
+El sellado es un acto del TITULAR (recibe un custody.SignerProvider). La
+verificación sólo necesita claves públicas. Dominio de firma: PROTOCOLO.
 """
 import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import ed25519
 from .audit import GENESIS
-from .canon import sha256_obj
+from .canon import payload_hash, sha256_obj
 from .errors import IntegrityError
+from .signing import verificar_dominio
 
 
 def huellas(datos: bytes) -> dict:
@@ -41,14 +41,14 @@ class Protocolo:
     def cabeza(self) -> str:
         return self.asientos[-1]["hash"] if self.asientos else GENESIS
 
-    def sellar(self, datos: bytes, acto: str, archivo: str, clave_secreta: bytes, firmante: str,
+    def sellar(self, datos: bytes, acto: str, archivo: str, proveedor, firmante: str,
                ahora: datetime | None = None) -> dict:
         if any(a["acto"] == acto for a in self.asientos):
             raise ValueError(f"el acto {acto} ya está sellado; un sello no se reemplaza")
         a = {"seq": len(self.asientos) + 1, "acto": acto, "archivo": Path(archivo).name, **huellas(datos),
              "sellado": (ahora or datetime.now(timezone.utc)).isoformat(), "prev": self.cabeza, "firmante": firmante}
         a["hash"] = sha256_obj(_cuerpo(a))
-        a["firma"] = ed25519.sign(clave_secreta, a["hash"].encode()).hex()
+        a["firma"] = proveedor.sign_domain("PROTOCOLO", payload_hash(a["hash"])).hex()
         self.asientos.append(a)
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
         with self.ruta.open("a", encoding="utf-8") as f:
@@ -61,7 +61,8 @@ class Protocolo:
             f = registro.obtener(a.get("firmante", ""))
             if (a.get("seq") != i or a.get("prev") != prev or sha256_obj(_cuerpo(a)) != a.get("hash")
                     or f is None or f.rol != "notario_titular"
-                    or not ed25519.verify(f.clave_publica, a["hash"].encode(), bytes.fromhex(a["firma"]))):
+                    or not verificar_dominio(f.clave_publica, "PROTOCOLO", payload_hash(a["hash"]),
+                                             bytes.fromhex(a["firma"]))):
                 return False
             prev = a["hash"]
         return True

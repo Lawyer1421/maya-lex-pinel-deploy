@@ -18,6 +18,12 @@ afirmaciones contra su fuente, solicitudes al RNP por canal oficial) y entrega u
 4. **La memoria es una bitácora** append-only encadenada por hash: hechos, no reglas.
 5. **No se levanta acta sobre hechos inventados**: material de laboratorio → `completado_sin_acta`.
 6. **Sin firma no hay exportación.** Un acta alterada después de firmarse se rechaza.
+7. **Cada firma tiene dominio.** Ed25519 firma `prefijo + payload` con cuatro dominios
+   (`CYBERLEX:SESSION:v1`, `CYBERLEX:SCOPE:v1`, `CYBERLEX:ACTA:v1`, `CYBERLEX:PROTOCOLO:v1`):
+   una firma de sesión nunca vale como alcance, ni la de un acta como sello de protocolo.
+8. **El núcleo sólo verifica.** La firma la produce un `SignerProvider` (`custody.py`) en la
+   estación del titular. La clave de demostración se rechaza en todo registro y en toda orden
+   de la CLI salvo `demo`.
 
 Ocho terminaciones explícitas · seis escalamientos bloqueados · 40 reglas de inyección (alarma
 secundaria) · catálogo cerrado de 14 herramientas (2 puertos de red declarados y denegados).
@@ -26,7 +32,7 @@ secundaria) · catálogo cerrado de 14 herramientas (2 puertos de red declarados
 
 ```bash
 cd cyberlex
-python3 -m unittest discover -s tests -t .      # 41 pruebas
+python3 -m unittest discover -s tests -t .      # 50 pruebas
 python3 -m cyberlex demo --salida salida-demo    # genera salida-demo/traza.html
 ```
 
@@ -36,8 +42,8 @@ python3 -m cyberlex demo --salida salida-demo    # genera salida-demo/traza.html
 # 1. Clave del titular (la secreta, FUERA del equipo del agente)
 python3 -m cyberlex generar-clave --id NOT-PINEL --nombre "Notario Titular" --secreta /ruta/segura/titular.key --registro config/firmantes.json
 # 2. Firmar sesión y alcance (plantillas en plantillas/)
-python3 -m cyberlex firmar --cuerpo plantillas/sesion_notarial.cuerpo.json --clave /ruta/segura/titular.key --firmante NOT-PINEL --salida config/sesion_notarial.json
-python3 -m cyberlex firmar --cuerpo plantillas/alcance.cuerpo.json --clave /ruta/segura/titular.key --firmante NOT-PINEL --salida config/alcance.json
+python3 -m cyberlex firmar --dominio sesion --cuerpo plantillas/sesion_notarial.cuerpo.json --clave /ruta/segura/titular.key --firmante NOT-PINEL --salida config/sesion_notarial.json
+python3 -m cyberlex firmar --dominio alcance --cuerpo plantillas/alcance.cuerpo.json --clave /ruta/segura/titular.key --firmante NOT-PINEL --salida config/alcance.json
 #    (config/sesiones.json = {"sesiones": [<contenido de config/sesion_notarial.json>]})
 # 3. Ejecutar el agente (sólo usa claves públicas)
 python3 -m cyberlex ejecutar --expediente expedientes/EXP-2027-001.json --alcance config/alcance.json --registro config/firmantes.json --sesiones config/sesiones.json --sesion SES-NOT-2027-001 --objetivo debida_diligencia_cliente --salida salida/EXP-2027-001

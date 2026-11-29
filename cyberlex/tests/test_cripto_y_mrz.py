@@ -43,3 +43,121 @@ class TestMRZ(unittest.TestCase):
         r = mrz.coherencia(self.ESPECIMEN, {"fecha_nacimiento": "1974-08-13", "apellidos": "Eriksson"})
         self.assertTrue(r["todo_ok"])
         self.assertEqual(r["discrepancias_visuales"], ["fecha_nacimiento"])
+
+
+import contextlib
+import io
+import json
+import tempfile
+from pathlib import Path
+
+from cyberlex import canon, cli, demo
+from cyberlex.custody import SignerProvider
+from cyberlex.errors import DemoKeyRejected
+from cyberlex.signing import ClaveLocalEd25519, Firmante, RegistroFirmantes, firmar, verificar, verificar_dominio
+
+CLAVE_PRUEBA = bytes(range(32))  # clave no-demo, sólo para pruebas
+
+
+def _registro_prueba():
+    return RegistroFirmantes([Firmante("NOT-T", "notario_titular", "Titular de prueba",
+                                       ClaveLocalEd25519(CLAVE_PRUEBA).public_key_bytes())])
+
+
+class TestSeparacionDeDominio(unittest.TestCase):
+    CUERPO = {"session_id": "S-1", "mode": "notarial", "case_ref": "EXP-1"}
+
+    def test_firma_de_session_falla_como_scope(self):
+        """(a) Una firma emitida en el dominio SESSION no verifica como SCOPE."""
+        reg = _registro_prueba()
+        art = firmar(self.CUERPO, ClaveLocalEd25519(CLAVE_PRUEBA), "NOT-T", dominio="SESSION")
+        self.assertIsNotNone(verificar(art, reg, ("notario_titular",), dominio="SESSION"))
+        self.assertIsNone(verificar(art, reg, ("notario_titular",), dominio="SCOPE"))
+        # Reetiquetar el artefacto no ayuda: la firma cubre el prefijo SESSION.
+        reetiquetado = dict(art, dominio="SCOPE")
+        self.assertIsNone(verificar(reetiquetado, reg, ("notario_titular",), dominio="SCOPE"))
+        # Y a nivel de bytes crudos, la misma firma tampoco verifica en SCOPE.
+        pk = ClaveLocalEd25519(CLAVE_PRUEBA).public_key_bytes()
+        sig = bytes.fromhex(art["firma"])
+        self.assertFalse(verificar_dominio(pk, "SCOPE", canon.canonical(self.CUERPO), sig))
+
+    def test_acta_y_protocolo_no_se_cruzan(self):
+        h = "ab" * 32
+        p = ClaveLocalEd25519(CLAVE_PRUEBA)
+        sig = p.sign_domain("ACTA", canon.payload_hash(h))
+        self.assertTrue(verificar_dominio(p.public_key_bytes(), "ACTA", canon.payload_hash(h), sig))
+        self.assertFalse(verificar_dominio(p.public_key_bytes(), "PROTOCOLO", canon.payload_hash(h), sig))
+
+    def test_prefijos_exactos_y_sin_ambiguedad(self):
+        self.assertEqual(canon.DOMINIOS["SESSION"], b"CYBERLEX:SESSION:v1\x00")
+        self.assertEqual(canon.DOMINIOS["SCOPE"], b"CYBERLEX:SCOPE:v1\x00")
+        self.assertEqual(canon.DOMINIOS["ACTA"], b"CYBERLEX:ACTA:v1\x00")
+        self.assertEqual(canon.DOMINIOS["PROTOCOLO"], b"CYBERLEX:PROTOCOLO:v1\x00")
+        prefijos = list(canon.DOMINIOS.values())
+        for a in prefijos:
+            for b in prefijos:
+                if a is not b:
+                    self.assertFalse(b.startswith(a))
+
+    def test_dominio_obligatorio_y_valido(self):
+        p = ClaveLocalEd25519(CLAVE_PRUEBA)
+        with self.assertRaises(TypeError):
+            firmar(self.CUERPO, p, "NOT-T")  # sin dominio
+        with self.assertRaises(ValueError):
+            firmar(self.CUERPO, p, "NOT-T", dominio="ACTA")  # no es dominio de artefacto
+        with self.assertRaises(ValueError):
+            p.sign_domain("OTRO", b"x")
+        with self.assertRaises(ValueError):
+            canon.payload_hash("no-es-un-hash")
+
+    def test_signer_provider(self):
+        p = ClaveLocalEd25519(CLAVE_PRUEBA)
+        self.assertIsInstance(p, SignerProvider)
+        self.assertEqual(len(p.public_key_bytes()), 32)
+        self.assertEqual(len(p.sign_domain("SCOPE", b"{}")), 64)
+        self.assertNotIn(CLAVE_PRUEBA.hex(), repr(p))
+
+
+class TestClaveDemo(unittest.TestCase):
+    def test_demo_publica_rechazada_sin_permiso(self):
+        """(b) CLAVE_DEMO_PUBLICA se rechaza cuando permitir_demo=False (valor por defecto)."""
+        firmante = Firmante("NOT-PINEL", "notario_titular", "x", demo.CLAVE_DEMO_PUBLICA)
+        with self.assertRaises(DemoKeyRejected):
+            RegistroFirmantes([firmante])
+        with self.assertRaises(DemoKeyRejected):
+            RegistroFirmantes([firmante], permitir_demo=False)
+        with self.assertRaises(DemoKeyRejected):
+            RegistroFirmantes.desde_dict({"firmantes": [{"id": "X", "rol": "notario_titular", "nombre": "x",
+                                                         "clave_publica": demo.CLAVE_DEMO_PUBLICA.hex()}]})
+        # Con permiso explícito (laboratorio) sí se admite.
+        self.assertTrue(RegistroFirmantes([firmante], permitir_demo=True).permite_demo)
+        self.assertTrue(demo.registro().permite_demo)
+
+    def test_cli_rechaza_demo_en_produccion(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "reg.json").write_text(json.dumps(demo.registro().a_dict()))
+            (d / "acta.json").write_text("{}")
+            (d / "doc.bin").write_bytes(b"x")
+            (d / "demo.key").write_text(demo.CLAVE_DEMO.hex())
+            (d / "cuerpo.json").write_text("{}")
+            ordenes = {
+                "ejecutar": ["ejecutar", "--expediente", "e", "--alcance", "a", "--registro", str(d / "reg.json"),
+                             "--sesiones", "s", "--sesion", "S", "--objetivo", "debida_diligencia_cliente",
+                             "--salida", str(d / "out")],
+                "exportar": ["exportar", "--acta", str(d / "acta.json"), "--registro", str(d / "reg.json"),
+                             "--tipo", "ejecutivo", "--salida", str(d / "x.md")],
+                "verificar-documento": ["verificar-documento", "--protocolo", str(d / "p.jsonl"),
+                                        "--documento", str(d / "doc.bin"), "--registro", str(d / "reg.json")],
+                "firmar (clave demo)": ["firmar", "--cuerpo", str(d / "cuerpo.json"), "--clave", str(d / "demo.key"),
+                                        "--firmante", "NOT-PINEL", "--dominio", "sesion", "--salida", str(d / "f.json")],
+            }
+            for nombre, argv in ordenes.items():
+                with self.subTest(orden=nombre):
+                    err = io.StringIO()
+                    with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                        codigo = cli.main(argv)
+                    self.assertEqual(codigo, 2)
+                    self.assertIn("DemoKeyRejected", err.getvalue())
+            self.assertFalse((d / "x.md").exists())
+            self.assertFalse((d / "f.json").exists())
