@@ -57,18 +57,23 @@ const RE_CABECERA = /Gaceta|REP[UÚ]BLICA\s+DE\s+HONDURAS|TEGUCIGALPA|MARZO\s+DE
 const RE_PIE = /^\s*A\.?\s*[|I1l]?\s*\d{1,2}\s*[|I1l]?\s*$/;
 
 /** OCR de las 9 páginas del articulado en los tres modos. Devuelve, por modo, la secuencia de líneas de todas las columnas en orden de lectura. */
-export function ocr(rehacer: boolean): { porModo: Record<Modo, Linea[]>; geo: unknown[] } {
-  const raw = readFileSync(PDF_RRGM);
-  if (sha256(raw) !== SHA_RRGM) throw new Error('el escaneo del Reglamento no es el diagnosticado (0af76a20…)');
-  mkdirSync(join(SALIDA, 'img'), { recursive: true });
+export interface FuenteOcr { pdf: string; sha: string; salida: string }
+/** Testigo base (100 ppi, gris). El segundo testigo (CCIT, 150 ppi, color) usa la misma función con otra FuenteOcr. */
+export const FUENTE_BASE: FuenteOcr = { pdf: PDF_RRGM, sha: SHA_RRGM, salida: SALIDA };
+
+export function ocr(rehacer: boolean, fuente: FuenteOcr = FUENTE_BASE): { porModo: Record<Modo, Linea[]>; geo: unknown[] } {
+  const { pdf, salida } = fuente;
+  const raw = readFileSync(pdf);
+  if (sha256(raw) !== fuente.sha) throw new Error(`el escaneo ${pdf} no es el diagnosticado (${fuente.sha.slice(0, 8)}…)`);
+  mkdirSync(join(salida, 'img'), { recursive: true });
   const porModo = { psm4: [], psm6: [], renglones: [] } as Record<Modo, Linea[]>;
   const geo: unknown[] = [];
   for (let pagina = 1; pagina <= PAGINAS; pagina++) {
-    const g = geometria(PDF_RRGM, pagina, SALIDA);
+    const g = geometria(pdf, pagina, salida);
     for (const [columna, x, w] of [['izq', 0, g.corte], ['der', g.corte, g.ancho - g.corte]] as Array<['izq' | 'der', number, number]>) {
-      const img = join(SALIDA, 'img', `p${String(pagina).padStart(2, '0')}_${columna}`);
+      const img = join(salida, 'img', `p${String(pagina).padStart(2, '0')}_${columna}`);
       if (rehacer || !existsSync(`${img}.png`)) execFileSync(PDFTOPPM, ['-gray', '-png', '-r', String(PPI), '-f', String(pagina), '-l', String(pagina), '-singlefile',
-        '-x', String(x), '-y', '0', '-W', String(w), '-H', String(g.alto), PDF_RRGM, img]);
+        '-x', String(x), '-y', '0', '-W', String(w), '-H', String(g.alto), pdf, img]);
       for (const modo of MODOS) {
         const base = `${img}_${modo}`;
         let mapa: Array<{ y0: number; ny0: number }> | null = null;
@@ -249,7 +254,7 @@ export const RESOLUCIONES: Readonly<Record<string, { texto: string; motivo: stri
   '4d11': { texto: 'número URSAC según se define en el Artículo 2(l) de', motivo: 'imagen: «2(l)» (OCR: «2(1)»)' },
   '4d13': { texto: '(ii) El tipo de identificación, ya sea “Comerciante Social,” si', motivo: 'imagen: «(ii)» (OCR: «(i)»)' },
   '4d20': { texto: '(b) La información registral en relación al deudor garante que sea', motivo: 'imagen: «La información» (OCR pegó)' },
-  '4d26': { texto: '(ii) La dirección física del deudor garante en Honduras.', motivo: 'imagen: «(ii)» (OCR: «(ú)»); la «ç» final es una mancha' },
+  '4d26': { texto: '(ii) La dirección fisica del deudor garante en Honduras.', motivo: 'imagen: «(ii)» (OCR: «(ú)»); «fisica» IMPRESO sin tilde (ligadura «fi», confirmado por el segundo testigo (CCIT 6ddef96e, 150 ppi)); la «ç» final, presente en ambos testigos, es una marca no textual tras el punto final' },
   '4d32': { texto: 'Artículo 10. Identificación del Deudor Garante –', motivo: 'imagen: raya «–»' },
   '4d40': { texto: '(i) El número único de identificación personal según se define', motivo: 'imagen' },
   '4d41': { texto: 'en el Artículo 2(k) de este Reglamento; y,', motivo: 'imagen: el OCR partió el renglón' },
@@ -260,6 +265,7 @@ export const RESOLUCIONES: Readonly<Record<string, { texto: string; motivo: stri
   // ── pág. 5 ──
   '5i02': { texto: '(c) La información registral en relación al deudor garante que sea', motivo: 'imagen: «La información» (OCR pegó)' },
   '5i05': { texto: '(i) El nombre del deudor garante según aparezca en el', motivo: 'imagen: numeral «(i)» (perdido por el OCR)' },
+  '5i13': { texto: '(d) La dirección fisica del deudor garante en Honduras.', motivo: 'cotejo de doble testigo: «fisica» IMPRESO sin tilde (ligadura «fi»; segundo testigo (CCIT 6ddef96e, 150 ppi))' },
   '5i16': { texto: 'Artículo 11. Identificación del Acreedor Garantizado –', motivo: 'imagen: raya «–»' },
   '5i21': { texto: '(i) El número de identificación del comerciante social según', motivo: 'imagen: «(i)» (OCR: «(1)»)' },
   '5i23': { texto: 'número URSAC según se define en el Artículo 2(l) de', motivo: 'imagen: «2(l)» (OCR: «2(1)»)' },
@@ -272,13 +278,14 @@ export const RESOLUCIONES: Readonly<Record<string, { texto: string; motivo: stri
   '5d17': { texto: 'de identificación. El nombre deberá proveerse en las', motivo: 'imagen: punto tras «identificación» (OCR: coma)' },
   '5d19': { texto: 'pantalla desplegada a los tenedores de cuentas de usuario,', motivo: 'imagen: «desplegada a los» (el OCR perdió «a»)' },
   '5d21': { texto: 'de apellido(s), primer nombre y cualquier nombre\nadicional; y,', motivo: 'imagen: renglón «adicional; y,» perdido por las tres lecturas' },
-  '5d22': { texto: '(vi) La dirección física del acreedor garantizado.', motivo: 'imagen: «física»' },
+  '5d22': { texto: '(vi) La dirección fisica del acreedor garantizado.', motivo: 'imagen: «fisica» IMPRESO sin tilde (ligadura «fi», confirmado por el segundo testigo (CCIT 6ddef96e, 150 ppi); el 11(a)(vi) sí lleva «física»)' },
   // ── pág. 6 ──
   '6i03': { texto: '(a) Quien presente los formularios registrales en papel deberá', motivo: 'imagen: literal «(a)» IMPRESO así tras el 13(c) (la secuencia del original es a, b, c, a, d; posible errata: «(d)»); se conserva' },
   '6i04': { texto: 'incluir a los deudores garantes y acreedores garantizados\nadicionales en el formulario registral para información adicional', motivo: 'imagen: renglón perdido por las tres lecturas' },
   '6i05': { texto: '– acreedores y/o deudores. El formulario registral para', motivo: 'imagen: raya «–» al inicio' },
   '6i06': { texto: 'información adicional – acreedores y/o deudores únicamente', motivo: 'imagen: raya «–»' },
   '6i15': { texto: 'añada más de dos deudores garantes o más de un acreedor', motivo: 'imagen: «un» con mancha (OCR: «uri»)' },
+  '6i22': { texto: 'o específica de los bienes garantizadores de conformidad con', motivo: 'cotejo de doble testigo: «específica» con tilde, nítida en el segundo testigo (CCIT 6ddef96e, 150 ppi); a 100 ppi la base no la distingue' },
   '6i21': { texto: '(a) La información registral deberá incluir una descripción genérica', motivo: 'imagen (OCR: «Lainfornaciónregistral»)' },
   '6i35': { texto: 'por el deudor garante durante el período de vigencia de la\nInscripción.', motivo: 'imagen: renglón «Inscripción.» perdido por las tres lecturas' },
   '6i37': { texto: 'con número de serie según se define en el Artículo 2(i) de este', motivo: 'imagen: «2(i)» (OCR: «2(1)»)' },
