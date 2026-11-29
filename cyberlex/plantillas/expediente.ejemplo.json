@@ -1,0 +1,21 @@
+{
+  "id": "EXP-2027-001",
+  "material": "expediente",
+  "lugar": "Tegucigalpa, M.D.C., Francisco Morazán",
+  "fecha": "2027-01-01",
+  "objeto": "Verificación documental del expediente EXP-2027-001",
+  "comparecientes": [{"ref": "PERSONA_1", "nombre": "NOMBRE COMPLETO DEL COMPARECIENTE", "dni": "0000-0000-00000"}],
+  "documento_identidad": {
+    "compareciente": "PERSONA_1",
+    "mrz": ["LÍNEA 1 DE LA MRZ (44 caracteres)", "LÍNEA 2 DE LA MRZ (44 caracteres)"],
+    "impresos": {"numero_documento": "", "fecha_nacimiento": "AAAA-MM-DD", "fecha_expiracion": "AAAA-MM-DD",
+                 "sexo": "", "nacionalidad": "HND", "apellidos": "", "nombres": ""}
+  },
+  "documentos": [
+    {"id": "DOC-1", "origen": "aportado://cliente/escritura-borrador", "ruta": "documentos/escritura.txt"}
+  ],
+  "afirmaciones": [
+    {"id": "C1", "texto": "El precio pactado es ...", "fuentes": ["DOC-1"], "ancla": "precio de", "valor": "L. 0", "marcos": []}
+  ],
+  "lista_sanciones": null
+}

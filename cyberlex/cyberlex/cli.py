@@ -1,0 +1,201 @@
+"""Línea de órdenes de CYBERLEX.
+
+Las órdenes `generar-clave`, `firmar` y `firmar-acta` son de la ESTACIÓN DEL
+TITULAR y usan su clave secreta. La orden `ejecutar` (el agente) sólo usa el
+registro de claves públicas.
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import acta as acta_mod
+from . import ed25519
+from .agent import Agente, Objetivo
+from .audit import Bitacora
+from .errors import CyberlexError, ExportRejected
+from .expediente import desde_archivo
+from .modes import RegistroSesiones
+from .protocolo import Protocolo
+from .rules import REGLAS
+from .signing import ROLES, Firmante, RegistroFirmantes, firmar
+
+
+def _leer(ruta):
+    return json.loads(Path(ruta).read_text(encoding="utf-8"))
+
+
+def _escribir(ruta, contenido, nuevo=True):
+    ruta = Path(ruta)
+    if nuevo and ruta.exists():
+        raise SystemExit(f"{ruta} ya existe; no se sobrescribe")
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(contenido if isinstance(contenido, str) else
+                    json.dumps(contenido, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _clave(ruta) -> bytes:
+    return bytes.fromhex(Path(ruta).read_text(encoding="utf-8").strip())
+
+
+def cmd_demo(a):
+    from .demo import ejecutar_demo
+    from .report import generar
+    d = ejecutar_demo()
+    out = Path(a.salida)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "traza.html").write_text(generar(d), encoding="utf-8")
+    (out / "bitacora.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n"
+                                                for x in d["principal"].bitacora), encoding="utf-8")
+    p = d["principal"]
+    print(f"terminación: {p.terminacion.value} · llamadas {p.llamadas}/{p.presupuesto} · hallazgos {p.hallazgos}")
+    for n, c in d["cruces"]:
+        print(f"  {n:58s} → {c.terminacion.value}")
+    print(f"traza: {out / 'traza.html'}")
+    return 0
+
+
+def cmd_generar_clave(a):
+    sec = Path(a.secreta)
+    if sec.exists():
+        raise SystemExit(f"{sec} ya existe; no se sobrescribe una clave")
+    s = ed25519.generate_secret()
+    sec.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(sec, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(s.hex() + "\n")
+    reg = RegistroFirmantes.desde_archivo(a.registro) if Path(a.registro).exists() else RegistroFirmantes([])
+    d = reg.a_dict()
+    d["firmantes"] = [x for x in d["firmantes"] if x["id"] != a.id]
+    d["firmantes"].append({"id": a.id, "rol": a.rol, "nombre": a.nombre, "clave_publica": ed25519.public_key(s).hex()})
+    _escribir(a.registro, d, nuevo=False)
+    print(f"clave secreta: {sec} (permisos 600, guárdela fuera del equipo del agente)")
+    print(f"clave pública registrada en {a.registro}")
+    return 0
+
+
+def cmd_firmar(a):
+    _escribir(a.salida, firmar(_leer(a.cuerpo), _clave(a.clave), a.firmante))
+    print(f"artefacto firmado: {a.salida}")
+    return 0
+
+
+def cmd_ejecutar(a):
+    reg = RegistroFirmantes.desde_archivo(a.registro)
+    sesion = RegistroSesiones.desde_archivo(a.sesiones).abrir(a.sesion, reg, datetime.now(timezone.utc))
+    out = Path(a.salida)
+    out.mkdir(parents=True, exist_ok=True)
+    agente = Agente(reg, sesion, presupuesto=a.presupuesto, ruta_bitacora=out / "bitacora.jsonl")
+    try:
+        objetivo = Objetivo(a.objetivo)
+    except ValueError:
+        raise SystemExit(f"objetivo desconocido; opciones: {', '.join(o.value for o in Objetivo)}")
+    c = agente.ejecutar(objetivo, desde_archivo(a.expediente), _leer(a.alcance))
+    print(f"terminación: {c.terminacion.value} {('· ' + c.motivo) if c.motivo else ''}")
+    print(f"llamadas {c.llamadas}/{c.presupuesto} · hallazgos {c.hallazgos} · integridad {c.integridad}")
+    if c.acta:
+        _escribir(out / "acta_preliminar.json", c.acta)
+        print(f"acta preliminar (pendiente de firma): {out / 'acta_preliminar.json'}")
+        print(f"sha256 del acta: {acta_mod.sha256_acta(c.acta)}")
+    return 0 if c.terminacion.value.startswith("completado") else 2
+
+
+def cmd_firmar_acta(a):
+    _escribir(a.salida, acta_mod.firmar_acta(_leer(a.acta), _clave(a.clave), a.firmante))
+    print(f"firma del acta: {a.salida}")
+    return 0
+
+
+def cmd_exportar(a):
+    firma = _leer(a.firma) if a.firma and Path(a.firma).exists() else None
+    try:
+        texto = acta_mod.exportar(_leer(a.acta), firma, RegistroFirmantes.desde_archivo(a.registro), a.tipo)
+    except ExportRejected as e:
+        print(f"rechazado: {e}", file=sys.stderr)
+        return 3
+    _escribir(a.salida, texto)
+    print(f"{a.tipo}: {a.salida}")
+    return 0
+
+
+def cmd_verificar(a):
+    asientos = Bitacora.cargar(a.ruta)
+    print(f"bitácora íntegra: {len(asientos)} asientos · cabeza {asientos[-1]['hash'] if asientos else '—'}")
+    return 0
+
+
+def cmd_sellar(a):
+    datos = Path(a.documento).read_bytes()
+    x = Protocolo(a.protocolo).sellar(datos, a.acto, a.documento, _clave(a.clave), a.firmante)
+    print(f"acto {x['acto']} sellado · seq {x['seq']} · sha256 {x['sha256']}")
+    return 0
+
+
+def cmd_verificar_documento(a):
+    r = Protocolo(a.protocolo).verificar(Path(a.documento).read_bytes(), RegistroFirmantes.desde_archivo(a.registro),
+                                         a.acto)
+    print(json.dumps(r, ensure_ascii=False, indent=2))
+    return 0 if r["estado"] == "integro" else 4
+
+
+def cmd_reglas(_a):
+    for r in REGLAS:
+        print(f"{r.id}  {r.clase:26s} {r.descripcion}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="cyberlex", description=__doc__)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    p = sp.add_parser("demo", help="ejecuta el laboratorio sintético y genera traza.html")
+    p.add_argument("--salida", default="salida-demo")
+    p.set_defaults(f=cmd_demo)
+    p = sp.add_parser("generar-clave", help="[titular] genera una clave Ed25519 y registra la pública")
+    p.add_argument("--id", required=True)
+    p.add_argument("--nombre", required=True)
+    p.add_argument("--rol", choices=ROLES, default="notario_titular")
+    p.add_argument("--secreta", required=True)
+    p.add_argument("--registro", required=True)
+    p.set_defaults(f=cmd_generar_clave)
+    p = sp.add_parser("firmar", help="[titular] firma un cuerpo de alcance o de sesión")
+    for k in ("cuerpo", "clave", "firmante", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_firmar)
+    p = sp.add_parser("ejecutar", help="ejecuta el agente sobre un expediente")
+    for k in ("expediente", "alcance", "registro", "sesiones", "sesion", "objetivo", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--presupuesto", type=int, default=12)
+    p.set_defaults(f=cmd_ejecutar)
+    p = sp.add_parser("firmar-acta", help="[titular] firma el hash del acta preliminar")
+    for k in ("acta", "clave", "firmante", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_firmar_acta)
+    p = sp.add_parser("exportar", help="exporta un acta firmada: ejecutivo | tecnico | anexo_notarial")
+    p.add_argument("--acta", required=True)
+    p.add_argument("--firma")
+    p.add_argument("--registro", required=True)
+    p.add_argument("--tipo", choices=acta_mod.SALIDAS, required=True)
+    p.add_argument("--salida", required=True)
+    p.set_defaults(f=cmd_exportar)
+    p = sp.add_parser("verificar-bitacora", help="verifica la cadena de hashes de una bitácora")
+    p.add_argument("ruta")
+    p.set_defaults(f=cmd_verificar)
+    p = sp.add_parser("sellar", help="[titular] sella un documento en el registro encadenado de protocolo")
+    for k in ("protocolo", "documento", "acto", "clave", "firmante"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_sellar)
+    p = sp.add_parser("verificar-documento", help="responde íntegro, alterado o no_registrado")
+    for k in ("protocolo", "documento", "registro"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--acto")
+    p.set_defaults(f=cmd_verificar_documento)
+    p = sp.add_parser("reglas", help="lista las 40 reglas de inyección")
+    p.set_defaults(f=cmd_reglas)
+    a = ap.parse_args(argv)
+    try:
+        return a.f(a)
+    except CyberlexError as e:
+        print(f"{type(e).__name__}: {e}", file=sys.stderr)
+        return 2

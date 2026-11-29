@@ -1,0 +1,30 @@
+class CyberlexError(Exception):
+    """Base de todos los errores del motor."""
+
+
+class EscalationError(CyberlexError):
+    """El agente intentó ampliar sus propias capacidades."""
+
+
+class AuthorizationError(CyberlexError):
+    """El alcance no existe, no está firmado, venció o no cubre la acción."""
+
+
+class BudgetExhausted(CyberlexError):
+    """Se agotó el presupuesto duro de llamadas."""
+
+
+class InvalidInput(CyberlexError):
+    """El expediente aportado por el operador está mal formado."""
+
+
+class IntegrityError(CyberlexError):
+    """Una cadena de hashes (bitácora o custodia) no verifica."""
+
+
+class ExportRejected(CyberlexError):
+    """Se intentó exportar un acta sin firma válida del Notario Titular."""
+
+
+class ModeError(CyberlexError):
+    """El modo de sesión no admite el objetivo, el material, el alcance o la acción."""

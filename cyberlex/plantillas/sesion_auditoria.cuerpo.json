@@ -1,0 +1,10 @@
+{
+  "session_id": "SES-AUD-2027-001",
+  "mode": "auditoria",
+  "holder_id": "NOT-PINEL",
+  "role": "auditor",
+  "case_ref": "EXP-2027-001",
+  "audited_holder_id": "NOT-PINEL",
+  "issued_at": "2027-01-01T00:00:00Z",
+  "expires_at": "2027-01-02T00:00:00Z"
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberlex"
+version = "0.1.0"
+description = "Agente local de debida diligencia notarial: sin red, sin modelo, plan fijo, bitácora encadenada y firma reservada al Notario Titular."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Propietario — Firma Legal Fredy Pinel" }
+# ASI04 · cadena de suministro: cero dependencias. Solo biblioteca estándar.
+dependencies = []
+
+[project.scripts]
+cyberlex = "cyberlex.cli:main"
+
+[tool.setuptools]
+packages = ["cyberlex"]

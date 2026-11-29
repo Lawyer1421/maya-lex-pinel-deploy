@@ -1,0 +1,10 @@
+{
+  "id": "ALC-2027-001",
+  "expediente": "EXP-2027-001",
+  "proposito": "debida_diligencia",
+  "acciones": ["tratamiento_datos", "custodia", "verificacion_documental", "cotejo_listas", "consulta_registral"],
+  "base_juridica": "[A consignar y verificar por el Notario Titular]",
+  "consentimiento_informado": true,
+  "vigente_desde": "2027-01-01",
+  "vigente_hasta": "2027-01-31"
+}

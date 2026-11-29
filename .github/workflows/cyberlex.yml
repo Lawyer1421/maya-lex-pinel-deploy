@@ -1,0 +1,28 @@
+name: CYBERLEX
+
+# Agente local en Python, sin dependencias. Cero red, cero credenciales.
+on:
+  pull_request:
+    paths: ['cyberlex/**', '.github/workflows/cyberlex.yml']
+  push:
+    branches: [main]
+    paths: ['cyberlex/**', '.github/workflows/cyberlex.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - working-directory: cyberlex
+        run: python -m unittest discover -s tests -t . -v
+      - working-directory: cyberlex
+        run: python -m cyberlex demo --salida salida-demo && python -m cyberlex verificar-bitacora salida-demo/bitacora.jsonl

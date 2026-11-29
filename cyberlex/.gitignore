@@ -1,0 +1,7 @@
+# Claves secretas: NUNCA al repositorio
+*.key
+claves/
+# Salidas de corridas (pueden contener datos de clientes)
+salida*/
+expedientes/
+*.egg-info/
