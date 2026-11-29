@@ -1,6 +1,6 @@
 # Pliego D5–D8 · OLA 16 · Reglamento del Registro de Garantías Mobiliarias (Acuerdo No. 2074-2010, reformado por el Acuerdo No. 001-2020)
 
-**Estado:** D1–D8 FIRMADAS (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · staging ejecutado y auditado (§9) · producción autorizada expresamente, ejecutada (pasos 0–3) y auditada el 2026-11-29 (§10): **OLA 16 CERRADA EN PRODUCCIÓN** · paso 99 sin autorizar
+**Estado:** D1–D8 FIRMADAS (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · staging ejecutado y auditado (§9) · producción autorizada expresamente, ejecutada (pasos 0–3) y auditada el 2026-11-29 (§10): **OLA 16 CERRADA EN PRODUCCIÓN** · código D8 desplegado y verificado en vivo (§11): **CERRADA DEFINITIVAMENTE** · paso 99 sin autorizar
 
 **Lote:** `OLA16_RRGM_2020_01` · **Instrumento:** `HN:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` · **Fecha de corte:** 2026-11-29
 **Generador:** `scripts/olas/ola16-rrgm.ts` (sobre `scripts/olas/paquete-ola.ts`, sin cambios) · **Paquete:** `out/ola16-rrgm/paquete/` (no versionado; se regenera byte a byte)
@@ -387,6 +387,85 @@ No hay hallazgos nuevos.
    - `R4` (cierra con el PR D8);
    - el paso 99 sigue sin autorizar.
 4. **Fuera de esta OLA:** el candidato **C3** (art. 42(5) de la LGM), que se atenderá a continuación por decisión del CLO.
+
+## 11. Cierre definitivo: verificación en vivo tras el despliegue del código D8
+
+**Fecha:** 2026-11-29. Lo hizo Claude Code **sin escribir en ninguna base de datos**.
+
+**Despliegue.** Vercel `dpl_Bg3S3jkuf3AkB1cFTfb9WXLa3vmP`, estado `READY`, en producción, commit `5942107` (#194, fusionado a las 14:32 HN con CI en verde, 3,795 pruebas). `mayalexhn.com` es alias de ese despliegue, sin `aliasError`.
+
+**Método** (el mismo de la §11 de la OLA 15). No se consultó la búsqueda a través de `mayalexhn.com`:
+- `/api/rag` responde 410 por orden del CLO;
+- `/api/chat` exige sesión y **escribe** en `consultas` y en el conteo de uso.
+
+En su lugar se reprodujo la búsqueda con:
+- **los datos y las funciones reales de producción**, en transacciones `read only` con `statement_timeout` de 60 s: la consulta exacta de la aplicación para los números 1–28, `buscar_biblioteca_v2` con sus dos pools (general y vigente) y las filas del Reglamento y de la LGM;
+- **el código desplegado** (`main` = `5942107`): detector, gate, `resolverArticuloExacto`, filtros de `buscarEnSupabase` y complemento R7.
+
+El embedding de la consulta se calculó localmente con el mismo modelo y prefijo que `lib/rag/embed.ts` (`multilingual-e5-small`, «query: »). El corte final reproducido es el de `flag_rerank` apagado, el de todos los usuarios salvo el CLO: k = 5.
+
+**Estado de producción al verificar:**
+- 92,413 filas, 13,181 visibles y 8,209 V5;
+- md5 `id|hash` del Reglamento `98d1c213…` y de la LGM `e9af934c…`, los firmados.
+
+### 11.1 Ruta exacta: números 1–28
+
+- La consulta exacta de la aplicación (`num_articulo = n`, `fuente_tipo = 'codigo'`, vigentes y visibles) trae de producción **611 candidatos** para los números 1–28 (20–23 por número), de **24 fuentes**. Entre ellas están la LGM, el RLMUN y el Reglamento del Notariado, que comparten números con el Reglamento.
+- De esos candidatos, **28 son del Reglamento, uno por número, y ninguno es histórico**.
+- Con el código desplegado, consultas de la forma «artículo n del Reglamento del Registro de Garantías Mobiliarias» y «artículo n del Reglamento de la Ley de Garantías Mobiliarias» resuelven **28/28** a su fila vigente del Reglamento, **PRIMARY**, y descartan las filas de las otras 23 fuentes.
+- Los arts. 2, 5, 9 y 11 devuelven el texto de 2020: «DIRRSAC…», «Formulario Registral de Cesión», «… u Otro», «Número DIRRSAC». Las 4 filas de 2011 no salen por ninguna consulta.
+
+### 11.2 Identidad por acuerdo y alias
+
+| Consulta | Gate desplegado |
+|---|---|
+| «artículo 26 del Acuerdo 2074-2010» / «… del Acuerdo No. 2074-2010» | `SPECIFIC_RESOLVED` → Reglamento |
+| «artículo 5 del Reglamento de la Ley de Garantías Mobiliarias» | `SPECIFIC_RESOLVED` → Reglamento |
+| «artículo 5 del Reglamento General de la Ley de Garantías Mobiliarias» | `SPECIFIC_RESOLVED` → Reglamento |
+| «artículo 2 del Reglamento del Registro de Garantías Mobiliarias, reformado por el Acuerdo 001-2020» | `SPECIFIC_RESOLVED` → Reglamento |
+| «artículo 2 del Acuerdo 001-2020» / «… No. 001-2020» | **`SPECIFIC_UNRESOLVED`, sin identidad (falla cerrado)** |
+| «artículo 47 de la Ley de Garantías Mobiliarias» | `SPECIFIC_RESOLVED` → Ley (sin cambio) |
+| «artículo 9 del Reglamento del Registro de Garantías Mobiliarias de Guatemala» | `SPECIFIC_UNRESOLVED` (falla cerrado) |
+
+**Visto bueno expreso del CLO (2026-11-29)** al alias «Reglamento (General) de la Ley de Garantías Mobiliarias» → `REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS`, decisión del #194. Nunca resuelve a la Ley.
+
+### 11.3 Preguntas abiertas: B-R7-RGM y no regresión de la LGM
+
+| # | Pregunta | Gate | Top 5 de la búsqueda real (k = 5) | Complemento R7 |
+|---|---|---|---|---|
+| P1 | «¿Qué establece el reglamento sobre las tasas del registro de garantías mobiliarias?» | NONE | Regl. 1, Ley 15, Ley 14, Regl. 15, **Ley 54** | tema del Reglamento → ninguno |
+| P2 | «¿Cuánto cuesta inscribir en el Registro de Garantías Mobiliarias según su reglamento?» | NONE | Regl. 1, Ley 39, Ley 15, Ley 81, Ley 8 | tema del Reglamento → ninguno |
+| P3 | «¿Qué dice el reglamento de garantías mobiliarias sobre el formulario registral de cesión?» | **SPECIFIC_UNRESOLVED** | — (falla cerrado) | ninguno (el gate bloquea también el complemento) |
+| P4 | «¿Quién administra el Registro de Garantías Mobiliarias?» (LGM) | NONE | Regl. 1, Ley 41, Regl. 15, Ley 43, Ley 14 | tema de la Ley → **Ley 47** en el 5.º lugar |
+| P5 | «¿Qué reglas de prelación tienen las garantías mobiliarias?» (LGM) | NONE | Ley 15, Ley 50, Ley 54, Ley 23, Ley 51 | tema de la Ley → Ley 54, ya presente |
+
+**Conclusiones:**
+- **B-R7-RGM queda cerrado en su mecanismo.** El complemento R7 ya no añade artículos de la Ley a las preguntas sobre el Reglamento: P1–P3 toman el tema del Reglamento, y en `main` anterior al #194 tomaban el de la Ley.
+- **Observación sobre P1 (no es del complemento).** El art. 54 de la Ley figura en el 5.º lugar **por similitud semántica pura** (0.869). El código D8 no lo añade ni lo puede quitar: es el orden del modelo de embeddings, que la ruta semántica no controla por instrumento cuando la pregunta no nombra formalmente el Reglamento. Ya no lo añade el complemento; el resto corresponde a la evaluación de recuperación general, con la misma reserva que R7 en la OLA 15.
+- **Exclusión de la histórica en vivo.** En P2, el pool general de producción trae la fila histórica `…:2-TEXTO-2011` en el puesto 12. El filtro `esRegistroNoVigenteExcluido` del código desplegado la excluye antes del corte.
+- **No regresión de la LGM.** P4 sigue recibiendo el art. 47 por el complemento, como en la batería R7 de la OLA 15. P5 sigue recibiendo el art. 54.
+
+### 11.4 Hallazgo nuevo
+
+| Hallazgo | Nivel | Descripción | Propuesta |
+|---|---|---|---|
+| **B-RRGM-NOMBRE** | **BAJO** | El nombre abreviado «Reglamento de Garantías Mobiliarias», sin «del Registro» ni «de la Ley», no está entre los alias. El gate lo trata como referencia específica no resuelta: en P3 **no devuelve nada**, ni el complemento. Falla cerrado, sin riesgo de cita errónea, pero sin respuesta | Si el CLO lo aprueba, añadirlo como alias del Reglamento en el próximo PR de código, con las mismas exclusiones extranjeras. Es el único reglamento hondureño con ese nombre |
+
+**Reservas abiertas:**
+- `R2-RRGM`: barrido de reformas posteriores a febrero de 2020;
+- el paso 99 sigue sin autorizar.
+
+`R1-RRGM`, `R3` y `R4` están cerradas: R4 con el #194, verificado en esta §11.
+
+### 11.5 Conclusión
+
+La OLA 16 queda **CERRADA DEFINITIVAMENTE**. El código D8 está desplegado y verificado en vivo con datos de producción:
+- el Reglamento es fundamento citable en sus 28 artículos vigentes, con los textos de 2020;
+- las 4 versiones de 2011 quedan aisladas;
+- el Acuerdo 001-2020 solo nunca identifica el Reglamento;
+- el complemento R7 ya no mezcla la Ley con el Reglamento.
+
+Queda abierto el hallazgo B-RRGM-NOMBRE (BAJO). El expediente **C3** (LGM) es el siguiente frente.
 
 ## Anexo · Reproducir
 
