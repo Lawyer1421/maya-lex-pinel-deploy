@@ -189,12 +189,14 @@ const SOLO_LEY_PROPIEDAD = String.raw`(?!\s+(?:intelectual|industrial|horizontal
  * detector del Reglamento y la exclusión de la Ley usan la misma forma: lo que es Reglamento nunca resuelve a la Ley. Las mismas
  * locuciones están en CONECTORES_RLMUN (clo-guards.ts) y en RE_FUENTE_POR_INSTRUMENTO (instrument-identity.ts).
  */
-const CONECTOR_RLMUN = String.raw`reglamento\s+(?:general\s+)?(?:de|a|para|sobre|conforme\s+a|con\s+arreglo\s+a|(?:en|de)\s+(?:aplicaci[oó]n|ejecuci[oó]n|desarrollo)\s+de)\s+(?:la\s+)?(?:nueva\s+)?`;
+// D8 de la OLA 15 (2026-11-28), hallazgo BAJO pendiente del #179: «según», «relativo a», «en virtud de», «de conformidad con» y «aplicable a».
+const CONECTOR_RLMUN = String.raw`reglamento\s+(?:general\s+)?(?:de|a|para|sobre|seg[uú]n|conforme\s+a|con\s+arreglo\s+a|relativo\s+a|aplicable\s+a|en\s+virtud\s+de|de\s+conformidad\s+con|(?:en|de)\s+(?:aplicaci[oó]n|ejecuci[oó]n|desarrollo)\s+de)\s+(?:la\s+)?(?:nueva\s+)?`;
 /**
  * Calificativo que, tras «Ley General de la Administración Pública», nombra otra ley («… Pública Financiera», «… Federal», «… Municipal»):
- * no es el D.146-86. Hallazgo BAJO del #177 (2026-11-27).
+ * no es el D.146-86. Hallazgo BAJO del #177 (2026-11-27). D8 de la OLA 15 (2026-11-28), pendiente del #179: «Presupuestaria»,
+ * «Hacendaria», «Ambiental» y «… y de la Hacienda».
  */
-const SOLO_LGAP = String.raw`(?!\s+(?:financiera|federal|estatal|paraestatal|municipal|provincial|regional|departamental|local|comunal|descentralizada|centralizada|auton[oó]mica)${FIN_PALABRA})`;
+const SOLO_LGAP = String.raw`(?!\s+(?:financiera|presupuestaria|hacendaria|ambiental|federal|estatal|paraestatal|municipal|provincial|regional|departamental|local|comunal|descentralizada|centralizada|auton[oó]mica|y\s+de\s+la\s+hacienda)${FIN_PALABRA})`;
 
 const RE_INSTRUMENTO: Array<[InstrumentoNormalizado, RegExp]> = [
   ['CODIGO_PROCESAL_PENAL', /\bcpp\b|c[oó]digo\s+procesal\s+penal\b/i],
@@ -243,6 +245,10 @@ const RE_INSTRUMENTO: Array<[InstrumentoNormalizado, RegExp]> = [
   // OLA 14 (D8, 2026-11-26): la Ley General de la Administración Pública (D.146-86). Su nombre no comparte palabras clave con la Ley de
   // Procedimiento Administrativo, y la «Ley para Optimizar la Administración Pública» (D.266-2013), que la reforma, no lleva «General».
   ['LEY_GENERAL_ADMINISTRACION_PUBLICA', new RegExp(String.raw`ley\s+general\s+de\s+(?:la\s+)?administraci[oó]n\s+p[uú]blica\b${SOLO_LGAP}${NO_EXTRANJERA}`, 'i')],
+  // OLA 15 (D8, 2026-11-28): la Ley de Garantías Mobiliarias (D.182-2009). Como con la Ley de Municipalidades, «Reglamento (…) de la Ley de
+  // Garantías Mobiliarias» no es la Ley (lookbehind con los mismos conectores); el «Reglamento del Registro de Garantías Mobiliarias»
+  // (Acuerdo 2074-2010, sin cargar) y la «Ley Modelo Interamericana sobre Garantías Mobiliarias» (OEA) no contienen «Ley de Garantías…».
+  ['LEY_GARANTIAS_MOBILIARIAS', new RegExp(String.raw`(?<!${CONECTOR_RLMUN})ley\s+de\s+garant[ií]as\s+mobiliarias\b${NO_EXTRANJERA}`, 'i')],
 ];
 
 /** Detecta el instrumento normativo específico que el usuario mencionó explícitamente, o null si no lo hizo. */

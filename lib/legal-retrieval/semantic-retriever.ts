@@ -109,6 +109,44 @@ export function mapearFilaSemantica(row: FilaRPC): FragmentoRAG {
   };
 }
 
+/**
+ * Complemento léxico por instrumento (lib/legal-retrieval/complemento-lexico.ts; reserva R7 de la OLA 15). Solo si la consulta trata del tema
+ * de un instrumento habilitado: trae sus filas vigentes y visibles de la misma colección, les aplica exactamente los filtros de los
+ * candidatos semánticos (anonimización, fuente, documental, intención instrumental, país y materia) y pone la mejor fila léxica en el último
+ * lugar si aún no está. Cualquier error degrada al resultado semántico sin cambios. Apagado con RAG_COMPLEMENTO_LEXICO=off.
+ */
+async function conComplementoLexico(
+  supabase: { from?: (t: string) => unknown },
+  consulta: string,
+  finales: FragmentoRAG[],
+  k: number,
+  f: { coleccion: string; materia: string | undefined; elegibleFuente: PredicadoFuente; jurisdiccion?: JurisdiccionV3 },
+): Promise<FragmentoRAG[]> {
+  const { aplicarComplemento, complementoLexicoHabilitado, elegirComplemento, instrumentoDelTema } = await import('./complemento-lexico');
+  if (!complementoLexicoHabilitado() || typeof supabase.from !== 'function') return finales;
+  const instrumento = instrumentoDelTema(consulta);
+  if (!instrumento) return finales;
+  try {
+    type FilaInstrumento = Omit<FilaRPC, 'similarity' | 'metadata_clo'> & { materia: string | null; metadata: Record<string, unknown> | null };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const consultaDb = (supabase.from('biblioteca_vectores') as any)
+      .select('id, contenido, num_articulo, fuente, fuente_tipo, jurisdiccion, es_norma_vigente, materia, metadata')
+      .eq('instrumento_id', instrumento).eq('coleccion', f.coleccion).eq('es_norma_vigente', true).eq('revision_pendiente', false);
+    const { data, error } = (await consultaDb) as { data: FilaInstrumento[] | null; error: unknown };
+    if (error || !data) return finales;
+    const filas = data
+      .filter((r) => !f.materia || r.materia === f.materia)
+      .map((r) => mapearFilaSemantica({ ...r, similarity: 0, metadata_clo: r.metadata && typeof r.metadata === 'object' ? { rol: r.metadata.rol, norm_id: r.metadata.norm_id } : null }))
+      .filter((x) => !contieneArtefactoAnonimizacion(x.contenido))
+      .filter((x) => !esRegistroNoVigenteExcluido(x))
+      .filter((x) => x.fuente !== null && !esFuenteDocumentalExcluida(x.fuente) && f.elegibleFuente(x.fuente))
+      .filter((x) => !f.jurisdiccion || x.jurisdiccion === f.jurisdiccion);
+    return aplicarComplemento(finales, elegirComplemento(consulta, instrumento, filas), k);
+  } catch {
+    return finales;
+  }
+}
+
 export async function buscarEnSupabase(
   consulta: string,
   k: number,
@@ -243,7 +281,9 @@ export async function buscarEnSupabase(
   // embudo ancho (RETRIEVAL_WIDE_K) se sigue trayendo pero el corte final es
   // por similitud pgvector — `candidatos.slice(0, k)` —, idéntico al fallback
   // que `rerankearFragmentos()` ya hacía sin `COHERE_API_KEY`.
-  const fragmentos = await seleccionarFinal(consulta, candidatos, k, rerankHabilitado);
+  const finales = await seleccionarFinal(consulta, candidatos, k, rerankHabilitado);
+  // Reserva R7 de la OLA 15: complemento léxico del instrumento para preguntas abiertas (último lugar, nunca desplaza a los k−1 primeros).
+  const fragmentos = await conComplementoLexico(supabase, consulta, finales, k, { coleccion, materia, elegibleFuente, jurisdiccion });
 
   const articulos = [...new Set(
     fragmentos

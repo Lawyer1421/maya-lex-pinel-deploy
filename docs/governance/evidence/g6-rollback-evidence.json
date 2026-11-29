@@ -135,16 +135,16 @@
   "codigoHashes": {
     "app/api/chat/route.ts": "981cd788be7b0fb51c427d18d338aadfa98b85fdfbf27305da2256ac2fa47175",
     "lib/legal-os/jurisdiction/registry.ts": "14916a1ab2ccae48199c35cc28aed4ad7859d05d499724633d09f524763c2fdd",
-    "lib/legal-retrieval/clo-guards.ts": "025b4fbcf6f7f440fd662f9f0e5fc61c9f3dec6b124868ae670499f61e1da8ca",
+    "lib/legal-retrieval/clo-guards.ts": "30a764fac375ea252e092e2244429e2807554b4bf14ee5315ac3a3bcf8455310",
     "lib/legal-retrieval/evidence-engine.ts": "fce34f939b44708b64da8b0f686def221c86eca336dbd0dcc81f2bda6ae5e964",
-    "lib/legal-retrieval/exact-resolver.ts": "7eaabb4758b8bf76e92bd40b6a1961ccc0edc895875911bf2437abb24c94ee8f",
-    "lib/legal-retrieval/instrument-gate.ts": "39d367d56337730724156adfd0626314fa73e4452b532e4122e2009186f85e75",
-    "lib/legal-retrieval/instrument-identity.ts": "ea13f479b509724cef02b5ce53f7397b42a0b2a9cfaa1db31bf4c4f9e6b7ecb1",
+    "lib/legal-retrieval/exact-resolver.ts": "1800c39be7664d544e481df396dd47132c1602b970cf79e12ced81e0accbeb6d",
+    "lib/legal-retrieval/instrument-gate.ts": "e456c73221ca2e56e04ea9703fbbce9cba76eb5e6c69bfff6c7c9cca794d4a27",
+    "lib/legal-retrieval/instrument-identity.ts": "5eac8c5f7036721b0ea9f3e2cb8d5f4fd495100b955b7c993b108483833c4fa5",
     "lib/legal-retrieval/instrument-ref.ts": "9c44812971ab84832e0832d08c8c6cfcb618952f73d21d7f9749e339dc6c1551",
     "lib/legal-retrieval/jurisdiccion-consulta.ts": "0ad794b38b8fa584f2c63f050420b308e6919dbd411d97095f75a2aabe45ef29",
     "lib/legal-retrieval/primitives.ts": "8b45f9e318f5fabf5a469342196afba67851e2c1aaac25716a983a59c1f2737d",
     "lib/legal-retrieval/retrieval-session.ts": "d2a05477541af1740a5b90ee4adb35766e5c70911e7ed2e9687cd792c041dc0f",
-    "lib/legal-retrieval/semantic-retriever.ts": "22b6338287968ed83c8687d4fb1e0608254a080b6c39414997d6f2d3dc5c6912",
+    "lib/legal-retrieval/semantic-retriever.ts": "604a3db5b85f6b500dc5d605109b55d695ff2bdd1063053d08dd5c67d140fe0a",
     "lib/legal-retrieval/types.ts": "6ce352741f7b7f50b58d082f08ce24247400618115f4985010811f33e92ba5a9",
     "lib/rag/search.ts": "21dd0c1cb32e42a541d3cd79006743cd27e19b8187df6a92b3e1ef7c2b712a63"
   }

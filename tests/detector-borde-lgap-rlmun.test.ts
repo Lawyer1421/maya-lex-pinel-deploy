@@ -73,3 +73,49 @@ describe('RLMUN: locuciones preposicionales → siempre el Reglamento', () => {
     expect(clasificarFragmentoClo({ id: 'x', fuente, fuente_tipo: 'codigo', num_articulo: '25', jurisdiccion: 'HN', es_norma_vigente: true }).instrumentId).toBe(RLMUN);
   });
 });
+
+/**
+ * Hallazgos BAJO que quedaron pendientes del #179 y se cierran en la D8 de la OLA 15 (2026-11-28). Antes de este cambio, los calificativos
+ * resolvían a la LGAP hondureña y las locuciones resolvían a la Ley de Municipalidades (comprobado en main, 4ab5450 y posteriores).
+ */
+describe('pendientes del #179: más calificativos de la LGAP y más locuciones del RLMUN', () => {
+  it.each([
+    'artículo 5 de la Ley General de la Administración Pública Presupuestaria',
+    'artículo 5 de la Ley General de la Administración Pública Hacendaria',
+    'artículo 5 de la Ley General de la Administración Pública Ambiental',
+    'artículo 5 de la Ley General de la Administración Pública y de la Hacienda',
+    'artículo 5 de la Ley General de Administración Pública Presupuestaria',
+  ])('«%s» → sin identidad (fail-close)', (q) => {
+    expect(detectarInstrumentoDesdeTexto(q)).toBeNull();
+    expect(clasificarIntencionInstrumental(q).estado).toBe('SPECIFIC_UNRESOLVED');
+  });
+
+  it('la LGAP seguida de «y» con otra cosa que no sea la Hacienda sigue siendo la LGAP', () => {
+    expect(detectarIdentidadesDesdeTexto('la Ley General de la Administración Pública y la Ley de Municipalidades').map((i) => i.instrumento))
+      .toEqual([LGAP, 'LEY_MUNICIPALIDADES']);
+    expect(detectarInstrumentoDesdeTexto('artículo 5 de la Ley General de la Administración Pública y sus reformas')).toBe(LGAP);
+  });
+
+  it.each([
+    'art. 25 del Reglamento según la Ley de Municipalidades',
+    'art. 25 del Reglamento segun la Ley de Municipalidades',
+    'art. 25 del Reglamento relativo a la Ley de Municipalidades',
+    'art. 25 del Reglamento en virtud de la Ley de Municipalidades',
+    'art. 25 del Reglamento de conformidad con la Ley de Municipalidades',
+    'art. 25 del Reglamento aplicable a la Ley de Municipalidades',
+    'art. 25 del Reglamento General aplicable a la nueva Ley de Municipalidades',
+  ])('«%s» → el Reglamento, nunca la Ley', (q) => {
+    expect(detectarIdentidadesDesdeTexto(q).map((i) => i.instrumento)).toEqual([RLMUN]);
+    expect(clasificarIntencionInstrumental(q)).toMatchObject({ estado: 'SPECIFIC_RESOLVED', identidades: [RLMUN] });
+    const texto = q.replace(/^art\. 25 del /, 'El ');
+    expect(textoNombraInstrumento(texto, RLMUN)).toBe(true);
+    expect(textoNombraInstrumento(texto, 'LEY_MUNICIPALIDADES')).toBe(false);
+  });
+
+  it('identidad por fuente con las nuevas locuciones (catálogo y guardián CLO coinciden)', () => {
+    for (const fuente of ['Reglamento aplicable a la Ley de Municipalidades (Acuerdo No. 018-93)', 'Reglamento en virtud de la Ley de Municipalidades']) {
+      expect(identidadDeFuente(fuente), fuente).toBe(RLMUN);
+      expect(clasificarFragmentoClo({ id: 'x', fuente, fuente_tipo: 'codigo', num_articulo: '25', jurisdiccion: 'HN', es_norma_vigente: true }).instrumentId).toBe(RLMUN);
+    }
+  });
+});

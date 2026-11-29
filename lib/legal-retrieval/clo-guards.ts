@@ -43,7 +43,7 @@ export const INSTRUMENT_IDS: readonly InstrumentId[] = Object.freeze([
   'REGLAMENTO_NOTARIADO', 'CODIGO_TRIBUTARIO', 'LEY_JUSTICIA_CONSTITUCIONAL', 'CONSTITUCION', 'CODIGO_COMERCIO', 'CODIGO_NINEZ', 'LEY_ESPECIAL_ADOPCIONES',
   'DECRETO_77_2006', 'DECRETO_284_2013', 'DECRETO_35_2013',
   'LEY_ORGANIZACION_TRIBUNALES', 'LEY_PROPIEDAD', 'LEY_LAVADO_ACTIVOS', 'LEY_PROCEDIMIENTO_ADMINISTRATIVO', 'LEY_MUNICIPALIDADES',
-  'REGLAMENTO_LEY_MUNICIPALIDADES', 'LEY_GENERAL_ADMINISTRACION_PUBLICA',
+  'REGLAMENTO_LEY_MUNICIPALIDADES', 'LEY_GENERAL_ADMINISTRACION_PUBLICA', 'LEY_GARANTIAS_MOBILIARIAS',
 ] as const);
 
 export const esInstrumentId = (v: unknown): v is InstrumentId => typeof v === 'string' && (INSTRUMENT_IDS as readonly string[]).includes(v);
@@ -215,7 +215,9 @@ const CIERRE = '(?:\\s+de\\s+honduras)?(?=\\s*\\(|,|\\s*$)';
  * Conectores «Reglamento (general) <conector> (la) (nueva) Ley de Municipalidades», en texto normalizado. Las mismas formas que CONECTOR_RLMUN
  * del detector (exact-resolver.ts), incluidas las locuciones preposicionales del hallazgo BAJO del #177.
  */
-const CONECTORES_RLMUN: readonly string[] = ['de', 'a', 'para', 'sobre', 'conforme a', 'con arreglo a',
+const CONECTORES_RLMUN: readonly string[] = ['de', 'a', 'para', 'sobre', 'segun', 'conforme a', 'con arreglo a',
+  // D8 de la OLA 15 (2026-11-28), hallazgo BAJO pendiente del #179.
+  'relativo a', 'aplicable a', 'en virtud de', 'de conformidad con',
   ...['en', 'de'].flatMap((p) => ['aplicacion', 'ejecucion', 'desarrollo'].map((s) => `${p} ${s} de`))];
 const FUENTES_CANONICAS: ReadonlyArray<readonly [InstrumentId, RegExp]> = [
   ['DECRETO_77_2006', /^decreto\s+(?:no\.?\s*)?77-2006\b/],
@@ -251,6 +253,9 @@ const FUENTES_CANONICAS: ReadonlyArray<readonly [InstrumentId, RegExp]> = [
   ['LEY_MUNICIPALIDADES', new RegExp(`^ley\\s+de\\s+municipalidades${CIERRE}`)],
   // OLA 14 (D8 del expediente OLA14_LGAP, firmado el 2026-11-26): fuente «Ley General de la Administración Pública de Honduras (Decreto No. 146-86)».
   ['LEY_GENERAL_ADMINISTRACION_PUBLICA', new RegExp(`^ley\\s+general\\s+de\\s+(?:la\\s+)?administracion\\s+publica${CIERRE}`)],
+  // OLA 15 (D8 del pliego D5–D8 de la LGM, firmado el 2026-11-28): fuente «Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)».
+  // El «Reglamento del Registro de Garantías Mobiliarias» empieza por «Reglamento»: el ancla lo deja sin identidad.
+  ['LEY_GARANTIAS_MOBILIARIAS', new RegExp(`^ley\\s+de\\s+garantias\\s+mobiliarias${CIERRE}`)],
 ];
 
 /** metadata.norm_id con valores EXACTOS conocidos (sin patrones). Cualquier otro valor no identifica nada. */
@@ -653,6 +658,7 @@ const ALIAS_INSTRUMENTO: Readonly<Record<InstrumentId, readonly string[]>> = Obj
   REGLAMENTO_LEY_MUNICIPALIDADES: ['general ', ''].flatMap((g) => CONECTORES_RLMUN.flatMap((c) => ['la ', ''].flatMap((a) =>
     ['nueva ', ''].map((n) => `reglamento ${g}${c} ${a}${n}ley de municipalidades`)))),
   LEY_GENERAL_ADMINISTRACION_PUBLICA: ['ley general de la administracion publica', 'ley general de administracion publica'],
+  LEY_GARANTIAS_MOBILIARIAS: ['ley de garantias mobiliarias'],
 });
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Instrumentos cuyos alias contienen los de otro (clave): esas menciones se descartan antes de buscar la clave. Solo para pares nuevos. */
