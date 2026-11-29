@@ -30,6 +30,9 @@ from .modes import RegistroSesiones
 from .protocolo import Protocolo
 from .rules import REGLAS
 from . import solicitudes as sol
+from . import _verificador_autonomo as va
+from . import bundle
+from . import plantillas_alcance
 from .signing import ROLES, ClaveLocalEd25519, Firmante, RegistroFirmantes, es_clave_demo, firmar
 
 DOMINIOS_CLI = {"sesion": "SESSION", "alcance": "SCOPE"}
@@ -216,6 +219,44 @@ def cmd_aplicar_sellar(a):
     return 0
 
 
+# ---- Paquete probatorio .clex ---------------------------------------------------
+
+def cmd_consolidar_acta(a):
+    acta, firma = _leer(a.acta), _leer(a.firma)
+    if acta_mod.verificar_firma(acta, firma, _registro(a.registro)) is None:
+        raise ExportRejected(acta_mod.RECHAZO)
+    _escribir(a.salida, bundle.acta_firmada_bytes(acta, firma).decode("utf-8"))
+    print(f"acta.firmada.json (bytes que sella la TSA): {a.salida}")
+    return 0
+
+
+def cmd_empaquetar(a):
+    tsr = Path(a.tsr).read_bytes() if a.tsr else None
+    datos = bundle.construir(_leer(a.acta), _leer(a.firma), _leer(a.sesion), _leer(a.alcance),
+                             _registro(a.registro), tsr)
+    salida = Path(a.salida)
+    if salida.exists():
+        raise SystemExit(f"{salida} ya existe; no se sobrescribe")
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    salida.write_bytes(datos)
+    print(f"paquete {salida} · {len(datos)} bytes · sha256 {va.sha256_hex(datos)}")
+    return 0
+
+
+def cmd_verificar_paquete(a):
+    argv = [a.paquete] + (["--clave-esperada", a.clave_esperada] if a.clave_esperada else [])
+    return va.main(argv)
+
+
+def cmd_instanciar_alcance(a):
+    cuerpo = plantillas_alcance.instanciar(_leer(a.plantilla), id=a.id, expediente=a.expediente,
+                                           vigente_desde=a.desde, vigente_hasta=a.hasta,
+                                           confirmo_citas=a.confirmo_citas, titular_id=a.titular)
+    _escribir(a.salida, cuerpo)
+    print(f"cuerpo de alcance listo para `preparar-firma --dominio alcance`: {a.salida}")
+    return 0
+
+
 def cmd_reglas(_a):
     for r in REGLAS:
         print(f"{r.id}  {r.clase:26s} {r.descripcion}")
@@ -294,6 +335,25 @@ def main(argv=None) -> int:
     for k in ("protocolo", "documento", "acto", "solicitud", "sobre", "registro", "salida"):
         p.add_argument(f"--{k}", required=True)
     p.set_defaults(f=cmd_aplicar_sellar)
+    p = sp.add_parser("consolidar-acta", help="escribe acta.firmada.json (acta + firma verificada)")
+    for k in ("acta", "firma", "registro", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.set_defaults(f=cmd_consolidar_acta)
+    p = sp.add_parser("empaquetar", help="construye el paquete probatorio determinista .clex")
+    for k in ("acta", "firma", "sesion", "alcance", "registro", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--tsr", help="TimeStampResp RFC 3161 sobre acta.firmada.json")
+    p.set_defaults(f=cmd_empaquetar)
+    p = sp.add_parser("verificar-paquete", help="verifica un .clex (mismo código que verify_standalone.py)")
+    p.add_argument("--paquete", required=True)
+    p.add_argument("--clave-esperada", help="clave pública hex del titular, obtenida por canal independiente")
+    p.set_defaults(f=cmd_verificar_paquete)
+    p = sp.add_parser("instanciar-alcance", help="crea un cuerpo de alcance desde una plantilla normativa")
+    for k in ("plantilla", "id", "expediente", "desde", "hasta", "titular", "salida"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--confirmo-citas", action="store_true",
+                   help="el titular declara haber verificado las citas normativas contra fuente oficial")
+    p.set_defaults(f=cmd_instanciar_alcance)
     p = sp.add_parser("reglas", help="lista las 40 reglas de inyección")
     p.set_defaults(f=cmd_reglas)
     a = ap.parse_args(argv)

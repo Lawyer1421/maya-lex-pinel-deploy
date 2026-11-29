@@ -16,6 +16,22 @@ por hash. Esta nota dice qué ya existe en código, qué se incorporó y qué ch
 | F2 · Bloqueo técnico registrado | `agent.py` | Ocho terminaciones explícitas; la compuerta de modo corre antes que la de alcance. |
 | «Los reportes son borradores» | `acta.py` | El acta nace `pendiente_de_firma`; sin firma válida no se exporta. No hay acta sobre material de laboratorio. |
 
+## Paquete probatorio y sello de tiempo (Paso 4)
+
+El borrador pedía que «cualquier parte pueda presentar el documento meses después» y obtener
+*íntegro* o *alterado*. CYBERLEX lo implementa con el paquete `.clex`:
+
+| Pieza del borrador | Implementación | Límite |
+|---|---|---|
+| Verificación por terceros | `verify_standalone.py` dentro de cada paquete: sólo biblioteca estándar, Ed25519 RFC 8032 puro, códigos de salida 0/1/2/3 | Prueba integridad y coherencia de firmas, no identidad: la clave del titular se confirma por canal independiente (`--clave-esperada`) |
+| Sello de tiempo | RFC 3161 vía `cyberlex-sign solicitar-tsr` (TimeStampReq DER SHA-256 con nonce), fuera del núcleo | La firma y la cadena de la TSA se verifican con `openssl ts -verify`, no con el verificador autónomo |
+| Reproducibilidad | ZIP determinista: mismo insumo, mismo SHA-256 | Depende de la misma versión de zlib; otra versión puede comprimir distinto (el contenido verificado es el mismo) |
+| Base jurídica | Plantillas APNFD y MRZ con `--confirmo-citas` firmado | Ver «Citas legales» abajo |
+
+El núcleo sigue sin red: `tsa.py` es la única excepción del proyecto, vive en `cyberlex_signer/`
+y `tests/test_frontera.py` falla si importa algo distinto de `urllib.request` o si el núcleo
+importa `urllib`, `socket`, `http`, `ssl` o `requests`.
+
 ## Lo que choca y requiere decisión del titular
 
 1. **Modelos de lenguaje (LangGraph, Ollama, LiteLLM, APIs externas).** CYBERLEX es «sin red,
@@ -42,5 +58,14 @@ primaria. Hay motivos concretos de duda que el titular debe resolver antes de us
   **vigente** y aprobada, no como proyecto.
 - Constitución Art. 155 y Código de Ética Arts. 23–25: confirmar texto y numeración.
 
-Por eso CYBERLEX no escribe normas en el código: la base jurídica la consigna el Notario
-Titular en el alcance firmado, bajo su responsabilidad.
+Estado tras el Paso 4 (búsqueda del 29-11-2026; los portales oficiales cnbs.gob.hn, bcv.hn y
+tsc.gob.hn no fueron accesibles desde este entorno):
+
+- **Decreto No. 131-2014**: identificado como la Ley para la Regulación de Actividades y
+  Profesiones No Financieras Designadas (fechada el 9 de diciembre de 2014, publicada en La
+  Gaceta el 30 de abril de 2015). Su Art. 3 es el artículo que enumera las actividades sujetas.
+  **No cotejado**: el texto del numeral 12.
+- **Código del Notariado, Decreto No. 353-2005**: número aportado por el titular. **No cotejado**.
+
+Por eso las plantillas exigen `--confirmo-citas`: la base jurídica la consigna el Notario
+Titular en el alcance firmado, bajo su responsabilidad, y la confirmación queda dentro de la firma.

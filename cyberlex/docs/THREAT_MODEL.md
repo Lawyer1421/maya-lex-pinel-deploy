@@ -45,3 +45,13 @@ Riesgo residual de la frontera:
 | Doble de PKCS#11 en pruebas | La integración con `python-pkcs11` se probó con un doble que verifica el mecanismo `EDDSA` y los datos firmados, no contra un token real. Validar con el dispositivo del despacho (p. ej. SoftHSM2 o el token físico) antes de usarlo en producción. |
 | Archivo de clave en Windows | Los permisos 0600 no se pueden verificar de forma portable; exige `exigir_permisos_600=False` consciente. |
 
+## Paquete probatorio `.clex`
+
+| Límite | Estado |
+|---|---|
+| Integridad no es identidad | Un atacante puede fabricar un paquete coherente con su propia clave. El verificador sólo prueba que nadie alteró el paquete y que las firmas corresponden al registro incluido; la clave del titular debe confirmarse por canal independiente (`--clave-esperada`). |
+| `verify_standalone.py` viaja dentro del paquete | Quien altera el paquete puede alterar también el verificador. Para una verificación hostil, use su propia copia del verificador (es idéntica a `bundle.script_verificador()` de la versión publicada) y compare su SHA-256. |
+| El manifiesto no está firmado | No hace falta: lo que importa (acta, sesión, alcance) va firmado con Ed25519, y una prueba confirma que recalcular el manifiesto no rehace la firma del acta. |
+| Sello RFC 3161 | Se comprueba que el sello corresponde a `acta.firmada.json`, que PKIStatus es concedido y, al solicitarlo, el nonce. La firma y la cadena X.509 de la TSA se verifican fuera (`openssl ts -verify`). La TSA elegida es decisión del despacho. |
+| Determinismo binario | Garantizado con la misma versión de zlib; otra versión puede producir otro SHA-256 del ZIP con el mismo contenido verificado. |
+

@@ -49,11 +49,30 @@ class TestFrontera(unittest.TestCase):
             with self.subTest(funcion=fn.name):
                 self.assertFalse(set(_nombres(fn)) & SECRETOS)
 
+    # Excepción única y explícita: el puente RFC 3161 necesita red. Nada más del firmante, y nada del núcleo.
+    RED_PERMITIDA = {"tsa.py": {"tsa.py: import urllib.request"}}
+
     def test_firmante_sin_red_ni_ejecucion(self):
         todas = []
         for f in FIRMANTE.rglob("*.py"):
-            todas += violaciones(f.read_text(encoding="utf-8"), f.name)
+            v = violaciones(f.read_text(encoding="utf-8"), f.name)
+            todas += [x for x in v if x not in self.RED_PERMITIDA.get(f.name, set())]
         self.assertEqual(todas, [])
+
+    def test_la_excepcion_de_red_es_exacta(self):
+        """tsa.py sólo puede importar urllib.request; si cambia, esta prueba obliga a revisarlo."""
+        v = violaciones((FIRMANTE / "tsa.py").read_text(encoding="utf-8"), "tsa.py")
+        self.assertEqual(set(v), self.RED_PERMITIDA["tsa.py"])
+
+    def test_nucleo_no_importa_red(self):
+        for f in NUCLEO.rglob("*.py"):
+            for m in _modulos_importados(ast.parse(f.read_text(encoding="utf-8"))):
+                with self.subTest(archivo=f.name, modulo=m):
+                    self.assertNotIn(m.split(".")[0], ("urllib", "socket", "http", "ssl", "requests"))
+
+    def test_importar_el_firmante_no_carga_el_puente_tsa(self):
+        src = (FIRMANTE / "__init__.py").read_text(encoding="utf-8")
+        self.assertNotIn("tsa", src)
 
     def test_firmante_cumple_el_contrato(self):
         from cyberlex.custody import SignerProvider

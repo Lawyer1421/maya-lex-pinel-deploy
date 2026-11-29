@@ -40,3 +40,11 @@ class SolicitudInvalida(CyberlexError):
 
 class FirmaRechazada(CyberlexError):
     """Un SobreFirmado no corresponde a su solicitud, al artefacto o al registro."""
+
+
+class BundleError(CyberlexError):
+    """No se puede construir un paquete probatorio .clex coherente."""
+
+
+class PlantillaError(CyberlexError):
+    """Una plantilla normativa o sus campos del caso no son válidos."""

@@ -32,7 +32,7 @@ secundaria) · catálogo cerrado de 14 herramientas (2 puertos de red declarados
 
 ```bash
 cd cyberlex
-python3 -m unittest discover -s tests -t .      # 80 pruebas
+python3 -m unittest discover -s tests -t .      # 120 pruebas
 python3 -m cyberlex demo --salida salida-demo    # genera salida-demo/traza.html
 ```
 
@@ -86,6 +86,59 @@ y `cyberlex-sign firmar-solicitud --pkcs11-modulo /ruta/modulo.so --token NOTARI
 Las órdenes directas `firmar`, `firmar-acta` y `sellar` se conservan por compatibilidad, pero
 exigen la clave secreta en el mismo equipo.
 
+## Paquete probatorio `.clex` y verificador independiente
+
+Un `.clex` es un ZIP **determinista**: entradas ordenadas, fecha fija 1980-01-01, `ZIP_DEFLATED`
+nivel 9 y atributos fijos. Los mismos insumos producen los mismos bytes y, por tanto, el mismo
+SHA-256, que puede citarse en el instrumento o en un escrito.
+
+| Entrada | Contenido |
+|---|---|
+| `manifest.json` | `version: CYBERLEX-BUNDLE-v1`, lista ordenada de archivos con `sha256` y `bytes`, `acta_sha256`, `firmante_id` y, si hay sello, `tsa_tsr_sha256`. Debe estar en forma canónica: cualquier edición se detecta. |
+| `acta.firmada.json` | `{"acta": …, "firma": …}`, firma Ed25519 en el dominio ACTA |
+| `sesion.firmada.json` / `alcance.firmado.json` | Artefactos SESSION y SCOPE del mismo expediente |
+| `registro.publico.json` | Sólo las claves públicas de quienes firmaron; nunca la clave demo |
+| `timestamp.tsr` | Opcional: TimeStampResp RFC 3161 sobre los bytes de `acta.firmada.json` |
+| `verify_standalone.py` | `ed25519.py` + `_verificador_autonomo.py` del núcleo, sin dependencias |
+
+```bash
+# 1. Bytes exactos que se sellan (acta + firma verificada)
+python3 -m cyberlex consolidar-acta --acta acta_preliminar.json --firma firma.json --registro config/firmantes.json --salida acta.firmada.json
+# 2. (Opcional, en un equipo CON red; sólo viaja el SHA-256)
+cyberlex-sign solicitar-tsr --archivo acta.firmada.json --tsa-url https://tsa.ejemplo --salida timestamp.tsr
+# 3. Empaquetar (se autoverifica antes de escribir)
+python3 -m cyberlex empaquetar --acta acta_preliminar.json --firma firma.json --sesion config/sesion_notarial.json --alcance config/alcance.json --registro config/firmantes.json --tsr timestamp.tsr --salida EXP-2027-001.clex
+# 4. Cualquier tercero, sin instalar CYBERLEX
+python3 -m zipfile -e EXP-2027-001.clex verificador/
+python3 -I verificador/verify_standalone.py EXP-2027-001.clex --clave-esperada <clave pública del notario>
+```
+
+`verify_standalone.py` devuelve **0** si el paquete es íntegro, **1** si cualquier byte o vínculo
+no cuadra, **2** si no puede leerlo y **3** si la clave del titular no es la esperada. Comprueba:
+estructura y CRC del ZIP, SHA-256 y tamaño de cada archivo, forma canónica del manifiesto,
+registro sin clave demo, firma Ed25519 del acta, de la sesión y del alcance, vínculo
+acta–sesión–alcance–expediente y, si hay sello, que el `timestamp.tsr` corresponde a
+`acta.firmada.json`. **No** verifica la firma de la TSA: use `openssl ts -verify` con el
+certificado de la TSA. **Un paquete íntegro no prueba quién es el titular**: confirme su clave
+pública por un canal independiente o use `--clave-esperada`.
+
+## Plantillas normativas de alcance (Honduras)
+
+`plantillas/alcance_notarial_apnfd.cuerpo.json` (debida diligencia APNFD) y
+`plantillas/alcance_cotejo_mrz.cuerpo.json` (cotejo ICAO 9303) fijan el propósito, las acciones
+mínimas del plan, la base jurídica, los fundamentos y las exclusiones: OSINT, peritaje pictórico
+y datos inventados, cada una respaldada por un control real del código. El caso aporta sólo
+`id`, `expediente` y la vigencia:
+
+```bash
+python3 -m cyberlex instanciar-alcance --plantilla plantillas/alcance_notarial_apnfd.cuerpo.json --id ALC-2027-001 --expediente EXP-2027-001 --desde 2027-01-01 --hasta 2027-01-31 --titular NOT-PINEL --confirmo-citas --salida config/alcance.cuerpo.json
+```
+
+`--confirmo-citas` es obligatorio y queda firmado en el alcance (`citas_confirmadas_por`). El
+campo `estado_de_las_citas` de cada plantilla dice qué se verificó y qué no: **el numeral 12 del
+Art. 3 del Decreto 131-2014 y el número de decreto del Código del Notariado (353-2005) no se
+cotejaron con La Gaceta desde este entorno**.
+
 Sellado de protocolo (Fase 1 del borrador forense):
 
 ```bash
@@ -104,8 +157,10 @@ python3 -m cyberlex verificar-documento --protocolo config/protocolo.jsonl --doc
 | `audit.py` · `custody.py` · `protocolo.py` | Bitácora, cadena de custodia, sellado de actos |
 | `pseudonym.py` · `mrz.py` · `sources.py` · `sanctions.py` · `registral.py` · `alerts.py` | Herramientas del catálogo |
 | `acta.py` · `report.py` | Acta preliminar, compuerta de firma, tres salidas, página de traza |
+| `bundle.py` · `_verificador_autonomo.py` | Paquete `.clex` determinista y verificador autónomo (el mismo código que `verify_standalone.py`) |
+| `plantillas_alcance.py` | Validación e instanciación de plantillas normativas de alcance |
 | `solicitudes.py` | Firma en dos tiempos: esquema de SolicitudFirma y SobreFirmado, preparar y aplicar (verify-only) |
-| `../cyberlex_signer/` | Paquete hermano del equipo de firma: `AirGappedFileSigner`, `Pkcs11HardwareSigner`, orden `cyberlex-sign` |
+| `../cyberlex_signer/` | Paquete hermano del equipo de firma: `AirGappedFileSigner`, `Pkcs11HardwareSigner`, orden `cyberlex-sign`; `tsa.py` es el único módulo con red (RFC 3161) |
 
 Ver `docs/THREAT_MODEL.md` (riesgo residual declarado) y `docs/RELACION_ARQUITECTURA_FORENSE.md`.
 

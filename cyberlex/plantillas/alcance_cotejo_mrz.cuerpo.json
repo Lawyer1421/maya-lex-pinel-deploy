@@ -1,0 +1,24 @@
+{
+  "plantilla": "alcance_cotejo_mrz",
+  "version": "1",
+  "descripcion": "Verificación documental del documento de identidad o de viaje del compareciente: dígitos de control y coherencia entre la zona de lectura mecánica y los campos impresos, con custodia de la evidencia.",
+  "modo": "notarial",
+  "proposito": "verificacion_documental",
+  "objetivos": ["verificacion_documental"],
+  "acciones": ["custodia", "tratamiento_datos", "verificacion_documental"],
+  "base_juridica": "Código del Notariado de Honduras (Decreto No. 353-2005); estándar técnico ICAO Doc 9303, Machine Readable Travel Documents, 8.ª edición (2021), para el cotejo de la zona de lectura mecánica; consentimiento informado del compareciente.",
+  "fundamentos": [
+    {"instrumento": "Código del Notariado de Honduras", "referencia": "Decreto No. 353-2005", "uso": "Deber del Notario de identificar a los comparecientes; el cotejo técnico es apoyo, no sustituye su juicio."},
+    {"instrumento": "ICAO Doc 9303 — Machine Readable Travel Documents", "referencia": "8.ª edición (2021): dígito de control con pesos 7-3-1 y formatos TD1 y TD3", "uso": "Algoritmo y estructura de la zona de lectura mecánica que se cotejan."},
+    {"instrumento": "Consentimiento informado del compareciente", "referencia": "Constancia en el expediente", "uso": "Habilita el tratamiento del documento de identidad para la finalidad declarada."}
+  ],
+  "consentimiento_informado": true,
+  "exclusiones": [
+    {"id": "conclusion_de_identidad", "texto": "El cotejo de la zona de lectura mecánica no concluye la identidad de la persona: una discrepancia obliga a requerir certificación por canal oficial antes de continuar el acto.", "capacidades_bloqueadas": [], "controles": ["sin_conclusion_de_identidad_automatizada", "solicitud_por_canal_oficial"]},
+    {"id": "peritaje_pictorico_imagenes", "texto": "Queda excluido el peritaje pictórico o fotográfico de la imagen del documento, el reconocimiento facial y el cotejo de firmas.", "capacidades_bloqueadas": ["cotejo_fotografico", "reconocimiento_facial", "deteccion_deepfake", "peritaje_caligrafico", "cotejo_firmas_registradas"], "controles": []},
+    {"id": "osint_redes_sociales", "texto": "Queda excluida toda búsqueda o perfilado de la persona en redes sociales u otras fuentes abiertas (OSINT).", "capacidades_bloqueadas": ["perfilado_personas"], "controles": ["puertos_de_red_denegados"]},
+    {"id": "datos_inventados", "texto": "Se prohíbe incorporar datos inventados, sintéticos o de demostración; el material de laboratorio no produce acta.", "capacidades_bloqueadas": [], "controles": ["regla_2_material_laboratorio"]}
+  ],
+  "estado_de_las_citas": "ICAO Doc 9303 (8.ª ed., 2021) verificado en código contra el espécimen oficial de ICAO (tests/test_cripto_y_mrz.py). NO cotejado con el texto oficial desde este entorno: el número de decreto del Código del Notariado (353-2005). Verificar contra La Gaceta antes de declarar --confirmo-citas.",
+  "campos_del_caso": ["id", "expediente", "vigente_desde", "vigente_hasta"]
+}
