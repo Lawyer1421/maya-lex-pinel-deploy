@@ -354,3 +354,96 @@ Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director M
 - **R1 y R2:** siguen abiertas.
 
 **Conclusión:** la OLA 15 está **CERRADA EN PRODUCCIÓN**. Las 87 filas son idénticas byte a byte al paquete firmado. Ninguna fila ajena cambió: los totales crecen exactamente en 87 y la huella de destino y la corrección C2 están intactas.
+
+## 11. Cierre definitivo: verificación en vivo tras el despliegue del código D8
+
+**Fecha:** 2026-11-28. Lo hizo Claude Code **sin escribir en ninguna base de datos**.
+
+**Despliegue.** Vercel `dpl_D1W1wsQXS84B8uALGffGkcT7F4cz`, estado `READY`, en producción, commit `c65d33d` (#186). `mayalexhn.com` es alias de ese despliegue, sin `aliasError`.
+
+**Método.** No se consultó la búsqueda a través de `mayalexhn.com`:
+- `/api/rag` responde 410 por orden del CLO (P25);
+- `/api/chat` exige sesión y **escribe** en `consultas` y en el conteo de uso, lo que habría violado la regla de cero escrituras.
+
+En su lugar se reprodujo la búsqueda en vivo con:
+- **los datos y las funciones reales de producción**, en transacciones `read only`: `buscar_biblioteca_v2` con sus dos pools (20 general y 20 vigente), `resolver_articulo_exacto`, la consulta exacta de `search.ts` y las filas de la LGM;
+- **el código desplegado** (`main` = `c65d33d`) para todo lo demás: detector, gate, filtros de `buscarEnSupabase`, complemento R7 y guardianes CLO.
+
+La única diferencia es el embedding de la consulta, que se calculó localmente con el mismo modelo que `lib/rag/embed.ts` (`multilingual-e5-small`, «query: »), y no con la API de Hugging Face.
+
+**Estado de producción al verificar:**
+- 92,381 filas y 13,149 visibles;
+- huella de la LGM `e9af934c…`;
+- RPC sin cambios.
+
+`flag_rerank` está activo solo para la cuenta del CLO. Para el resto de usuarios el corte final es por similitud, que es lo que se reprodujo. En la cuenta del CLO, Cohere reordena primero los candidatos, pero el complemento R7 entra **después**, en el último lugar, así que el art. 47 sale igual.
+
+### 11.1 Batería R7 en vivo (top 5 final)
+
+| # | Pregunta (abreviada) | Top 5 de la búsqueda real | Complemento R7 | ¿Art. 47? |
+|---|---|---|---|---|
+| B1 | ¿Quién administra el Registro…? | 41, 43, 14, 15, 39 | 47 → 5.º | **sí** |
+| B2 | ¿Qué institución lo administra…? | 42, Lavado 73, 80, 12, Regl. Notariado a18 | 47 → 5.º | **sí** |
+| B3 | ¿El Instituto de la Propiedad…? | 83, LP 13, LP 5, **47**, 39 | ya estaba | **sí** |
+| B4 | ¿Centros asociados? | CPP 127, CPC comentado *(solo 2 candidatos)* | 47 → 3.º (lugar libre) | **sí** |
+| B5 | ¿Tasas registrales…? | 15, 8, 83, 42, 30 | 47 → 5.º | **sí** |
+| B6 | ¿Registro Mercantil de F. Morazán? | 15, **47**, 14, 54, 35 | ya estaba | **sí** |
+| B7 | ¿Base de datos común nacional? | 8, 43, 44, 39, 15 | 47 → 5.º | **sí** |
+| B8 | Según la LGM, ¿quién administra…? | 41, 8, 43, 39, 14 *(solo la LGM)* | 47 → 5.º | **sí** |
+
+**Resultado:** el art. 47 vigente aparece en **8/8** preguntas (sin el complemento, en 2/8). La fila de 2010 no fue candidata en ninguna.
+
+**Controles en vivo.** El artículo esperado está en el top 5 en **5/8**, igual que en la simulación:
+
+| # | Artículo esperado | Resultado |
+|---|---|---|
+| C2 | 19/46/53 | acierta |
+| C3 | 52 | acierta |
+| C4 | 71 | acierta |
+| C5 | 11 | acierta |
+| C7 | 72/73 | acierta |
+| C1 | 45 | falla antes y después |
+| C6 | 86 | falla antes y después |
+| C8 | 48 | falla antes y después |
+
+El complemento **no insertó el art. 47 en ningún control** (0/8). Donde actuó, coincidió con un artículo que ya estaba entre los 5.
+
+### 11.2 Consultas directas al art. 47 (ruta exacta)
+
+**Datos reales de producción:**
+- `resolver_articulo_exacto('LEY_GARANTIAS_MOBILIARIAS', '47')` devuelve una sola fila: `…:47`.
+- La consulta de `search.ts` (`num_articulo = '47'`, `codigo`, vigentes) devuelve 20 filas de 20 instrumentos; de la LGM, solo `…:47`.
+- La fila `…:47-TEXTO-2010` aparece **únicamente** pidiendo filas con `es_norma_vigente = false`, paso que el código no ejecuta.
+
+**Con el código desplegado:**
+
+| Consulta | Intención | Resultado |
+|---|---|---|
+| «¿Qué dice el artículo 47 de la Ley de Garantías Mobiliarias?» | `SPECIFIC_RESOLVED` [LGM] | `…:47` **PRIMARY**, «ARTÍCULO 47.- ADMINISTRADOR DEL REGISTRO.- El Registro debe…» |
+| «art. 47 Ley de Garantias Mobiliarias» | `SPECIFIC_RESOLVED` | ídem |
+| «¿Quién administra el Registro según el artículo 47 de la LGM?» | `SPECIFIC_RESOLVED` | ídem |
+| «artículo 47 de la LGM, reformado por el Decreto 50-2016» | `SPECIFIC_RESOLVED` | ídem |
+| «artículo 47 del Decreto 182-2009» | `SPECIFIC_RESOLVED` | ídem |
+| «artículo 2 del Decreto 50-2016» | `SPECIFIC_UNRESOLVED` | sin fragmento (fail-close): no se sirve el art. 2 de la LGM |
+
+### 11.3 Hallazgos BAJO cerrados en el #186
+
+**LGAP.** Con «… Pública Presupuestaria», «… Hacendaria», «… Ambiental» y «… y de la Hacienda», el resultado es `SPECIFIC_UNRESOLVED`, sin identidad. La LGAP a secas sigue resolviendo a `LEY_GENERAL_ADMINISTRACION_PUBLICA`.
+
+**Reglamento de la Ley de Municipalidades.** Con «según», «relativo a», «en virtud de», «de conformidad con» y «aplicable a», el resultado es `SPECIFIC_RESOLVED` [`REGLAMENTO_LEY_MUNICIPALIDADES`]. «art. 25 de la Ley de Municipalidades» sigue siendo la Ley.
+
+### 11.4 Hallazgos nuevos y reservas abiertas
+
+| Código | Clase | Descripción | Propuesta |
+|---|---|---|---|
+| **B-R7-RGM** | **BAJO** | Una pregunta abierta sobre el **Reglamento del Registro de Garantías Mobiliarias** (Acuerdo 2074-2010, no cargado), formulada sin una referencia formal al reglamento, recibe un complemento de la **Ley** (ver nota 1) | El complemento debe abstenerse cuando la consulta nombra un reglamento del instrumento, y «reglamento*» debe excluirse de las raíces. Prueba con las dos preguntas. Se resuelve de raíz cargando el Reglamento (OLA 16) |
+| **M-HNSW** | **MEDIO** · fuera de la OLA 15 | La RPC semántica recorre el índice HNSW (`ef_search` 40) y filtra `revision_pendiente` **después** (ver nota 2) | Dictamen aparte: activar el recorrido iterativo de pgvector (`hnsw.iterative_scan`, disponible desde la 0.8.0, que es la de producción) en las RPC, o subir `ef_search`. Antes, medir con una batería general. Cambia funciones de producción, así que exige pliego firmado |
+| **R1** | Reserva externa | Segundo testigo del D.50-2016 (portal IAIP, Cloudflare) | Descarga manual por el CLO y cotejo |
+| **R2** | Reserva externa | Barrido complementario de reformas en el CEDIJ y el Congreso Nacional | Consulta formal o índice de decretos 2010–2026; si aparece una reforma, se reabre la D4 |
+| R3–R7 | — | R3 satisfecha (§5, §9, §10); R4 resuelta en la firma; R5 queda a la OLA 16; R6 cerrada (#186); R7 cerrada para la batería (§11.1) | — |
+
+**Notas:**
+1. *B-R7-RGM.* «¿Qué establece el reglamento sobre las tasas del registro de garantías mobiliarias?» y «¿Cuánto cuesta inscribir en el Registro de Garantías Mobiliarias según su reglamento?» tienen intención `NONE`, activan el tema y reciben como complemento el **art. 54**. Además, la raíz «regla» de «reglamento» coincide con «REGLAS» en su epígrafe. Con una referencia formal («Según el Reglamento del Registro…», «Reglamento de la Ley de Garantías Mobiliarias»), el gate deja la consulta `SPECIFIC_UNRESOLVED` y no se cita nada, que es el resultado correcto.
+2. *M-HNSW.* En producción hay 79,232 filas ocultas, de modo que el pool puede quedar casi vacío. B4 recibió **2** candidatos (CPP 127 y un comentario del CPC) y B2 recibió 10, cuando se pidieron 20. Sin el complemento, B4 no habría tenido ningún artículo de la LGM. Afecta a toda la ruta semántica, no solo a la LGM.
+
+**Conclusión:** la OLA 15 queda **CERRADA DEFINITIVAMENTE**. El código D8 está desplegado y verificado en vivo con datos de producción. Siguen abiertas las reservas externas R1 y R2 y los hallazgos B-R7-RGM y M-HNSW.
