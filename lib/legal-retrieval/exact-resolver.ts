@@ -248,6 +248,11 @@ const RE_INSTRUMENTO: Array<[InstrumentoNormalizado, RegExp]> = [
   // OLA 15 (D8, 2026-11-28): la Ley de Garantías Mobiliarias (D.182-2009). Como con la Ley de Municipalidades, «Reglamento (…) de la Ley de
   // Garantías Mobiliarias» no es la Ley (lookbehind con los mismos conectores); el «Reglamento del Registro de Garantías Mobiliarias»
   // (Acuerdo 2074-2010, sin cargar) y la «Ley Modelo Interamericana sobre Garantías Mobiliarias» (OEA) no contienen «Ley de Garantías…».
+  // OLA 16 (D8, 2026-11-29): el Reglamento del Registro de Garantías Mobiliarias (Acuerdo 2074-2010, reformado por el Acuerdo 001-2020). Va
+  // ANTES que la Ley. Lo nombran «Reglamento (General) del/de Registro de Garantías Mobiliarias» y «Reglamento (General) <conector> (la) Ley de
+  // Garantías Mobiliarias» (su art. 1: «tiene por objeto normar la Ley de Garantías Mobiliarias»); la Ley ya excluía esa forma con el
+  // lookbehind. Un reglamento extranjero («… de Guatemala») queda sin identidad por NO_EXTRANJERA.
+  ['REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS', new RegExp(String.raw`(?:reglamento\s+(?:general\s+)?del?\s+registro\s+de\s+garant[ií]as\s+mobiliarias|${CONECTOR_RLMUN}ley\s+de\s+garant[ií]as\s+mobiliarias)\b${NO_EXTRANJERA}`, 'i')],
   ['LEY_GARANTIAS_MOBILIARIAS', new RegExp(String.raw`(?<!${CONECTOR_RLMUN})ley\s+de\s+garant[ií]as\s+mobiliarias\b${NO_EXTRANJERA}`, 'i')],
 ];
 

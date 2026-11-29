@@ -30,7 +30,9 @@ export type InstrumentoNormalizado =
   // OLA 14 (D8 del expediente OLA14_LGAP, firmado el 2026-11-26).
   | 'LEY_GENERAL_ADMINISTRACION_PUBLICA'
   // OLA 15 (D8 del pliego D5–D8 de la LGM, firmado el 2026-11-28).
-  | 'LEY_GARANTIAS_MOBILIARIAS';
+  | 'LEY_GARANTIAS_MOBILIARIAS'
+  // OLA 16 (D8 del pliego D5–D8 del RRGM, firmado el 2026-11-29; cerrada en producción en su §10).
+  | 'REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS';
 
 /**
  * Cierre de los nombres de las leyes V5 en la `fuente` real: nada más que «de Honduras» opcional y luego «(Decreto…)», una coma o el final.
@@ -98,6 +100,9 @@ export const RE_FUENTE_POR_INSTRUMENTO: Record<InstrumentoNormalizado, RegExp> =
   // OLA 15: «Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)». Anclado: el «Reglamento del Registro de Garantías
   // Mobiliarias» (Acuerdo 2074-2010), un comentario o la «Ley Modelo Interamericana sobre Garantías Mobiliarias» no coinciden.
   LEY_GARANTIAS_MOBILIARIAS: fuenteV5(String.raw`ley\s+de\s+garant[ií]as\s+mobiliarias`),
+  // OLA 16: «Reglamento del Registro de Garantías Mobiliarias de Honduras (Acuerdo No. 2074-2010)». Anclado y cerrado: un comentario, la
+  // Ley (que no empieza por «Reglamento») o un reglamento extranjero («… de Guatemala») no coinciden.
+  REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: fuenteV5(String.raw`reglamento\s+del?\s+registro\s+de\s+garant[ií]as\s+mobiliarias`),
 };
 
 /**

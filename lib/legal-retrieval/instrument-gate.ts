@@ -116,6 +116,7 @@ export const IDENTIFICADORES_DOCUMENTALES: Partial<Record<InstrumentoNormalizado
   REGLAMENTO_LEY_MUNICIPALIDADES: ['018-93'],    // Reglamento General de la Ley de Municipalidades (Acuerdo No. 018-93)
   LEY_GENERAL_ADMINISTRACION_PUBLICA: ['146-86'], // Ley General de la Administración Pública (Decreto No. 146-86)
   LEY_GARANTIAS_MOBILIARIAS: ['182-2009'],       // Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)
+  REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: ['2074-2010'], // Reglamento del Registro de Garantías Mobiliarias (Acuerdo No. 2074-2010)
 };
 
 /**
@@ -126,6 +127,10 @@ export const IDENTIFICADORES_DOCUMENTALES: Partial<Record<InstrumentoNormalizado
  */
 export const IDENTIFICADORES_REFORMADORES: Partial<Record<InstrumentoNormalizado, readonly string[]>> = {
   LEY_GARANTIAS_MOBILIARIAS: ['50-2016'],
+  // OLA 16 (D8, 2026-11-29): el Acuerdo 001-2020 reforma los arts. 2, 5, 9 y 11 y el Anexo A del Reglamento, pero sus arts. 4–7 tratan de
+  // formularios e instrucciones a la CCIT. Solo es coherente si la consulta nombra el Reglamento: «artículo 2 del Acuerdo 001-2020» no es el
+  // art. 2 del Reglamento (SPECIFIC_UNRESOLVED, fail-close).
+  REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: ['001-2020'],
 };
 
 /**

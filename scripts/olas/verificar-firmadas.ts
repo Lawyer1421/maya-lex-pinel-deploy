@@ -2,7 +2,7 @@
  * scripts/olas/verificar-firmadas.ts
  * Control de no regresión: comprueba, SIN escribir nada, que el constructor común `cedij.ts` sigue produciendo byte a byte las filas
  * de los paquetes ya firmados (OLAS 3, 6, 7, 9, 10, 11, 12, 13 y 14) y que el constructor propio de la OLA 15 (ola15-lgm.ts, sin edición
- * CEDIJ) reproduce las 87 filas de la LGM. Correr después de cualquier cambio en `cedij.ts`; si algo difiere, el cambio
+ * CEDIJ) reproduce las 87 filas de la LGM, y el de la OLA 16 (ola16-rrgm.ts) las 32 del Reglamento del Registro de Garantías Mobiliarias. Correr después de cualquier cambio en `cedij.ts`; si algo difiere, el cambio
  * no se puede conservar sin regenerar y volver a firmar.
  * Uso: npx tsx scripts/olas/verificar-firmadas.ts
  */
@@ -21,6 +21,7 @@ import { PARAMS as P13LMUN } from './ola13-lmun';
 import { PARAMS as P13RLMUN } from './ola13-rlmun';
 import { params as paramsLgap } from './ola14-lgap';
 import { construir as construirLgm } from './ola15-lgm';
+import { construir as construirRrgm, SALIDA as SALIDA_RRGM } from './ola16-rrgm';
 
 const FIRMADAS: Array<[string, ParamsCedij, string]> = [['OLA3', P3, 'out/ola3-con'], ['OLA6', P6, 'out/ola6-cpc'], ['OLA7', P7, 'out/ola7-ct'], ['OLA9', P9, 'out/ola9-ctrib'], ['OLA10', P10, 'out/ola10-not'], ['OLA11', P11, 'out/ola11-adop'],
   ['OLA12 LJC', L12.ljc, 'out/ola12-ljc'], ['OLA12 LOAT', L12.loat, 'out/ola12-loat'], ['OLA12 LP', L12.lp, 'out/ola12-lp'], ['OLA12 LA', P12LA, 'out/ola12-la'],
@@ -42,5 +43,14 @@ for (const [nombre, p, dir] of FIRMADAS) {
   const distintas = [...new Set([...nuevas.keys(), ...firmadas.keys()])].filter((id) => nuevas.get(id) !== firmadas.get(id));
   if (distintas.length) fallos++;
   console.log(`OLA15 LGM: ${distintas.length ? `DIFIERE en ${distintas.join(', ')}` : 'idéntica al paquete firmado'}`);
+}
+// OLA 16 (RRGM): constructor propio; se reconstruye desde el texto D1, la consolidación del Acuerdo 001-2020 y la matriz firmados (por id: los
+// arts. 2, 5, 9 y 11 tienen dos filas, la vigente de 2020 y la histórica de 2011).
+{
+  const nuevas = new Map(construirRrgm().map((a) => [a.fila.id, JSON.stringify(a.fila)]));
+  const firmadas = new Map(readFileSync(`${SALIDA_RRGM}/rows.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => [JSON.parse(l).id as string, l]));
+  const distintas = [...new Set([...nuevas.keys(), ...firmadas.keys()])].filter((id) => nuevas.get(id) !== firmadas.get(id));
+  if (distintas.length) fallos++;
+  console.log(`OLA16 RRGM: ${distintas.length ? `DIFIERE en ${distintas.join(', ')}` : 'idéntica al paquete firmado'}`);
 }
 process.exit(fallos ? 1 : 0);
