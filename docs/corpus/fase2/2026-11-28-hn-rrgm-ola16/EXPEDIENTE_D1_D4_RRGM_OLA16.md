@@ -13,7 +13,7 @@
 **Lote propuesto:** `OLA16_RRGM_2020_01` · **Fecha:** 2026-11-29 · **Rama:** `feat/fase2-ola16-rrgm-d4-matriz` (desde `main` `1d39f66`)
 **Generador de la matriz:** `scripts/olas/ola16-rrgm-matriz.ts`. Solo lee archivos locales: no escribe en ninguna base de datos ni genera SQL.
 
-> **Alcance.** Este expediente decide el texto (D1–D3), la vigencia (D4) y la clasificación (matriz). **No autoriza ninguna escritura.** El paquete V4/V5 (embeddings, SQL y huellas) y su autorización (D5–D8) se presentarán después en el pliego completo, que debe citar las huellas de §6. Para firmar, el CLO sustituye `PENDIENTE DE FIRMA` por `FIRMADA (fecha, firmante)` en cada línea **Estado** y completa §8.
+> **Alcance.** Este expediente decide el texto (D1–D3), la vigencia (D4) y la clasificación (matriz). **No autoriza ninguna escritura.** El paquete V4/V5 (embeddings, SQL y huellas) y su autorización (D5–D8) se presentarán después en el pliego completo, que debe citar las huellas de §6. D1–D4 y la matriz quedaron firmados el 2026-11-29 (§8).
 
 ## Resumen
 
@@ -204,11 +204,20 @@ No consta ninguna. Fuentes (diagnóstico §1):
    - registrar el instrumento en el catálogo, el detector, el gate y clo-guards;
    - añadir el lote a `verificar-firmadas.ts`;
    - cerrar el hallazgo **B-R7-RGM** de la OLA 15: R7 se activa con preguntas abiertas sobre el Reglamento por la colisión de «regla» con «REGLAS».
-5. **R5 · Materia (D5).** Hay dos precedentes:
-   - `02_CIVIL`, para acompañar a la LGM y la Ley de Propiedad;
-   - `10_LEYES_REGLAMENTOS`, como el Reglamento de la Ley de Municipalidades.
 
-   **Adelanto del CLO (2026-11-29): `02_CIVIL`**, para acompañar a la LGM. Se formaliza en el pliego D5–D8. No afecta a esta matriz.
+**Nota D5 · Materia** (antes figuraba como «R5»; no es una reserva y quedó resuelta). Hay dos precedentes:
+- `02_CIVIL`, para acompañar a la LGM y la Ley de Propiedad;
+- `10_LEYES_REGLAMENTOS`, como el Reglamento de la Ley de Municipalidades.
+
+**Resuelta por adelanto del CLO (2026-11-29): `02_CIVIL`**, para acompañar a la LGM. Se formaliza en el pliego D5–D8 y no afecta a esta matriz.
+
+**Códigos de reserva de la OLA 16:**
+- `R1-RRGM` (levantada);
+- `R2-RRGM` (abierta);
+- `R3` (filas históricas, a satisfacer en el ensayo D5–D8);
+- `R4` (registro del instrumento en el código).
+
+No hay otros códigos.
 
 **Fuera de esta OLA:** el candidato **C3** (art. 42(5) de la LGM, «únicamente . ala verificación»), que se atenderá inmediatamente después de cerrar la OLA 16 (decisión del CLO, 2026-11-29).
 
@@ -220,7 +229,7 @@ No consta ninguna. Fuentes (diagnóstico §1):
 | D2 | (a) Un artículo por fila, con epígrafe y literales en línea; Anexo A, arts. 4–7 del Acuerdo 001-2020 y arancel fuera del articulado. (b) Las erratas de origen de §3 se conservan con su constancia, **incluida la nueva del art. 5(b) de 2020** («Inscripción**,** el Formulario…») | ☑ **Aprobada** por el CLO (2026-11-29): se conserva literalmente la coma impresa del art. 5(b) de 2020, con su constancia |
 | D3 | Consolidación de §4: 10 operaciones del Acuerdo 001-2020 tomadas de la capa nativa (`articulos_consolidados_A001-2020.txt`, `03926d41…`). Sub-decisiones: **(a)** el epígrafe del art. 9 se lee «Comerciante Social, Asociación Civil u Otro», como lo transcriben los arts. 1 y 3 del Acuerdo, aunque ningún artículo lo reforma expresamente (alternativa: conservar el de 2011); **(b)** los epígrafes de los arts. 5 y 11 se conservan de 2011 (la transcripción de 2020 solo difiere en lo tipográfico); **(c)** la puntuación de 2020 se reproduce literalmente: «(d) (k) (l)» con espacios, 9(a)(ii) cerrado con punto antes del (iii) adicionado | ☑ **Aprobada** por el CLO (2026-11-29): (a) epígrafe del art. 9 «Comerciante Social, Asociación Civil u Otro», conforme a los arts. 1 y 3 del Acuerdo 001-2020; (b) epígrafes de los arts. 5 y 11 de 2011; (c) espacios de «(d) (k) (l)» y punto final del 9(a)(ii) conservados literalmente, con su constancia editorial (§4). La observación sobre el art. 9(a) queda como nota doctrinal, sin modificar el texto oficial (§4) |
 | D4 | Vigencia de §5.1; art. 2(m) PRIMARY con la nota aclaratoria de §5.2; reserva R2-RRGM | ☑ **Aprobada** por el CLO (2026-11-29): texto base vigente desde el 14-mar-2011; reformas desde el 4-feb-2020; art. 2(m) PRIMARY con la nota sobre la CCIT como centro asociado; **con la reserva expresa R2-RRGM** |
-| Matriz | 32 filas (§6, `bb25ff37…`): 28 PRIMARY vigentes; 4 CONTEXT derogados (`…:N-TEXTO-2011`) con `num_articulo_norm` NULL; 21 constancias (`4d75138b…`); reservas R2–R5 | ☑ **Aprobada** por el CLO (2026-11-29), con las reservas R2-RRGM, R3 (ensayo PGlite de las 4 filas históricas de 2011 en el pliego D5–D8) y R4 (registro de `REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` en el PR de código posterior a la carga, que cerrará B-R7-RGM). Materia adelantada para D5–D8: `02_CIVIL` |
+| Matriz | 32 filas (§6, `bb25ff37…`): 28 PRIMARY vigentes; 4 CONTEXT derogados (`…:N-TEXTO-2011`) con `num_articulo_norm` NULL; 21 constancias (`4d75138b…`); reservas R2-RRGM, R3 y R4 y nota de materia para D5 | ☑ **Aprobada** por el CLO (2026-11-29), con las reservas R2-RRGM, R3 (ensayo PGlite de las 4 filas históricas de 2011 en el pliego D5–D8) y R4 (registro de `REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` en el PR de código posterior a la carga, que cerrará B-R7-RGM). Materia adelantada para D5–D8: `02_CIVIL` |
 
 Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director Maya Lex · Fecha: **2026-11-29** · *Registrada por Claude Code por orden expresa del CLO. Antes de registrar la firma se verificaron las huellas citadas, y ninguna cambió: matriz `bb25ff37…`, constancias `4d75138b…`, literales reformados `9c679349…`, artículos consolidados `03926d41…` y texto D1 `a2c75b4f…`.*
 

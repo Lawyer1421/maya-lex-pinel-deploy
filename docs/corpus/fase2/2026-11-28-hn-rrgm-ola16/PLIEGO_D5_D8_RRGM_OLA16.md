@@ -1,0 +1,260 @@
+# Pliego D5–D8 · OLA 16 · Reglamento del Registro de Garantías Mobiliarias (Acuerdo No. 2074-2010, reformado por el Acuerdo No. 001-2020)
+
+**Estado:** D1–D8 FIRMADAS (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · ejecución autorizada solo en staging; producción y paso 99 sin autorizar (§8)
+
+**Lote:** `OLA16_RRGM_2020_01` · **Instrumento:** `HN:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` · **Fecha de corte:** 2026-11-29
+**Generador:** `scripts/olas/ola16-rrgm.ts` (sobre `scripts/olas/paquete-ola.ts`, sin cambios) · **Paquete:** `out/ola16-rrgm/paquete/` (no versionado; se regenera byte a byte)
+
+> **Alcance.** Este pliego autoriza la carga del paquete en staging (V4) y en producción (V5). No cambia ningún texto ni ninguna clasificación ya firmados.
+>
+> Para firmar, el CLO cambia la línea **Estado** por la fórmula `D1–D8 FIRMADAS (fecha, firmante)` y marca §8. El ejecutor (`scripts/olas/ejecutar-sql.ts`) lee la firma **solo** en esa línea y exige que este pliego cite el SHA-256 completo de cada SQL que corre (§3).
+>
+> Hasta entonces **no se escribe en ninguna base de datos**. Los pasos 01–03 de staging (filas ocultas, sin firma) tampoco se ejecutan sin orden del CLO.
+
+## 0. Resumen
+
+- **32 filas**, exactamente las de la matriz firmada (`bb25ff37…`):
+  - **28 PRIMARY vigentes**: 24 artículos con el texto de 2011 (vigentes desde el **14-mar-2011**, art. 28) y los arts. 2, 5, 9 y 11 con el texto consolidado de 2020 (vigentes desde el **4-feb-2020**, art. 7 del Acuerdo 001-2020);
+  - **4 CONTEXT derogadas**: las versiones de 2011 de los arts. 2, 5, 9 y 11 (`…:N-TEXTO-2011`), con `es_norma_vigente = false` y `num_articulo_norm` vacío.
+- **Vínculo estricto con lo firmado.** Cada fila lleva exactamente lo que fija la matriz firmada: huella de contenido, largo, número, norma, rol, vigencia y fechas. También lleva las constancias firmadas de su id (`4d75138b…`). La consolidación de 2020 se rehace desde la capa nativa de La Gaceta 35,166 y debe reproducir byte a byte `articulos_consolidados_A001-2020.txt` (`03926d41…`). Si una sola cosa difiere, el generador aborta.
+- **Ensayo PGlite: 40 comprobaciones superadas** (§5). **R3 cumplida:**
+  - los números 1–28 resuelven 28 filas vigentes distintas;
+  - ninguna de las 4 históricas sale por número, por la consulta exacta de la aplicación ni por la búsqueda semántica con solo vigentes, ni siquiera en el peor caso (consultando con el embedding exacto de cada texto de 2011);
+  - sin filtro de vigencia, salen marcadas `false` y el guardián CLO las degrada a CONTEXT.
+- **Las 15 olas firmadas anteriores siguen idénticas** (`verificar-firmadas.ts`: 15/15). `paquete-ola.ts` no cambia.
+- **Producción hoy** (solo lectura, 2026-11-29): 92,381 filas, 13,149 visibles y 8,177 V5. Hay 0 filas del Reglamento (por lote, instrumento o `norm_id`) y el respaldo no existe. No hay legacy: las únicas fuentes «Reglamento…» son el RLMUN y el Reglamento del Notariado. Staging tampoco tiene filas del Reglamento.
+- **Estado esperado tras P3:** 92,413 filas, 13,181 visibles y 8,209 V5.
+- **Ejecutor en `--simular`** (sin conexión, 2026-11-29), antes de la firma, con este pliego pendiente:
+  - staging 1–3 planifica las tres huellas de §3;
+  - staging 1–4 y prod 0–3 **abortan** («la línea “**Estado:**” no dice “D1–D8 FIRMADAS”»).
+
+  Falla cerrado.
+
+## 1. Antecedentes firmados (no se reabren)
+
+| Pieza | Huella | Estado |
+|---|---|---|
+| Texto D1 de doble testigo (`docs/corpus/fase2/ocr/RRGM_OLA16_articulado_preliminar.txt`) | `a2c75b4f6c056432c6e10795720411a23be8f9808c2fbf204e103b1b2c146b52` | FIRMADA 2026-11-29 (R1-RRGM levantada) |
+| Matriz (`matriz_clasificacion.csv`) | `bb25ff37f1c6888d32d02fdc650f205686e762071aaa6dc30abcb7e343b4a291` | FIRMADA 2026-11-29 (R2-RRGM, R3, R4) |
+| Constancias (`constancias.csv`, 21) | `4d75138bcc66e218378a08047995d88487885918a3676e0c3830153bdd939d6a` | FIRMADA 2026-11-29 |
+| Literales reformados (`literales_reformados_A001-2020.csv`) | `9c67934900420006e34471ca0cb488054a647fa62f6a315ef30fc30c40097bbe` | FIRMADA 2026-11-29 |
+| Artículos consolidados (`articulos_consolidados_A001-2020.txt`) | `03926d4140d34fe5306f8db173bdb049b39ffe1d20d1a557bf325c2b8fe25a42` | FIRMADA 2026-11-29 |
+| La Gaceta 35,166, Acuerdo 001-2020 (PDF nativo) | `d54d09691e8a3503ee7fd89973a9dd0e4307e971a3c567c5693f773c642c4b24` | fuente D3 (el generador verifica su huella) |
+
+**Limpieza del hallazgo BAJO del #190** (en esta rama, sin alterar ninguna huella firmada; el generador de la matriz reproduce las cuatro):
+- **Expediente:** se retiró la instrucción residual «sustituye `PENDIENTE DE FIRMA`…», ya firmada. La materia deja de figurar como «R5», porque no es una reserva y quedó resuelta (`02_CIVIL`). §8 cita «R2-RRGM, R3 y R4» en lugar de «R2–R5». Se añadió la lista cerrada de códigos: `R1-RRGM` (levantada), `R2-RRGM`, `R3` y `R4`.
+- **Generador de la matriz:** las claves internas de las constancias se llamaban `R2`, `R5`, `R9`, `R11`, `N2M` y `S`, y se confundían con los códigos de reserva. Ahora se llaman `REFORMA_2`…`REFORMA_11`, `NOTA_2M` y `SUSTITUCION_2011`. Son internas: la salida es byte a byte la misma.
+
+## 2. El paquete
+
+**Cada fila** (`rows.jsonl`, `80758f76…`):
+
+| Campo | Valor |
+|---|---|
+| `id` | `OLA16_RRGM_2020_01:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS:<n>`; las históricas, `…:<n>-TEXTO-2011` |
+| `num_articulo` / `num_articulo_norm` | `<n>` / `<n>`; las históricas, `<n>` / **NULL** |
+| `fuente` | «Reglamento del Registro de Garantías Mobiliarias de Honduras (Acuerdo No. 2074-2010)» |
+| `fuente_tipo` | `codigo`, como todas las filas V5 (también el RLMUN); la ruta exacta de la aplicación solo busca `codigo` |
+| `materia` | **`02_CIVIL`** (D5(a), adelantada por el CLO) |
+| `coleccion` / `jurisdiccion` | `mayalex_normativos` / `HN` |
+| `contenido` | el texto firmado, con su encabezado «Artículo N.» y su epígrafe (D2 firmada) |
+| `metadata` | las claves de la OLA 15 (`norm_id`, `instrumento_id`, `ola`, `ordinal`, `decreto` = «Acuerdo 2074-2010», `texto_origen`, `edicion_fuente`, `pdf_sha256`, `article_sha256`, `ubicacion` = `[]` como el RLMUN, `constancias`, `correcciones_saneamiento` = `[]`, `sustituye_id_legacy`, `vigente_desde`, `expediente`, `matriz_sha256`, `texto_d1_sha256`, `reservas`), más `testigos_texto_base` (`0af76a20…`, `6ddef96e…`) |
+| `reservas` | `R2-RRGM` en las 32 filas |
+
+**Las dos versiones de los arts. 2, 5, 9 y 11:**
+
+| | `…:N` (vigente) | `…:N-TEXTO-2011` (histórica) |
+|---|---|---|
+| Rol / `es_norma_vigente` | PRIMARY / `true` | CONTEXT / `false` |
+| `num_articulo_norm` | `N` | NULL |
+| `vigente_desde` | `2020-02-04` | `2011-03-14`, con `derogado_desde` `2020-02-04` y `derogado_por` «Acuerdo 001-2020» |
+| Enlace | `version_anterior_id` → la histórica | `version_vigente_id` → la vigente |
+| Testigo (`pdf_sha256`) | La Gaceta 35,166 (`d54d0969…`) | La Gaceta 32,466 (`0af76a20…`) |
+| Constancias firmadas | `REFORMA A001-2020` (+ `NOTA 2(m)` en el art. 2; + errata de origen en 2, 5 y 9) | `SUSTITUCION A001-2020` (+ errata de origen en 2 y 9) |
+
+**Constancias editoriales del expediente §4 (propuesta D5(c)).** El CLO las aprobó el 2026-11-29, pero quedaron en el expediente y no en `constancias.csv`, para no cambiar las huellas firmadas. Este paquete las incorpora a `metadata.constancias`, con `nota` = «EXPEDIENTE_D1_D4 §4»:
+- art. 2: «(d) (k) (l)» con espacios;
+- art. 9: el punto final del (a)(ii) y la nota doctrinal sobre el (a).
+
+Solo afectan a la metadata de dos filas: **no cambian ningún contenido ni ninguna huella de la matriz**. El generador comprueba que las constancias firmadas de cada fila sigan siendo exactamente las de `constancias.csv`.
+
+## 3. Huellas del manifiesto
+
+| Destino | Paso | Archivo | Bytes | SHA-256 | Firma |
+|---|---|---|---|---|---|
+| staging | 1 | `staging/01_insert_staging.sql` | 133,692 | `714c436bd702243d651c5fb9b872cb2118486c5f526020370de109bf8d083263` | no |
+| staging | 2 | `staging/02_embeddings_staging.sql` | 124,381 | `750c87d5b18a2f1a052d30978dcea583edb8c7c376947f1737a001e06230c408` | no |
+| staging | 3 | `staging/03_verificacion_staging.sql` | 1,955 | `fecee3032d161e2f55b87dbea0a6b337874e55d78e6bb65aca89c90b862dbc45` | no |
+| staging | 4 | `staging/04_visibilidad_v4_staging.sql` | 9,452 | `ce348dd339facee503245dfd948de6ad66ee8698ba6614411400343b69c0322c` | **sí** |
+| prod | 0 | `prod/00_precheck_y_respaldo_prod.sql` | 1,543 | `896bbcf82c2654b4d3a16e4ae107f512f9c66817ec33bc0f139d0d5039965f26` | **sí** |
+| prod | 1 | `prod/01_datos_prod.sql` | 135,092 | `96632c613770d5df8edc3c6e17eebf5f1e5c93d4a413ede27fded4bcbf2ab458` | **sí** |
+| prod | 2 | `prod/02_embeddings_prod.sql` | 126,501 | `a037537d612cf92571bb371654e16028282ef1998afd387c84cff2090c050dbd` | **sí** |
+| prod | 3 | `prod/03_activacion_v5_prod.sql` | 9,988 | `a4057567b143170f04b471a990f854bd7eaffb21f14d2acf1cd986ccf25fb553` | **sí** |
+| prod | 99 | `prod/99_reversion_prod.sql` (solo por orden del CLO) | 495 | `a9dfa1e223dc80c36f0704928a6a3c59f1acd9e43b2aca94254fa1ac6b2b6f43` | **sí** |
+
+| Otros archivos | SHA-256 |
+|---|---|
+| `manifiesto_paquete.json` | `13e175f25bd9b777f28cffc12dac9d6327ae92bbcaec6d1b23906e2699eac015` |
+| `rows.jsonl` | `80758f76abe8da5da9bc3d5e3cb98d0d4b191cb1f0126a23652ae6608f58df1c` |
+| `manifiesto_articulos.json` (versionado en esta carpeta) | `5f77054ef11ea94f1cce3a626284442bde3bacb35a2a92097586e46d8c04925d` |
+| Texto del lote (`id` + contenido de las 32 filas) | `b5c138d40d5075194dc001c6326e6d502a84dd30165848b2f0034f4757cf1610` |
+| `ejecutar_staging.ps1` | `d4b173e7b935bf7f07dd9d123c4394cec4a6e6db8a64de7b35bdc2e1d0420ab5` |
+| `ejecutar_prod.ps1` | `8d4e6d6098c043413fd6466f1f2657847b67a686fe9932de4d355726c29ee991` |
+
+Dos corridas del generador dieron las mismas 14 huellas.
+
+## 4. Carga: orden, precondiciones y postcondiciones
+
+**Ejecución.** El CLO la hace en su terminal, con los envoltorios `.ps1`:
+- la URL de la base se teclea oculta y se borra al terminar;
+- hay que teclear el project ref;
+- en producción, además, la frase `PROMOVER OLA16_RRGM_2020_01 A PROD`.
+
+**Staging** (`aicakncgtuiiuomflkqj`):
+1. **01**: inserta 32 filas **ocultas**, con vigencia NULL y sin embedding. Es idempotente.
+2. **02**: escribe los embeddings, solo en filas con embedding NULL.
+3. **03**: verificación de solo lectura:
+   - 32 filas con SHA-256 correcto y embedding;
+   - 28 números distintos;
+   - 4 filas históricas sin número.
+4. **04** (con firma) aplica la V4.
+   - *Precondición:* las 32 filas están ocultas, sin vigencia y con embedding.
+   - *Postcondiciones:* 32 visibles V4, 28 PRIMARY vigentes, 4 CONTEXT derogadas, 0 derogadas PRIMARY, y las 4 filas sin número siguen siendo CONTEXT con `false`.
+
+**Producción** (`thgrhueckkjdutjvcufp`, todo con firma):
+- **00**: crea el respaldo con RLS y sin privilegios para anon/authenticated. Aborta si el respaldo ya existe o si el lote ya está en V5.
+- **01**: inserta 32 filas ocultas con vector cero. Aborta si falta el respaldo.
+- **02**: sustituye el vector cero por el real.
+- **03**: activa la V5 de forma atómica, con las mismas postcondiciones que la V4, más `promocion_fecha` y `promocion_ola`.
+- **99**: revierte, borrando el lote. Solo por orden del CLO.
+
+Cualquier fallo revierte la transacción entera. No hay legacy que ocultar.
+
+## 5. Ensayo PGlite (2026-11-29)
+
+**Montaje:**
+- PostgreSQL en memoria con pgvector real; nada persiste.
+- Tabla con las mismas columnas, la restricción `chk_fuente_tipo` y el índice `(instrumento_id, num_articulo_norm)` de producción.
+- Las **dos RPC con el mismo cuerpo que producción** (md5 de `prosrc` `37735385…` / `4392a97a…`, comprobado en el ensayo).
+- **Filas ajenas de control con números que colisionan:** los arts. 2 y 9 de la LGM (otro instrumento, vigentes), el art. 28 de la Ley de Propiedad y una fila legacy oculta con número 9.
+
+Registro completo en `out/ola16-rrgm/paquete/ensayo_pglite.log`. **40 comprobaciones superadas:**
+
+**Idempotencia y fallo cerrado:**
+- staging 04 antes de 01 y antes de 02 aborta;
+- staging 01 y 02 repetidos no cambian nada;
+- staging 04 repetido aborta sin cambios;
+- prod 01 sin respaldo aborta;
+- prod 00 repetido aborta (el respaldo ya existe);
+- prod 01 y 02 repetidos no cambian nada;
+- prod 03 antes de 02 aborta;
+- prod 03 aborta en tres casos más:
+  - con el contenido del **art. 9 vigente** alterado («precondición V5: 31 filas»);
+  - con el contenido del **art. 2 de 2011** alterado («precondición V5: 31 filas»);
+  - con la **histórica del art. 5 numerada «5»** («postcondición filas históricas sin num_articulo_norm = 3 (esperado 4)»);
+- prod 03 repetido aborta;
+- prod 99 dos veces deja la base como al principio.
+
+Las filas ajenas al lote quedan con huella idéntica en cada fase.
+
+**Postcondiciones**, idénticas en staging V4 y en prod V5:
+
+| Total | Visibles | PRIMARY vigentes | CONTEXT derogadas | Sin número | Números distintos | Con embedding | SHA correcto | Desde 2011 | Desde 2020 | Materia `02_CIVIL` | Enlaces histórica → vigente | Enlaces vigente → histórica |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 32 | 32 | 28 | 4 | 4 | 28 | 32 | 32 | 28 | 4 | 32 | 4 | 4 |
+
+**Respaldo:** 0 filas, RLS activa, sin privilegios para anon/authenticated.
+
+**R3 · aislamiento de las 4 versiones históricas** (en staging V4 y en prod V5):
+
+1. **Barrido 1–28** por `resolver_articulo_exacto('REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS', n)`: cada número devuelve **exactamente una fila vigente**, con la huella firmada; son 28 distintas. Ninguna histórica sale por ningún número. Los arts. 2, 5, 9 y 11 devuelven el texto de 2020 (`080dd001…`, `e105324f…`, `0443485a…`, `fbfb85e4…`). Antes de la V4, con el lote oculto, el art. 9 no devuelve nada.
+2. **Consulta exacta de la aplicación** (`lib/rag/search.ts`: `num_articulo = n`, `fuente_tipo = 'codigo'`, `es_norma_vigente = true`), para 2, 5, 9 y 11:
+   - del lote solo sale la versión de 2020;
+   - la de 2011 solo saldría con `es_norma_vigente = false`, paso que el código eliminó por orden del CLO (28-oct-2026);
+   - el art. 2 de la LGM sigue apareciendo aparte, como hoy, porque esa consulta no filtra por instrumento.
+3. **Semántica con solo vigentes, peor caso**, consultando con el embedding **exacto** de cada texto de 2011:
+   - ninguna de las 4 históricas sale;
+   - la versión vigente sale **primera** en los cuatro casos.
+4. **Semántica sin filtro de vigencia**: cada histórica sale marcada `false`. El guardián CLO la degrada a CONTEXT con `VIGENCIA_FALSE_EXCLUIDA`, además de `SIN_INSTRUMENT_ID`, `ROL_DECLARADO_CONTEXT` e `IDENTIDAD_PAIS_INCONSISTENTE`. **Falla cerrado.**
+5. **Barrido semántico completo**: consultando con el embedding de **cada una de las 32 filas**, con solo vigentes, salen 640 resultados y **ninguna fila histórica**.
+
+**Preguntas en lenguaje natural sobre lo reformado en 2020** (solo vigentes; ninguna histórica sale):
+
+| Pregunta | Artículo esperado | Posición |
+|---|---|---|
+| «¿Qué es el número DIRRSAC en el Registro de Garantías Mobiliarias?» | 2 | **1** de 20 |
+| «¿Quién debe autorizar el formulario registral de cesión?» | 5 | **1** de 20 |
+| «¿Cómo se identifica a una persona jurídica que no es comerciante social ni asociación civil como deudor garante?» | 9 | **1** de 20 |
+
+**Guardián CLO hoy (R4).** El art. 9 vigente sale CONTEXT con `SIN_INSTRUMENT_ID` e `IDENTIDAD_PAIS_INCONSISTENTE`, porque el instrumento todavía no está en el catálogo (`INSTRUMENTO_DESCONOCIDO`). Es lo mismo que en las OLA 14 y 15 antes de su D8, y falla cerrado. Se corrige con el PR de código posterior a la carga.
+
+## 6. Decisiones D5–D8 (propuestas)
+
+**D5 · Clasificación y metadatos del paquete.**
+- 32 filas según la matriz firmada (§1–§2).
+- `vigente_desde` 2011-03-14 / 2020-02-04.
+- Las 4 históricas, enlazadas con sus vigentes.
+- `R2-RRGM` consta en la metadata de las 32 filas.
+
+Puntos que el CLO decide:
+- **(a) Materia `02_CIVIL`**, adelantada por el CLO el 2026-11-29 para acompañar a la LGM.
+- **(b) Encabezado y epígrafe** «Artículo N. Epígrafe.», conservados conforme a la matriz firmada. Es la D2 firmada; retirarlos cambiaría las 32 huellas.
+- **(c) Constancias editoriales del expediente §4** en `metadata.constancias` de los arts. 2 y 9 vigentes (§2). Alternativa: no incorporarlas, y quedan solo en el expediente. Eso cambia los SQL 01 y 04 de staging y 01 y 03 de prod, y sus huellas, pero no los textos.
+
+**D6 · Embeddings y SQL.**
+- Embeddings: 384 dimensiones, `Xenova/multilingual-e5-small` con el prefijo «passage: », normalizados y validados por el generador. Caché en `out/ola16-rrgm/paquete/embeddings_cache.jsonl`.
+- El modelo solo lee los primeros 512 tokens de cada artículo, como en todas las olas. Los artículos largos (el art. 2, de 4,986 caracteres) quedan representados por su comienzo.
+- SQL: los 9 archivos de §3, con sus huellas. `paquete-ola.ts` no cambia.
+
+**D7 · Ensayo y staging.**
+- Se acepta el ensayo de §5, con R3 satisfecha.
+- El CLO ejecuta `ejecutar_staging.ps1` (pasos 1–4).
+- Después, Claude Code verifica en solo lectura las mismas postcondiciones y las comprobaciones R3 sobre staging, y lo anota como §9 en este pliego.
+
+**D8 · Producción y desbloqueo.**
+- Tras §9, el CLO ejecuta `ejecutar_prod.ps1` (pasos 0–3). El paso 99, solo por orden expresa.
+- Después: verificación de solo lectura (§10), versionado del SQL ejecutado en `docs/corpus/produccion-ejecutada/` y un PR de código aparte (R4) que:
+  - registre `REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS` en el catálogo de identidad, el detector, el gate y los guardianes;
+  - añada el lote a `verificar-firmadas.ts` (16 paquetes);
+  - cierre el hallazgo **B-R7-RGM** de la OLA 15.
+
+## 7. Reservas
+
+| Reserva | Estado |
+|---|---|
+| R1-RRGM · Testigo único del texto base | **Levantada** (2026-11-29, doble testigo) |
+| R2-RRGM · Barrido de reformas posteriores a febrero de 2020 no exhaustivo | **Abierta.** Consta en la metadata de las 32 filas. Si aparece otra reforma, se detiene la carga y se reabre la D4 |
+| R3 · Cuatro filas históricas de 2011 en el lote | **Satisfecha por el ensayo** (§5, comprobaciones R3 1–5, en staging V4 y en prod V5) |
+| R4 · Registro del instrumento en el código | **Abierta.** PR de código posterior a la carga (D8); hasta entonces las filas salen CONTEXT en la aplicación (falla cerrado) |
+
+**Fuera de esta OLA:** el candidato **C3** (art. 42(5) de la LGM), que se atenderá inmediatamente después de cerrar la OLA 16.
+
+## 8. Decisiones para firma
+
+| Decisión | Propuesta | Firma |
+|---|---|---|
+| D5 | Clasificación y metadatos (§6): (a) materia `02_CIVIL`; (b) encabezado y epígrafe conservados; (c) constancias editoriales del expediente §4 en la metadata de los arts. 2 y 9 | ☑ **Aprobada** por el CLO (2026-11-29): (a) materia `02_CIVIL`; (b) encabezado y epígrafe conforme a la matriz firmada; (c) las tres notas del §4 del expediente se conservan en la metadata de los arts. 2 y 9 vigentes, sin cambio de las huellas del manifiesto (`13e175f2…`, `80758f76…`, `5f77054e…`) ni de los 9 SQL |
+| D6 | Embeddings y SQL, con las 9 huellas de §3 y el manifiesto `13e175f25bd9b777f28cffc12dac9d6327ae92bbcaec6d1b23906e2699eac015`; `prod/99_reversion_prod.sql` sin autorizar | ☑ **Aprobada** por el CLO (2026-11-29): las 9 huellas de §3 y el manifiesto `13e175f2…`; **`prod/99_reversion_prod.sql` queda sin autorizar** |
+| D7 | Ensayo de §5 aceptado (R3 satisfecha); staging 1–4 por el CLO y verificación de solo lectura (§9) | ☑ **Aprobada** por el CLO (2026-11-29): ensayo aceptado (40/40, R3 satisfecha); el operador ejecuta **solo staging** (`aicakncgtuiiuomflkqj`, pasos 1–4) y Claude Code audita en solo lectura (§9) |
+| D8 | Producción 0–3 tras §9; 99 solo por orden; verificación §10 y PR de código posterior (R4) | ☑ **Aprobada** por el CLO (2026-11-29) **en su contenido, sin autorización de ejecución**: producción (`thgrhueckkjdutjvcufp`) y el paso 99 quedan **sin autorizar** hasta que se complete y audite en solo lectura la promoción en staging (§9) y el CLO lo autorice expresamente; filas bajo la reserva R4 hasta el PR de código; R2-RRGM se mantiene |
+
+**Condiciones de ejecución.** La fórmula «D1–D8 FIRMADAS» habilita técnicamente al ejecutor para todos los pasos con firma, porque el ejecutor no distingue destinos. Aun así, el CLO ordena:
+
+1. ejecutar **solo staging** (pasos 1–4, `aicakncgtuiiuomflkqj`);
+2. esperar la auditoría de solo lectura de §9;
+3. ejecutar producción (pasos 0–3) solo con su autorización expresa posterior.
+
+El paso 99 no está autorizado. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
+
+Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director Maya Lex · Fecha: **2026-11-29** · *Registrada por Claude Code por orden expresa del CLO. Antes de registrarla se verificó que las 9 huellas de §3, el manifiesto (`13e175f2…`), `rows.jsonl` (`80758f76…`) y `manifiesto_articulos.json` (`5f77054e…`) coinciden con el paquete regenerado, y que el ejecutor reconoce la fórmula en modo `--simular` (sin conexión).*
+
+## 9. Reproducir
+
+```powershell
+npx tsx scripts/olas/ola16-rrgm.ts --ensayar
+# conteos: total 32, primary 28, contextDerogado 4; manifiesto_paquete 13e175f2…
+# ensayo completo: 40 comprobaciones superadas
+npx tsx scripts/olas/verificar-firmadas.ts   # 15/15 idénticas
+```
+
+Requisitos: el PDF del Acuerdo 001-2020 en `out/ola16-rrgm/fuentes/` (se verifica su SHA-256) y `pdftotext` (poppler) en el PATH.
