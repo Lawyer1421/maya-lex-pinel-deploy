@@ -274,6 +274,27 @@ Pliego: [`PLIEGO_D5_D8_LGM_OLA15.md`](../fase2/2026-11-27-hn-lgm-ola15/PLIEGO_D5
 
 **Sin credenciales:** el barrido de cadenas de conexión, contraseñas, claves y JWT solo halló «secretos comerciales», del texto del art. 5 de la ley.
 
+### OLA 16 · Reglamento del Registro de Garantías Mobiliarias · `OLA16_RRGM_2020_01`
+
+Pliego: [`PLIEGO_D5_D8_RRGM_OLA16.md`](../fase2/2026-11-28-hn-rrgm-ola16/PLIEGO_D5_D8_RRGM_OLA16.md) (auditoría en staging en su §9 y cierre en producción en su §10, el 2026-11-29; fusionado en `main` como `1f6d05e`, PR #191). Expediente D1–D4 y matriz: [`EXPEDIENTE_D1_D4_RRGM_OLA16.md`](../fase2/2026-11-28-hn-rrgm-ola16/EXPEDIENTE_D1_D4_RRGM_OLA16.md).
+
+| Archivo | Bytes | SHA-256 |
+|---|---:|---|
+| `ola16-rrgm/00_precheck_y_respaldo_prod.sql` | 1,543 | `896bbcf82c2654b4d3a16e4ae107f512f9c66817ec33bc0f139d0d5039965f26` |
+| `ola16-rrgm/01_datos_prod.sql` | 135,092 | `96632c613770d5df8edc3c6e17eebf5f1e5c93d4a413ede27fded4bcbf2ab458` |
+| `ola16-rrgm/02_embeddings_prod.sql` | 126,501 | `a037537d612cf92571bb371654e16028282ef1998afd387c84cff2090c050dbd` |
+| `ola16-rrgm/03_activacion_v5_prod.sql` | 9,988 | `a4057567b143170f04b471a990f854bd7eaffb21f14d2acf1cd986ccf25fb553` |
+
+**Copia (2026-11-29):** byte a byte (LF, 0 bytes CR) desde el paquete `out/ola16-rrgm/paquete/prod/`. Cada huella coincide con:
+- la de `manifiesto_paquete.json` (`13e175f25bd9b777f28cffc12dac9d6327ae92bbcaec6d1b23906e2699eac015`), que el ejecutor seguro comprobó antes de correr el archivo;
+- la que cita el pliego firmado (D1–D8; producción autorizada expresamente por el CLO tras la auditoría de staging).
+
+Como en las demás olas, no se archivan los SQL de staging ni `99_reversion_prod.sql`, que no se ejecutó y sigue sin autorizar. Los cinco siguen en `out/ola16-rrgm/paquete/`, con huellas verificadas contra el manifiesto el 2026-11-29.
+
+**Estado de producción tras el paso 03** (§10 del pliego): 92,413 filas, 13,181 visibles y 8,209 V5.
+
+**Sin credenciales:** el barrido de cadenas de conexión, contraseñas, claves, tokens y JWT solo halló «Secretaría de Finanzas», del texto de las constancias del Acuerdo 001-2020.
+
 ## 3. Correcciones posteriores
 
 | Archivo | Bytes | SHA-256 | Ejecución |
