@@ -59,6 +59,7 @@ function etiquetaInstrumento(instrumento: CanonicalLegalReference['instrumento']
     LEY_MUNICIPALIDADES: 'Ley de Municipalidades',
     LEY_GENERAL_ADMINISTRACION_PUBLICA: 'Ley General de la Administración Pública',
     LEY_GARANTIAS_MOBILIARIAS: 'Ley de Garantías Mobiliarias',
+    REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: 'Reglamento del Registro de Garantías Mobiliarias',
   };
   return etiquetas[instrumento];
 }

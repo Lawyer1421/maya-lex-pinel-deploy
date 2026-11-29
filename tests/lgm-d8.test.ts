@@ -125,15 +125,17 @@ describe('detector y gate: la LGM por nombre, sin homónimas ni su Reglamento', 
     'artículo 10 del Reglamento General de la Ley de Garantías Mobiliarias',
     'artículo 10 del Reglamento según la Ley de Garantías Mobiliarias',
     'artículo 10 del Reglamento del Registro de Garantías Mobiliarias',
-  ])('su Reglamento (Acuerdo 2074-2010, sin cargar) «%s» no es la Ley', (q) => {
+  ])('su Reglamento (Acuerdo 2074-2010) «%s» no es la Ley: desde el D8 de la OLA 16 resuelve al Reglamento', (q) => {
     expect(detectarIdentidadesDesdeTexto(q).map((i) => i.instrumento)).not.toContain(LGM);
-    expect(clasificarIntencionInstrumental(q).estado).toBe('SPECIFIC_UNRESOLVED');
+    // Antes del D8 de la OLA 16 (Reglamento sin cargar) quedaba SPECIFIC_UNRESOLVED; ahora el Reglamento está cargado y registrado.
+    expect(clasificarIntencionInstrumental(q)).toMatchObject({ estado: 'SPECIFIC_RESOLVED', identidades: ['REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS'] });
   });
 
   it('la Ley Modelo Interamericana (OEA) y las fuentes que no son la ley no toman su identidad', () => {
     expect(detectarInstrumentoDesdeTexto('artículo 47 de la Ley Modelo Interamericana sobre Garantías Mobiliarias')).toBeNull();
+    // La fuente del Reglamento no es la Ley: desde el D8 de la OLA 16 tiene su propia identidad.
+    expect(identidadDeFuente('Reglamento del Registro de Garantías Mobiliarias (Acuerdo No. 2074-2010)')).toBe('REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS');
     for (const fuente of [
-      'Reglamento del Registro de Garantías Mobiliarias (Acuerdo No. 2074-2010)',
       'Ley Modelo Interamericana sobre Garantías Mobiliarias (OEA, 2002)',
       'Ley de Garantías Mobiliarias de Guatemala (Decreto 51-2007)',
       'Comentario a la Ley de Garantías Mobiliarias',

@@ -113,9 +113,16 @@ export function constanciasFirmadas(): Map<string, Array<{ nota: null; tipo: str
 
 export interface ArticuloRrgm { fila: FilaOla }
 
-export function construir(): ArticuloRrgm[] {
+/**
+ * `rehacerConsolidacion` (por omisión, y siempre en el paquete y en verificar-firmadas): rehace la consolidación de 2020 desde la capa nativa
+ * de La Gaceta 35,166 (PDF en out/, no versionado; requiere pdftotext) y exige que reproduzca byte a byte el archivo firmado. Con `false`
+ * (pruebas en CI) toma el texto de 2020 del archivo firmado y versionado articulos_consolidados_A001-2020.txt, cuya huella (03926d41…) se
+ * verifica igual: las filas que resultan son las mismas.
+ */
+export function construir(opciones: { rehacerConsolidacion?: boolean } = {}): ArticuloRrgm[] {
+  const rehacer = opciones.rehacerConsolidacion ?? true;
   const textos = textosD1();
-  const nativo = textoNativoA001();
+  const nativo = rehacer ? textoNativoA001() : '';
   for (const [ruta, h] of [['literales_reformados_A001-2020.csv', FIRMADAS.literales], ['articulos_consolidados_A001-2020.txt', FIRMADAS.consolidados]] as const)
     if (sha256(leerLF(join(DIR, ruta))) !== h) throw new Error(`${ruta} no es el firmado`);
   const consolidadosFirmados = leerLF(join(DIR, 'articulos_consolidados_A001-2020.txt')).replace(/\n$/, '').split('\n');
@@ -141,7 +148,7 @@ export function construir(): ArticuloRrgm[] {
   let k = 0;
   for (const [n, t] of textos) {
     if ((REFORMADOS as readonly number[]).includes(n)) {
-      const { t2020 } = consolidar(n, t, nativo);
+      const t2020 = rehacer ? consolidar(n, t, nativo).t2020 : consolidadosFirmados[k];
       if (t2020 !== consolidadosFirmados[k++]) throw new Error(`art. ${n}: la consolidación no reproduce articulos_consolidados_A001-2020.txt firmado`);
       out.push({ fila: base(ID(n), n, t2020, String(n),
         PRIMARY(`PRIMARY: art. ${n} vigente según el Acuerdo No. 001-2020 (La Gaceta 35,166, vigente desde el 4-feb-2020), consolidado con el texto D1 de doble testigo; D1–D4 y matriz firmados el 2026-11-29 (reserva R2-RRGM)`),

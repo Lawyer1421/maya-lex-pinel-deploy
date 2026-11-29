@@ -17,12 +17,34 @@
  *  2. si la mejor fila comparte al menos 2 raíces distintas con la consulta y no está ya entre los k finales, ocupa el ÚLTIMO lugar (k): nunca
  *     desplaza a los k−1 primeros de la búsqueda semántica (o del reranker).
  * El complemento pasa después por los mismos filtros y salvaguardas CLO que cualquier otro fragmento; no confiere identidad ni rol.
+ *
+ * Hallazgo B-R7-RGM de la OLA 15, cerrado en el D8 de la OLA 16 (2026-11-29). Las preguntas abiertas sobre el Reglamento del Registro de
+ * Garantías Mobiliarias («¿qué establece el reglamento sobre las tasas del registro de garantías mobiliarias?») activaban el tema de la Ley y
+ * recibían su art. 54, porque la raíz «regla» de «reglamento» coincidía con «REGLAS» de su epígrafe. Ahora:
+ *  - el Reglamento (OLA 16, cargado) tiene su propio complemento, que se evalúa antes y exige que la consulta nombre el reglamento;
+ *  - el de la Ley se abstiene (`excluye`) cuando la consulta nombra un reglamento: nunca responde con la Ley una pregunta sobre el Reglamento;
+ *  - «reglamento(s)» es palabra vacía: no aporta la raíz «regla» (que también está en «Reglas Adicionales…», art. 13 del Reglamento);
+ *  - los epígrafes del Reglamento («Artículo 26. Derechos de Registro.», en mayúsculas iniciales) se reconocen como tales.
  */
 import type { FragmentoRAG } from './types';
 
 /** Instrumentos con complemento léxico y el tema que lo activa (texto normalizado: minúsculas, sin tildes). */
-export const COMPLEMENTO_LEXICO: Readonly<Record<string, { tema: RegExp; palabrasTema: readonly string[] }>> = Object.freeze({
-  LEY_GARANTIAS_MOBILIARIAS: { tema: /\bgarantias?\s+mobiliarias?\b/, palabrasTema: ['garantia', 'garantias', 'mobiliaria', 'mobiliarias'] },
+export interface TemaComplemento {
+  /** La consulta trata del tema del instrumento. */
+  tema: RegExp;
+  /** Si además coincide, el complemento de este instrumento se abstiene (la consulta es de otro instrumento del mismo tema). */
+  excluye?: RegExp;
+  /** Palabras del tema: están en todas sus filas y no puntúan. */
+  palabrasTema: readonly string[];
+}
+const GM = String.raw`\bgarantias?\s+mobiliarias?\b`;
+/** Orden: el más específico primero (el Reglamento antes que la Ley del mismo tema). */
+export const COMPLEMENTO_LEXICO: Readonly<Record<string, TemaComplemento>> = Object.freeze({
+  REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: {
+    tema: new RegExp(String.raw`\breglamentos?\b[\s\S]*${GM}|${GM}[\s\S]*\breglamentos?\b`),
+    palabrasTema: ['garantia', 'garantias', 'mobiliaria', 'mobiliarias', 'registro', 'registros'],
+  },
+  LEY_GARANTIAS_MOBILIARIAS: { tema: new RegExp(GM), excluye: /\breglament/, palabrasTema: ['garantia', 'garantias', 'mobiliaria', 'mobiliarias'] },
 });
 
 export const complementoLexicoHabilitado = (): boolean => (process.env.RAG_COMPLEMENTO_LEXICO ?? '').trim().toLowerCase() !== 'off';
@@ -33,7 +55,9 @@ const normalizar = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g,
 const VACIAS: ReadonlySet<string> = new Set(('que quien quienes cual cuales como cuando donde cuanto cuanta para por sobre entre desde hasta '
   + 'segun ante bajo contra este esta estos estas ese esa esos esas aquel cada todo toda todos todas otro otra otros otras mismo misma '
   + 'puede pueden debe deben tiene tienen hace hacen esta estan sera seran haber sido estar existir existe '
-  + 'ley leyes articulo articulos presente honduras hondureno hondurena dice dicen establece regula').split(/\s+/));
+  + 'ley leyes articulo articulos presente honduras hondureno hondurena dice dicen establece regula '
+  // B-R7-RGM: «reglamento» nombra el instrumento, no el contenido; su raíz «regla» coincidía con «REGLAS» del art. 54 de la Ley.
+  + 'reglamento reglamentos').split(/\s+/));
 
 const RAIZ = 5;
 /** Raíces de las palabras significativas de un texto (≥ 4 letras, sin vacías ni palabras del tema). */
@@ -42,10 +66,18 @@ export function raices(texto: string, excluir: readonly string[] = []): string[]
   return normalizar(texto).split(/[^a-z0-9ñ]+/).filter((w) => w.length >= 4 && !VACIAS.has(w) && !fuera.has(w)).map((w) => w.slice(0, RAIZ));
 }
 
-/** Epígrafe del artículo: el título en mayúsculas tras «ARTÍCULO N.-» hasta el primer punto. Vacío si no lo tiene. */
+/**
+ * Epígrafe del artículo, hasta el primer punto. Vacío si no lo tiene.
+ *  - «ARTÍCULO N.-» (la Ley de Garantías Mobiliarias): el título debe ir en mayúsculas (sin cambios desde la OLA 15);
+ *  - «Artículo N.» (el Reglamento del Registro, OLA 16): el título va en mayúsculas iniciales («Personas Autorizadas para Presentar los
+ *    Formularios Registrales»): toda palabra de 5 letras o más empieza por mayúscula. «Artículo 28.- El presente reglamento…» no tiene.
+ */
 export function epigrafe(contenido: string): string {
-  const m = /^\s*ART[IÍ]CULO\s+\d+(?:-[A-Z])?\s*\.?-?\s*([^.]{3,160})\./u.exec(contenido);
-  return m && m[1] === m[1].toUpperCase() ? m[1] : '';
+  const m = /^\s*(ART[IÍ]CULO|Art[ií]culo)\s+\d+(?:-[A-Z])?\s*\.?-?\s*([^.]{3,160})\./u.exec(contenido);
+  if (!m) return '';
+  if (m[1] === m[1].toUpperCase()) return m[2] === m[2].toUpperCase() ? m[2] : '';
+  const largas = m[2].split(/[^\p{L}]+/u).filter((w) => w.length >= 5);
+  return largas.length > 0 && largas.every((w) => /^\p{Lu}/u.test(w)) ? m[2] : '';
 }
 
 /** Puntuación de la fila en la posición `indice` de la lista de entrada. */
@@ -79,7 +111,7 @@ function frecuencias(xs: readonly string[]): Map<string, number> {
 export function instrumentoDelTema(consulta: string, identidades: readonly string[] = []): string | null {
   for (const id of identidades) if (COMPLEMENTO_LEXICO[id]) return id;
   const n = normalizar(consulta);
-  for (const [id, { tema }] of Object.entries(COMPLEMENTO_LEXICO)) if (tema.test(n)) return id;
+  for (const [id, { tema, excluye }] of Object.entries(COMPLEMENTO_LEXICO)) if (tema.test(n) && !excluye?.test(n)) return id;
   return null;
 }
 

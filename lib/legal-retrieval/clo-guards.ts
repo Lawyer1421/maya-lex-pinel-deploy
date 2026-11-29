@@ -44,6 +44,7 @@ export const INSTRUMENT_IDS: readonly InstrumentId[] = Object.freeze([
   'DECRETO_77_2006', 'DECRETO_284_2013', 'DECRETO_35_2013',
   'LEY_ORGANIZACION_TRIBUNALES', 'LEY_PROPIEDAD', 'LEY_LAVADO_ACTIVOS', 'LEY_PROCEDIMIENTO_ADMINISTRATIVO', 'LEY_MUNICIPALIDADES',
   'REGLAMENTO_LEY_MUNICIPALIDADES', 'LEY_GENERAL_ADMINISTRACION_PUBLICA', 'LEY_GARANTIAS_MOBILIARIAS',
+  'REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS',
 ] as const);
 
 export const esInstrumentId = (v: unknown): v is InstrumentId => typeof v === 'string' && (INSTRUMENT_IDS as readonly string[]).includes(v);
@@ -256,6 +257,9 @@ const FUENTES_CANONICAS: ReadonlyArray<readonly [InstrumentId, RegExp]> = [
   // OLA 15 (D8 del pliego D5–D8 de la LGM, firmado el 2026-11-28): fuente «Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)».
   // El «Reglamento del Registro de Garantías Mobiliarias» empieza por «Reglamento»: el ancla lo deja sin identidad.
   ['LEY_GARANTIAS_MOBILIARIAS', new RegExp(`^ley\\s+de\\s+garantias\\s+mobiliarias${CIERRE}`)],
+  // OLA 16 (D8 del pliego D5–D8 del RRGM, firmado el 2026-11-29): fuente «Reglamento del Registro de Garantías Mobiliarias de Honduras
+  // (Acuerdo No. 2074-2010)». Anclado y cerrado como las demás: la Ley no empieza por «Reglamento», ni un reglamento extranjero cierra así.
+  ['REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS', new RegExp(`^reglamento\\s+del?\\s+registro\\s+de\\s+garantias\\s+mobiliarias${CIERRE}`)],
 ];
 
 /** metadata.norm_id con valores EXACTOS conocidos (sin patrones). Cualquier otro valor no identifica nada. */
@@ -659,11 +663,18 @@ const ALIAS_INSTRUMENTO: Readonly<Record<InstrumentId, readonly string[]>> = Obj
     ['nueva ', ''].map((n) => `reglamento ${g}${c} ${a}${n}ley de municipalidades`)))),
   LEY_GENERAL_ADMINISTRACION_PUBLICA: ['ley general de la administracion publica', 'ley general de administracion publica'],
   LEY_GARANTIAS_MOBILIARIAS: ['ley de garantias mobiliarias'],
+  // OLA 16: el nombre oficial («del Registro»), la forma del Acuerdo 001-2020 («de Registro») y «Reglamento (general) <conector> (la) Ley de
+  // Garantías Mobiliarias», que también es este Reglamento (su art. 1: «tiene por objeto normar la Ley de Garantías Mobiliarias»; art. 85 de
+  // la Ley). Las mismas formas que el detector (exact-resolver.ts).
+  REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: ['general ', ''].flatMap((g) => [`reglamento ${g}del registro de garantias mobiliarias`,
+    `reglamento ${g}de registro de garantias mobiliarias`, ...CONECTORES_RLMUN.flatMap((c) => ['la ', ''].map((a) => `reglamento ${g}${c} ${a}ley de garantias mobiliarias`))]),
 });
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Instrumentos cuyos alias contienen los de otro (clave): esas menciones se descartan antes de buscar la clave. Solo para pares nuevos. */
 const ALIAS_CONTENEDORES: Readonly<Partial<Record<InstrumentId, readonly InstrumentId[]>>> = Object.freeze({
   LEY_MUNICIPALIDADES: ['REGLAMENTO_LEY_MUNICIPALIDADES'],
+  // «Reglamento de la Ley de Garantías Mobiliarias» contiene «ley de garantias mobiliarias»: citar el Reglamento no es nombrar la Ley.
+  LEY_GARANTIAS_MOBILIARIAS: ['REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS'],
 });
 
 /** ¿El texto nombra el instrumento del fragmento? (alias exactos con fronteras de palabra; las siglas no se confunden con subcadenas). */
