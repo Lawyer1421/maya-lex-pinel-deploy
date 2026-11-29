@@ -259,6 +259,21 @@ Pliego: [`EXPEDIENTE_AUDITORIA_LGAP_OLA14.md`](../fase2/2026-11-26-hn-lgap-ola14
 
 **Copia (2026-11-26):** byte a byte desde el paquete `out/ola14-lgap/`. Cada huella coincide con la de `manifiesto_paquete.json`, que el ejecutor seguro comprobó antes de correr el archivo, y con la que cita el pliego firmado (D1–D8).
 
+### OLA 15 · Ley de Garantías Mobiliarias · `OLA15_LGM_2016_01`
+
+Pliego: [`PLIEGO_D5_D8_LGM_OLA15.md`](../fase2/2026-11-27-hn-lgm-ola15/PLIEGO_D5_D8_LGM_OLA15.md) (auditoría en staging en su §9 y cierre en producción en su §10). Expediente D1–D4 y matriz: [`EXPEDIENTE_D1_D4_LGM_OLA15.md`](../fase2/2026-11-27-hn-lgm-ola15/EXPEDIENTE_D1_D4_LGM_OLA15.md).
+
+| Archivo | Bytes | SHA-256 |
+|---|---:|---|
+| `ola15-lgm/00_precheck_y_respaldo_prod.sql` | 1,486 | `ba97a394f240d26689cabbfdf6103ea84c6090437219f13abb1325d4c3b00255` |
+| `ola15-lgm/01_datos_prod.sql` | 247,336 | `a4ac03c0783448dc924e0c5cfe53369244c3eea59da822d3822943e51120567c` |
+| `ola15-lgm/02_embeddings_prod.sql` | 340,622 | `22cd16bb9e4fe8d0ccbf70ba7ac07afbf7b87fc633e644de03e3e4546e72585f` |
+| `ola15-lgm/03_activacion_v5_prod.sql` | 10,697 | `243f051d27191cf17ade63b95826999671605f8aab2824a57745bd53d27c7a78` |
+
+**Copia (2026-11-28):** byte a byte (LF) desde el paquete `out/ola15-lgm/`. Cada huella coincide con la de `manifiesto_paquete.json` (`6b2b8fa66373c139b50338e7886acc1fa75bc861068f1b109f55370ce3bcb852`), que el ejecutor seguro comprobó antes de correr el archivo, y con la que cita el pliego firmado (D1–D8). Como en las demás olas, no se archivan los SQL de staging ni `99_reversion_prod.sql`: este último no se ejecutó y sigue sin autorizar. Los cuatro siguen en `out/ola15-lgm/`, con huellas verificadas contra el manifiesto el 2026-11-28.
+
+**Sin credenciales:** el barrido de cadenas de conexión, contraseñas, claves y JWT solo halló «secretos comerciales», del texto del art. 5 de la ley.
+
 ## 3. Correcciones posteriores
 
 | Archivo | Bytes | SHA-256 | Ejecución |
