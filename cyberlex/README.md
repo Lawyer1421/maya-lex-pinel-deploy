@@ -155,10 +155,12 @@ y datos inventados, cada una respaldada por un control real del código. El caso
 python3 -m cyberlex instanciar-alcance --plantilla plantillas/alcance_notarial_apnfd.cuerpo.json --id ALC-2027-001 --expediente EXP-2027-001 --desde 2027-01-01 --hasta 2027-01-31 --titular NOT-PINEL --confirmo-citas --salida config/alcance.cuerpo.json
 ```
 
-`--confirmo-citas` es obligatorio y queda firmado en el alcance (`citas_confirmadas_por`). El
-campo `estado_de_las_citas` de cada plantilla dice qué se verificó y qué no: **el numeral 12 del
-Art. 3 del Decreto 131-2014 y el número de decreto del Código del Notariado (353-2005) no se
-cotejaron con La Gaceta desde este entorno**.
+`--confirmo-citas` es obligatorio y queda firmado en el alcance (`citas_confirmadas_por`).
+Citas confirmadas por el Notario Titular (29-11-2026) y registradas en `estado_de_las_citas`:
+
+- Código del Notariado de Honduras: **Decreto No. 353-2005**, La Gaceta No. 30,904 del 17 de enero de 2006.
+- Ley para la Regulación de APNFD: **Decreto No. 131-2014, Artículo 3, numeral 12**, La Gaceta No. 33,718
+  del 30 de abril de 2015.
 
 Sellado de protocolo (Fase 1 del borrador forense):
 

@@ -61,6 +61,15 @@ primaria. Hay motivos concretos de duda que el titular debe resolver antes de us
 Estado tras el Paso 4 (búsqueda del 29-11-2026; los portales oficiales cnbs.gob.hn, bcv.hn y
 tsc.gob.hn no fueron accesibles desde este entorno):
 
+**Actualización 29-11-2026: citas confirmadas por el Notario Titular**, registradas en las
+plantillas versión 2:
+
+- Código del Notariado de Honduras: Decreto No. 353-2005, La Gaceta No. 30,904 del 17 de enero de 2006.
+- Ley para la Regulación de APNFD: Decreto No. 131-2014, Artículo 3, numeral 12, La Gaceta No. 33,718
+  del 30 de abril de 2015 (coincide con la fecha de publicación hallada en la búsqueda).
+
+Registro previo de la verificación automática:
+
 - **Decreto No. 131-2014**: identificado como la Ley para la Regulación de Actividades y
   Profesiones No Financieras Designadas (fechada el 9 de diciembre de 2014, publicada en La
   Gaceta el 30 de abril de 2015). Su Art. 3 es el artículo que enumera las actividades sujetas.

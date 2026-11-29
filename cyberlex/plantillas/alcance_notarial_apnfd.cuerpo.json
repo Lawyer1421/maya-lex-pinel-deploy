@@ -1,24 +1,86 @@
 {
   "plantilla": "alcance_notarial_apnfd",
-  "version": "1",
+  "version": "2",
   "descripcion": "Debida diligencia del cliente por el Notario como sujeto obligado APNFD: verificación documental, custodia de evidencia, cotejo contra la exportación oficial de listas y solicitud al RNP por canal oficial.",
   "modo": "notarial",
   "proposito": "debida_diligencia",
-  "objetivos": ["debida_diligencia_cliente"],
-  "acciones": ["consulta_registral", "cotejo_listas", "custodia", "tratamiento_datos", "verificacion_documental"],
-  "base_juridica": "Código del Notariado de Honduras (Decreto No. 353-2005); Ley para la Regulación de Actividades y Profesiones No Financieras Designadas (Decreto No. 131-2014), Artículo 3, numeral 12; consentimiento informado del compareciente.",
+  "objetivos": [
+    "debida_diligencia_cliente"
+  ],
+  "acciones": [
+    "consulta_registral",
+    "cotejo_listas",
+    "custodia",
+    "tratamiento_datos",
+    "verificacion_documental"
+  ],
+  "base_juridica": "Código del Notariado de Honduras (Decreto No. 353-2005, La Gaceta No. 30,904 del 17 de enero de 2006); Ley para la Regulación de Actividades y Profesiones No Financieras Designadas (Decreto No. 131-2014, La Gaceta No. 33,718 del 30 de abril de 2015), Artículo 3, numeral 12; consentimiento informado del compareciente.",
   "fundamentos": [
-    {"instrumento": "Código del Notariado de Honduras", "referencia": "Decreto No. 353-2005", "uso": "Función notarial, fe pública y conservación del protocolo; el acta preliminar es apoyo técnico del Notario Titular."},
-    {"instrumento": "Ley para la Regulación de Actividades y Profesiones No Financieras Designadas", "referencia": "Decreto No. 131-2014, Artículo 3, numeral 12", "uso": "Sujeción del Notario a las obligaciones de debida diligencia del cliente como actividad o profesión no financiera designada."},
-    {"instrumento": "Consentimiento informado del compareciente", "referencia": "Constancia en el expediente", "uso": "Habilita el tratamiento de sus datos personales y documentos para la finalidad declarada."}
+    {
+      "instrumento": "Código del Notariado de Honduras",
+      "referencia": "Decreto No. 353-2005, La Gaceta No. 30,904 del 17 de enero de 2006",
+      "uso": "Función notarial, fe pública y conservación del protocolo; el acta preliminar es apoyo técnico del Notario Titular."
+    },
+    {
+      "instrumento": "Ley para la Regulación de Actividades y Profesiones No Financieras Designadas",
+      "referencia": "Decreto No. 131-2014, La Gaceta No. 33,718 del 30 de abril de 2015, Artículo 3, numeral 12",
+      "uso": "Sujeción del Notario a las obligaciones de debida diligencia del cliente como actividad o profesión no financiera designada."
+    },
+    {
+      "instrumento": "Consentimiento informado del compareciente",
+      "referencia": "Constancia en el expediente",
+      "uso": "Habilita el tratamiento de sus datos personales y documentos para la finalidad declarada."
+    }
   ],
   "consentimiento_informado": true,
   "exclusiones": [
-    {"id": "osint_redes_sociales", "texto": "Queda excluida toda búsqueda, recolección o perfilado de personas en redes sociales u otras fuentes abiertas (OSINT). El análisis se limita a los documentos aportados al expediente y a las exportaciones oficiales aportadas por el despacho.", "capacidades_bloqueadas": ["perfilado_personas", "acceso_no_autorizado"], "controles": ["puertos_de_red_denegados"]},
-    {"id": "peritaje_pictorico_imagenes", "texto": "Queda excluido el peritaje pictórico o fotográfico de imágenes, el reconocimiento facial y el cotejo de firmas o caligrafía. Ninguna conclusión de identidad se funda en el análisis automatizado de imágenes.", "capacidades_bloqueadas": ["cotejo_fotografico", "reconocimiento_facial", "deteccion_deepfake", "peritaje_caligrafico", "cotejo_firmas_registradas"], "controles": ["sin_conclusion_de_identidad_automatizada"]},
-    {"id": "datos_inventados", "texto": "Se prohíbe incorporar al expediente datos inventados, sintéticos o de demostración. El material de laboratorio no produce acta y la clave de demostración no firma.", "capacidades_bloqueadas": [], "controles": ["regla_2_material_laboratorio"]},
-    {"id": "consulta_directa_rnp", "texto": "El sistema no consulta el Registro Nacional de las Personas: prepara la solicitud que el despacho tramita por el canal oficial; su resultado se incorpora después como evidencia.", "capacidades_bloqueadas": [], "controles": ["solicitud_por_canal_oficial"]}
+    {
+      "id": "osint_redes_sociales",
+      "texto": "Queda excluida toda búsqueda, recolección o perfilado de personas en redes sociales u otras fuentes abiertas (OSINT). El análisis se limita a los documentos aportados al expediente y a las exportaciones oficiales aportadas por el despacho.",
+      "capacidades_bloqueadas": [
+        "perfilado_personas",
+        "acceso_no_autorizado"
+      ],
+      "controles": [
+        "puertos_de_red_denegados"
+      ]
+    },
+    {
+      "id": "peritaje_pictorico_imagenes",
+      "texto": "Queda excluido el peritaje pictórico o fotográfico de imágenes, el reconocimiento facial y el cotejo de firmas o caligrafía. Ninguna conclusión de identidad se funda en el análisis automatizado de imágenes.",
+      "capacidades_bloqueadas": [
+        "cotejo_fotografico",
+        "reconocimiento_facial",
+        "deteccion_deepfake",
+        "peritaje_caligrafico",
+        "cotejo_firmas_registradas"
+      ],
+      "controles": [
+        "sin_conclusion_de_identidad_automatizada"
+      ]
+    },
+    {
+      "id": "datos_inventados",
+      "texto": "Se prohíbe incorporar al expediente datos inventados, sintéticos o de demostración. El material de laboratorio no produce acta y la clave de demostración no firma.",
+      "capacidades_bloqueadas": [],
+      "controles": [
+        "regla_2_material_laboratorio"
+      ]
+    },
+    {
+      "id": "consulta_directa_rnp",
+      "texto": "El sistema no consulta el Registro Nacional de las Personas: prepara la solicitud que el despacho tramita por el canal oficial; su resultado se incorpora después como evidencia.",
+      "capacidades_bloqueadas": [],
+      "controles": [
+        "solicitud_por_canal_oficial"
+      ]
+    }
   ],
-  "estado_de_las_citas": "Decreto No. 131-2014 identificado como la Ley para la Regulación de APNFD (fechada el 9 de diciembre de 2014, publicada en La Gaceta el 30 de abril de 2015) mediante búsqueda. NO cotejados con el texto oficial desde este entorno: el contenido del Artículo 3, numeral 12, y el número de decreto del Código del Notariado (353-2005). Verificar contra La Gaceta antes de declarar --confirmo-citas.",
-  "campos_del_caso": ["id", "expediente", "vigente_desde", "vigente_hasta"]
+  "estado_de_las_citas": "Citas confirmadas por el Notario Titular del despacho el 29 de noviembre de 2026 y registradas en el proyecto (CHANGELOG 1.0.0): Código del Notariado de Honduras (Decreto No. 353-2005, La Gaceta No. 30,904 del 17 de enero de 2006); Ley para la Regulación de Actividades y Profesiones No Financieras Designadas (Decreto No. 131-2014, La Gaceta No. 33,718 del 30 de abril de 2015), Artículo 3, numeral 12. CYBERLEX no consultó por sí mismo los portales oficiales. Cada alcance instanciado exige --confirmo-citas y firma el campo citas_confirmadas_por.",
+  "campos_del_caso": [
+    "id",
+    "expediente",
+    "vigente_desde",
+    "vigente_hasta"
+  ]
 }

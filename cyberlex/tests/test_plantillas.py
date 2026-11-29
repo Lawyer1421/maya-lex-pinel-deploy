@@ -34,8 +34,10 @@ class TestPlantillas(unittest.TestCase):
 
     def test_apnfd_citas_y_exclusiones(self):
         p = cargar("alcance_notarial_apnfd")
-        self.assertIn("Decreto No. 353-2005", p["base_juridica"])
-        self.assertIn("Decreto No. 131-2014), Artículo 3, numeral 12", p["base_juridica"])
+        self.assertIn("Decreto No. 353-2005, La Gaceta No. 30,904 del 17 de enero de 2006", p["base_juridica"])
+        self.assertIn("Decreto No. 131-2014, La Gaceta No. 33,718 del 30 de abril de 2015), Artículo 3, numeral 12",
+                      p["base_juridica"])
+        self.assertEqual(p["version"], "2")
         ids = {x["id"] for x in p["exclusiones"]}
         self.assertTrue({"osint_redes_sociales", "peritaje_pictorico_imagenes", "datos_inventados"} <= ids)
         bloqueadas = {c for x in p["exclusiones"] for c in x["capacidades_bloqueadas"]}
@@ -50,7 +52,7 @@ class TestPlantillas(unittest.TestCase):
     def test_exige_confirmacion_de_citas(self):
         with self.assertRaises(PlantillaError) as cm:
             instanciar(cargar("alcance_notarial_apnfd"), **dict(CASO, confirmo_citas=False))
-        self.assertIn("NO cotejados", str(cm.exception))
+        self.assertIn("Citas confirmadas por el Notario Titular", str(cm.exception))
 
     def test_rechaza_placeholders_y_capacidades_falsas(self):
         p = cargar("alcance_cotejo_mrz")

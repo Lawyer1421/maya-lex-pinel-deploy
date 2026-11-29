@@ -63,9 +63,13 @@ lenguaje, cero dependencias de terceros en el núcleo**, con la firma reservada 
 - CI: suite en Python 3.10 y 3.13; instalación limpia en venv aislado con comprobación de cero
   dependencias obligatorias; prueba de humo de la CLI instalada (`ci/humo_release.sh`).
 
+### Citas normativas (confirmadas por el Notario Titular, 2026-11-29)
+- Código del Notariado de Honduras: Decreto No. 353-2005, La Gaceta No. 30,904 del 17 de enero de 2006.
+- Ley para la Regulación de APNFD: Decreto No. 131-2014, Artículo 3, numeral 12, La Gaceta No. 33,718
+  del 30 de abril de 2015.
+- Plantillas `alcance_notarial_apnfd@2` y `alcance_cotejo_mrz@2` actualizadas con estas referencias.
+
 ### Pendiente de verificación por el titular
-- Citas de las plantillas: el numeral 12 del Art. 3 del Decreto 131-2014 y el número de decreto del
-  Código del Notariado (353-2005) no se cotejaron con La Gaceta (ver `estado_de_las_citas`).
 - `Pkcs11HardwareSigner` se probó con un doble de PKCS#11, no con un token físico.
 - La firma X.509 de la TSA se verifica fuera (`openssl ts -verify`).
 
