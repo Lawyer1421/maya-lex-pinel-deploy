@@ -1,0 +1,179 @@
+{
+  "ola": "CORRECCION_C3",
+  "ingest_batch": "C3_LGM_RESIDUOS_OCR",
+  "lote_corregido": "OLA15_LGM_2016_01",
+  "descripcion": "LGM (OLA15_LGM_2016_01): 13 residuos mecánicos de OCR en 11 artículos, verificados contra los tres testigos de La Gaceta 32,125",
+  "pliego": "docs/corpus/fase2/2026-11-29-correccion-c3-lgm/DICTAMEN_CORRECCION_C3_LGM.md",
+  "firma": "C3 FIRMADA",
+  "refs": {
+    "staging": "aicakncgtuiiuomflkqj",
+    "prod": "thgrhueckkjdutjvcufp"
+  },
+  "archivos": [
+    {
+      "ruta": "staging/01_respaldo_staging.sql",
+      "bytes": 6241,
+      "sha256": "3e0bd1b528e0837879dd6c1c1d5a1243a33cfc02193af8a224fb45ab24b2c93c",
+      "destino": "staging",
+      "orden": 1,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "staging/02_correccion_staging.sql",
+      "bytes": 179614,
+      "sha256": "03a227a3abaa3daa1c977c83afafac0cf0c4e3c7f20d773cee54929240b3f8dc",
+      "destino": "staging",
+      "orden": 2,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "staging/99_reversion_staging.sql",
+      "bytes": 22138,
+      "sha256": "b7cbcc974431b6c1421b38b1d170e05829d4c2ca59cd19ecc1c4fe2c6f89dbb6",
+      "destino": "staging",
+      "orden": 99,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "prod/01_respaldo_prod.sql",
+      "bytes": 6259,
+      "sha256": "f7f3711a72476e7da813cf1d4c06e5213b16771eb192285b46f9e502d1a1b007",
+      "destino": "prod",
+      "orden": 1,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "prod/02_correccion_prod.sql",
+      "bytes": 179632,
+      "sha256": "cb9b11d59bea6a0c3df81d81de89cc4a2da3f28da8b803d5ea3014e43139da0a",
+      "destino": "prod",
+      "orden": 2,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "prod/99_reversion_prod.sql",
+      "bytes": 22156,
+      "sha256": "e3dafa7686352cd44c7d3b1f5affd4ffc643d1083d04ad57abd73a2ecaf201d6",
+      "destino": "prod",
+      "orden": 99,
+      "requiereFirma": true
+    }
+  ],
+  "lote_md5_pre": "e9af934c1bf5c90c42761519f82d95c3",
+  "lote_md5_post": "5527070f71c6f7962bbcc50ccdc77f93",
+  "rows_ola15_sha256": "a2e4a11e384b69050af3758460ad2ed8531b1e998b1e16fc462c562dddd89b79",
+  "filas": [
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:5",
+      "articulo": "5",
+      "sha_anterior": "dc97f23ea9eeee141099f017f49a185bb689427f3cf7911f95834ab62b624971",
+      "sha_nuevo": "6c3aa32ad68c41141f70a66856d700eb62908f951a014695aa4b348ae6112280",
+      "caracteres": "7142 → 7143",
+      "ediciones": [
+        "«conforme ala presente Ley» → «conforme a la presente Ley»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:13",
+      "articulo": "13",
+      "sha_anterior": "6cfc821522ad06799d928b63831d9bacab127e90ab335ef9599235fe3061cf41",
+      "sha_nuevo": "3b0df28e8128fb0fd71252e96e941f7119dfe148b584a535cfdd80be11be09d7",
+      "caracteres": "533 → 532",
+      "ediciones": [
+        "«satisfecho enel caso» → «satisfecho en el caso»",
+        "«acuerdo escrito : entre» → «acuerdo escrito entre»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:17",
+      "articulo": "17",
+      "sha_anterior": "ffa970ee85bc8470e7e4ec58f9d7b94b8b6489832678a457ef7099a99bac11ac",
+      "sha_nuevo": "b32330486e3f1e360f848c6a41e4f74f7902190a318ff928decdaa6b23e990f3",
+      "caracteres": "1783 → 1784",
+      "ediciones": [
+        "«pero enel caso» → «pero en el caso»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:35",
+      "articulo": "35",
+      "sha_anterior": "eefadf21d04cfb5e216b6d59f1a302f3ea3107d9e89e62bc49060b487f276399",
+      "sha_nuevo": "f0d229095020febdc53093ff85611ec14ad751d5ba462b78c7468e33d94ab35f",
+      "caracteres": "843 → 844",
+      "ediciones": [
+        "«GARANTE. Enel caso» → «GARANTE. En el caso»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:42",
+      "articulo": "42",
+      "sha_anterior": "3a61f406cd525c864d0ba8bdb5f344744977939337f097a05e22bca533b7b7f5",
+      "sha_nuevo": "ef3a3b3c3119b60ce4573393e47387b99a907c2d5871d325f910db385024c817",
+      "caracteres": "1944 → 1943",
+      "ediciones": [
+        "«únicamente . ala verificación» → «únicamente a la verificación»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:43",
+      "articulo": "43",
+      "sha_anterior": "2064d0a216cfb5dd07bf42d43958a59b23237c38a4c351608a967cec3c4e57c4",
+      "sha_nuevo": "90afecaa8844fe8789899f33909d84aab3011140298a962fc5ef8b87ef23e6f7",
+      "caracteres": "719 → 717",
+      "ediciones": [
+        "«autorización ; del deudor» → «autorización del deudor»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:53",
+      "articulo": "53",
+      "sha_anterior": "19bfcb845699e271f7d3465754a3ad11257027606c988321f3e37000e1ac365f",
+      "sha_nuevo": "ccb143a11f5ee38a50d4bbf3a7a3b5387945fc52ac2d08c8998a6a339f0023ca",
+      "caracteres": "757 → 758",
+      "ediciones": [
+        "«posterioridad ala garantía» → «posterioridad a la garantía»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:55",
+      "articulo": "55",
+      "sha_anterior": "f55342df1691cd5c41d61b9433f5608fbbb331274b11c139a094ceb88bb12388",
+      "sha_nuevo": "fd518dbae351290517abd57eb55fce94a3d90c20ccb3b9cf76a48ed05ef4c0a5",
+      "caracteres": "3945 → 3946",
+      "ediciones": [
+        "«Fuera delos supuestos» → «Fuera de los supuestos»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:58",
+      "articulo": "58",
+      "sha_anterior": "188b83839f89c57298445f898ff29044d3a29651bbb0490f2aef481c043a8682",
+      "sha_nuevo": "79351258202b7ac1d30c17438634657e35a66244f4d372878a6aa2fee30c07e1",
+      "caracteres": "1834 → 1835",
+      "ediciones": [
+        "«partes enel formulario» → «partes en el formulario»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:62",
+      "articulo": "62",
+      "sha_anterior": "b636d895dbc58ab4df754af606c2065e553af6dfb6d654417ee7d1d192e7f300",
+      "sha_nuevo": "4384307cc92021ba75312bc978e101da1c70c850e05b617cb5558b12462ee50a",
+      "caracteres": "2375 → 2377",
+      "ediciones": [
+        "«1) Silos bienes» → «1) Si los bienes»",
+        "«2) Silos bienes» → «2) Si los bienes»"
+      ]
+    },
+    {
+      "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:75",
+      "articulo": "75",
+      "sha_anterior": "a0be6efd534bddd246c604d3ddb03d650e9bf15a152d612df60dc661d6af6352",
+      "sha_nuevo": "80c6f5f06cf95f793c14c8ad5903582a88b2580feb15a2493f4fca2d0dccde52",
+      "caracteres": "369 → 370",
+      "ediciones": [
+        "«conformidad conla legislación» → «conformidad con la legislación»"
+      ]
+    }
+  ]
+}
