@@ -50,8 +50,8 @@ for (const [nombre, p, dir] of FIRMADAS) {
   console.log(`OLA15 LGM: ${distintas.length ? `DIFIERE en ${distintas.join(', ')}` : 'idéntica al paquete firmado'}`);
 }
 // C3 (dictamen DICTAMEN_CORRECCION_C3_LGM.md, firmado el 2026-11-29; cerrado en producción en su §9): el paquete firmado de la OLA 15 más las 13
-// ediciones de C3 debe dar EXACTAMENTE las 11 huellas nuevas y la huella de lote del manifiesto firmado (342811c6…), que es lo que hay en
-// staging y producción. Los insumos firmados de la OLA 15 no se tocan: el bloque anterior sigue comparando contra su paquete original.
+// ediciones de C3 debe dar EXACTAMENTE las 11 huellas nuevas y la huella de lote, y así coincide con el manifiesto firmado de C3 (342811c6…).
+// Los insumos firmados de la OLA 15 no se tocan: el bloque anterior sigue comparando contra su paquete original.
 {
   const bruto = readFileSync(`${DIR_C3}/manifiesto.json`, 'utf8').replace(/\r\n/g, '\n');
   const m = JSON.parse(bruto) as { lote_md5_pre: string; lote_md5_post: string; filas: Array<{ id: string; sha_anterior: string; sha_nuevo: string }> };

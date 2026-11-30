@@ -9,7 +9,7 @@
 > - No toca la matriz firmada de la OLA 15 (`15bece35…`), el texto D1 aprobado (`84effbdb…`) ni el paquete firmado (`rows.jsonl` `a2e4a11e…`). C3 es un delta sobre ese contenido.
 > - Las grafías auténticas de La Gaceta se conservan por fidelidad literal.
 >
-> Firmado por el CLO el 2026-11-29 (§7). El ejecutor (`scripts/olas/ejecutar-sql.ts`) lee la firma **solo** en esa línea y exige que este dictamen cite el SHA-256 completo de cada SQL que corre (§4). La firma habilita técnicamente al ejecutor en ambos destinos; la autorización del CLO se limita a staging (§7, condiciones de ejecución).
+> Firmado por el CLO el 2026-11-29 (§7). El ejecutor (`scripts/olas/ejecutar-sql.ts`) lee la firma **solo** en esa línea y exige que este dictamen cite el SHA-256 completo de cada SQL que corre (§4). La firma habilita técnicamente al ejecutor en ambos destinos. El alcance inicial de la autorización del CLO fue solo staging (§7, condiciones de ejecución). El 2026-11-29, tras la auditoría limpia de staging (§8), lo amplió a producción, pasos 01–02 (§7, autorización expresa de producción). El paso 99 sigue sin autorizar.
 
 ## 1. Origen y barrido
 
@@ -169,7 +169,7 @@ Registro en `out/c3-lgm/ensayo_pglite.log`. **25 comprobaciones superadas**, en 
 |---|---|
 | C3-a | ☑ **Aprobada** por el CLO (2026-11-29): las 13 correcciones mecánicas de OCR en los 11 artículos (5, 13, 17, 35, 42, 43, 53, 55, 58, 62 y 75), con el manifiesto `342811c6…` y la huella de lote resultante `5527070f…` |
 | C3-b | ☑ **Aprobada** por el CLO (2026-11-29): el art. 80 («entrada en vigencias») se conserva literalmente como lo imprimen los tres testigos, sin tocar ni anotar una duodécima fila |
-| C3-c | ☑ **Aprobada** por el CLO (2026-11-29): ejecución autorizada **únicamente en staging** (`aicakncgtuiiuomflkqj`, pasos 01–02) por el operador; **producción (`thgrhueckkjdutjvcufp`) y el paso 99 quedan sin autorizar** hasta completar la auditoría de solo lectura en staging (§8) |
+| C3-c | ☑ **Aprobada** por el CLO (2026-11-29). **Alcance inicial:** ejecución solo en staging (`aicakncgtuiiuomflkqj`, pasos 01–02) por el operador, con producción pendiente de la auditoría de solo lectura en staging (§8). **Alcance ampliado el 2026-11-29:** tras la auditoría limpia de §8, el CLO autorizó expresamente producción (`thgrhueckkjdutjvcufp`, pasos 01–02); ver «Autorización expresa de producción» más abajo y §9. **El paso 99 sigue sin autorizar** en ambos destinos |
 | C3-d | ☑ **Aprobada** por el CLO (2026-11-29): constancias en la metadata de las 11 filas; los insumos firmados de la OLA 15 (`15bece35…`, `84effbdb…`, `a2e4a11e…`) quedan intactos |
 | C3-e | ☑ **Aprobada** por el CLO (2026-11-29): ajuste de `verificar-firmadas.ts` en un PR menor tras el cierre en producción; `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO |
 
@@ -185,7 +185,7 @@ Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director M
 
 > **Alcance de la firma.** Autoriza los pasos 01–02 en el orden de C3-c, con las huellas de §4. El paso 99 exige una orden expresa aparte. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
 
-**Autorización expresa de producción (2026-11-29).** Se completó la condición 3 de las condiciones de ejecución. El CLO cumplió la condición 1, la auditoría de solo lectura en staging cerró limpia (§8) y, tras revisarla, el CLO **autorizó expresamente** la ejecución de los pasos **01–02 en producción** (`thgrhueckkjdutjvcufp`) el 2026-11-29. Esa ejecución consta en §9. El CLO ratificó la orden por escrito al fusionar el PR #196 (`7c70173`).
+**Autorización expresa de producción (2026-11-29).** El 2026-11-29, tras la auditoría limpia de staging (§8), el CLO, Abg. y Not. Fredy Omar Pinel Flores, **autorizó expresamente y ejecutó** los pasos **01–02 en producción** (`thgrhueckkjdutjvcufp`). Esa ejecución consta en §9.
 - El **paso 99** (reversión) **sigue sin autorizar** en ambos destinos.
 - El alias abreviado `B-RRGM-NOMBRE` («Reglamento de Garantías Mobiliarias») queda fuera de C3 y de cualquier PR posterior salvo orden expresa del CLO.
 

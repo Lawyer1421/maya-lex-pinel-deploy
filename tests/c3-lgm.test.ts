@@ -1,7 +1,7 @@
 /**
  * C3-e (dictamen DICTAMEN_CORRECCION_C3_LGM.md, firmado el 2026-11-29; cerrado en producción en su §9): el paquete firmado de la OLA 15 más las
- * 13 ediciones de C3 reproduce EXACTAMENTE las huellas del manifiesto firmado (342811c6…) y la huella de lote que hay en staging y producción
- * (5527070f…). Los insumos firmados de la OLA 15 (matriz 15bece35…, texto D1 84effbdb…, paquete a2e4a11e…) siguen intactos.
+ * 13 ediciones de C3 reproduce EXACTAMENTE las 11 huellas y la huella de lote (5527070f…), y así coincide con el manifiesto firmado de C3
+ * (342811c6…). Los insumos firmados de la OLA 15 (matriz 15bece35…, texto D1 84effbdb…, paquete a2e4a11e…) siguen intactos.
  *
  * Las filas no son de ejemplo: las reconstruye `construir()` (scripts/olas/ola15-lgm.ts) desde los archivos versionados y firmados, sin `out/`.
  */
