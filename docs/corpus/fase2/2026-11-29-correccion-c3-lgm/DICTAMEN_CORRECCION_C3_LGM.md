@@ -185,6 +185,12 @@ Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director M
 
 > **Alcance de la firma.** Autoriza los pasos 01–02 en el orden de C3-c, con las huellas de §4. El paso 99 exige una orden expresa aparte. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
 
+**Autorización expresa de producción (2026-11-29).** Se completó la condición 3 de las condiciones de ejecución. El CLO cumplió la condición 1, la auditoría de solo lectura en staging cerró limpia (§8) y, tras revisarla, el CLO **autorizó expresamente** la ejecución de los pasos **01–02 en producción** (`thgrhueckkjdutjvcufp`) el 2026-11-29. Esa ejecución consta en §9. El CLO ratificó la orden por escrito al fusionar el PR #196 (`7c70173`).
+- El **paso 99** (reversión) **sigue sin autorizar** en ambos destinos.
+- El alias abreviado `B-RRGM-NOMBRE` («Reglamento de Garantías Mobiliarias») queda fuera de C3 y de cualquier PR posterior salvo orden expresa del CLO.
+
+*Registrada por Claude Code por orden expresa del CLO. No cambia ninguna huella firmada: manifiesto `342811c6…` y los 6 SQL de §4.*
+
 ## 8. Constancia de ejecución y auditoría en staging
 
 **Ejecución (operador, 2026-11-29).**
