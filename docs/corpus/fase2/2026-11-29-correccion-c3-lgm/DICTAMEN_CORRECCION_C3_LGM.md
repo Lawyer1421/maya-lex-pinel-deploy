@@ -9,7 +9,7 @@
 > - No toca la matriz firmada de la OLA 15 (`15bece35…`), el texto D1 aprobado (`84effbdb…`) ni el paquete firmado (`rows.jsonl` `a2e4a11e…`). C3 es un delta sobre ese contenido.
 > - Las grafías auténticas de La Gaceta se conservan por fidelidad literal.
 >
-> Firmado por el CLO el 2026-11-29 (§7). El ejecutor (`scripts/olas/ejecutar-sql.ts`) lee la firma **solo** en esa línea y exige que este dictamen cite el SHA-256 completo de cada SQL que corre (§4). La firma habilita técnicamente al ejecutor en ambos destinos; la autorización del CLO se limita a staging (§7, condiciones de ejecución).
+> Firmado por el CLO el 2026-11-29 (§7). El ejecutor (`scripts/olas/ejecutar-sql.ts`) lee la firma **solo** en esa línea y exige que este dictamen cite el SHA-256 completo de cada SQL que corre (§4). La firma habilita técnicamente al ejecutor en ambos destinos. El alcance inicial de la autorización del CLO fue solo staging (§7, condiciones de ejecución). El 2026-11-29, tras la auditoría limpia de staging (§8), lo amplió a producción, pasos 01–02 (§7, autorización expresa de producción). El paso 99 sigue sin autorizar.
 
 ## 1. Origen y barrido
 
@@ -161,7 +161,7 @@ Registro en `out/c3-lgm/ensayo_pglite.log`. **25 comprobaciones superadas**, en 
 | C3-b | **Art. 80, «entrada en vigencias»: se conserva** como grafía auténtica impresa en los tres testigos (fidelidad literal), sin constancia en la fila. Alternativa: añadirle una constancia de errata de origen, que tocaría una fila más |
 | C3-c | **Orden de ejecución, como en la OLA 16:** staging (01–02) → auditoría de solo lectura de Claude Code (§8) → autorización expresa de producción (01–02) → auditoría (§9). El paso 99 queda sin autorizar en ambos destinos |
 | C3-d | **Constancia en la metadata** de cada fila corregida (`correcciones_saneamiento` y `correcciones_clo`, §3). Los documentos firmados de la OLA 15 (matriz `15bece35…`, texto D1 `84effbdb…`, paquete `a2e4a11e…`) **no se modifican**: este dictamen es el delta autorizado |
-| C3-e | Después de ejecutar C3, un PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador siga reflejando lo que hay en producción |
+| C3-e | Después de ejecutar C3, un PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador coincida con el manifiesto firmado de C3 (`342811c6…`) |
 
 ## 7. Firma
 
@@ -169,7 +169,7 @@ Registro en `out/c3-lgm/ensayo_pglite.log`. **25 comprobaciones superadas**, en 
 |---|---|
 | C3-a | ☑ **Aprobada** por el CLO (2026-11-29): las 13 correcciones mecánicas de OCR en los 11 artículos (5, 13, 17, 35, 42, 43, 53, 55, 58, 62 y 75), con el manifiesto `342811c6…` y la huella de lote resultante `5527070f…` |
 | C3-b | ☑ **Aprobada** por el CLO (2026-11-29): el art. 80 («entrada en vigencias») se conserva literalmente como lo imprimen los tres testigos, sin tocar ni anotar una duodécima fila |
-| C3-c | ☑ **Aprobada** por el CLO (2026-11-29): ejecución autorizada **únicamente en staging** (`aicakncgtuiiuomflkqj`, pasos 01–02) por el operador; **producción (`thgrhueckkjdutjvcufp`) y el paso 99 quedan sin autorizar** hasta completar la auditoría de solo lectura en staging (§8) |
+| C3-c | ☑ **Aprobada** por el CLO (2026-11-29). **Alcance inicial:** ejecución solo en staging (`aicakncgtuiiuomflkqj`, pasos 01–02) por el operador, con producción pendiente de la auditoría de solo lectura en staging (§8). **Alcance ampliado el 2026-11-29:** tras la auditoría limpia de §8, el CLO autorizó expresamente producción (`thgrhueckkjdutjvcufp`, pasos 01–02); ver «Autorización expresa de producción» más abajo y §9. **El paso 99 sigue sin autorizar** en ambos destinos |
 | C3-d | ☑ **Aprobada** por el CLO (2026-11-29): constancias en la metadata de las 11 filas; los insumos firmados de la OLA 15 (`15bece35…`, `84effbdb…`, `a2e4a11e…`) quedan intactos |
 | C3-e | ☑ **Aprobada** por el CLO (2026-11-29): ajuste de `verificar-firmadas.ts` en un PR menor tras el cierre en producción; `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO |
 
@@ -184,6 +184,12 @@ El paso 99 no está autorizado en ningún destino.
 Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director Maya Lex · Fecha: **2026-11-29** · *Registrada por Claude Code por orden expresa del CLO. Antes de registrarla se verificó que el manifiesto (`342811c6…`) y los 6 SQL de §4 coinciden con el paquete regenerado, y que el ejecutor reconoce la fórmula en modo `--simular` (sin conexión).*
 
 > **Alcance de la firma.** Autoriza los pasos 01–02 en el orden de C3-c, con las huellas de §4. El paso 99 exige una orden expresa aparte. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
+
+**Autorización expresa de producción (2026-11-29).** El 2026-11-29, tras la auditoría limpia de staging (§8), el CLO, Abg. y Not. Fredy Omar Pinel Flores, **autorizó expresamente y ejecutó** los pasos **01–02 en producción** (`thgrhueckkjdutjvcufp`). Esa ejecución consta en §9.
+- El **paso 99** (reversión) **sigue sin autorizar** en ambos destinos.
+- El alias abreviado `B-RRGM-NOMBRE` («Reglamento de Garantías Mobiliarias») queda fuera de C3 y de cualquier PR posterior salvo orden expresa del CLO.
+
+*Registrada por Claude Code por orden expresa del CLO. No cambia ninguna huella firmada: manifiesto `342811c6…` y los 6 SQL de §4.*
 
 ## 8. Constancia de ejecución y auditoría en staging
 
@@ -242,7 +248,7 @@ La corrección en staging coincide con el dictamen y con el ensayo PGlite:
 
 No hay hallazgos.
 
-**Producción (`thgrhueckkjdutjvcufp`, pasos 01–02) queda en condiciones de ejecutarse cuando el CLO lo autorice expresamente.** El paso 99 sigue sin autorizar.
+**Producción (`thgrhueckkjdutjvcufp`, pasos 01–02) fue autorizada expresamente por el CLO y ejecutada el 2026-11-29, tras esta auditoría**: consta en §7 («Autorización expresa de producción») y en §9. El paso 99 sigue sin autorizar, y el alias `B-RRGM-NOMBRE` queda fuera.
 
 ## 9. Constancia de ejecución y auditoría en producción
 
@@ -301,7 +307,7 @@ Arts. 5, 13, 17, 35, 42, 43, 53, 55, 58, 62 y 75.
 No hay hallazgos.
 
 **Pendientes:**
-1. **C3-e:** PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador refleje lo que hay en producción. `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO.
+1. **C3-e:** PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador coincida con el manifiesto firmado de C3 (`342811c6…`). `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO.
 2. Versionar los SQL ejecutados en `docs/corpus/produccion-ejecutada/`, como en las olas, si el CLO lo ordena. Ya están versionados en esta carpeta, con sus huellas en §4.
 3. El paso 99 sigue sin autorizar en ambos destinos.
 

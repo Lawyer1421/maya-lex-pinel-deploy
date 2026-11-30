@@ -37,6 +37,9 @@ const ROWS = 'out/ola15-lgm/rows.jsonl';
 export const ROWS_SHA = 'a2e4a11e384b69050af3758460ad2ed8531b1e998b1e16fc462c562dddd89b79';
 /** md5 de `id|hash_contenido` del lote (orden «C»): el de staging y producción el 2026-11-29 (lectura MCP). */
 export const LOTE_MD5_PRE = 'e9af934c1bf5c90c42761519f82d95c3';
+/** Firmados el 2026-11-29 (dictamen §4) y verificados en staging (§8) y producción (§9): manifiesto del paquete y huella de lote tras C3. */
+export const MANIFIESTO_C3 = '342811c6a4e920c4c2f852269ede8dc6fc36784579bbe0edbdd492d024141317';
+export const LOTE_MD5_POST_C3 = '5527070f71c6f7962bbcc50ccdc77f93';
 const SALIDA = 'out/c3-lgm';
 const sha = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 
@@ -69,7 +72,15 @@ export interface FilaC3 { id: string; art: string; pre: string; post: string; co
 export function filasCorregidas(): { filas: FilaC3[]; lotePre: Array<{ id: string; hash: string }> } {
   const bruto = readFileSync(ROWS);
   if (sha(bruto) !== ROWS_SHA) throw new Error(`rows.jsonl de la OLA 15 no es el firmado: ${sha(bruto)}`);
-  const rows = bruto.toString('utf8').trim().split('\n').map((l) => JSON.parse(l) as FilaOla);
+  return aplicarC3(bruto.toString('utf8').trim().split('\n').map((l) => JSON.parse(l) as FilaOla));
+}
+
+/**
+ * Aplica las 13 ediciones de C3 a las 87 filas de la OLA 15. Sirve igual con el paquete cargado (`rows.jsonl`, no versionado) que con las filas
+ * que reconstruye `construir()` de ola15-lgm.ts desde los insumos firmados y versionados (verificar-firmadas.ts y las pruebas, también en CI).
+ * Exige la huella de lote auditada antes de C3 (e9af934c…) y que cada edición case exactamente una vez.
+ */
+export function aplicarC3(rows: readonly FilaOla[]): { filas: FilaC3[]; lotePre: Array<{ id: string; hash: string }> } {
   const lotePre = rows.map((r) => ({ id: r.id, hash: r.hash_contenido }));
   const md5 = createHash('md5').update(lotePre.map((x) => `${x.id}|${x.hash}`).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join('\n')).digest('hex');
   if (md5 !== LOTE_MD5_PRE) throw new Error(`huella de lote ${md5} ≠ ${LOTE_MD5_PRE}`);
