@@ -1,6 +1,6 @@
 # Dictamen · Corrección C3 · Ley de Garantías Mobiliarias: residuos mecánicos de OCR
 
-**Estado:** C3 FIRMADA (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · ejecución autorizada solo en staging; producción y paso 99 sin autorizar (§7)
+**Estado:** C3 FIRMADA (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · staging ejecutado y auditado (§8) · producción pendiente de autorización expresa · paso 99 sin autorizar
 **Fecha:** 2026-11-29 · **Lote corregido:** `OLA15_LGM_2016_01` (Decreto No. 182-2009, La Gaceta No. 32,125) · **Destinos:** staging `aicakncgtuiiuomflkqj` (V4) y, tras su auditoría, producción `thgrhueckkjdutjvcufp` (V5)
 **Generador:** `scripts/olas/correccion-c3-lgm-ocr.ts` (sin conexión a ninguna base) · **Paquete:** esta carpeta (SQL, `manifiesto.json`, `ejecutar_*.ps1`)
 
@@ -184,6 +184,65 @@ El paso 99 no está autorizado en ningún destino.
 Firma: **aprobado** · **Abg. y Not. Fredy Omar Pinel Flores**, CLO / Director Maya Lex · Fecha: **2026-11-29** · *Registrada por Claude Code por orden expresa del CLO. Antes de registrarla se verificó que el manifiesto (`342811c6…`) y los 6 SQL de §4 coinciden con el paquete regenerado, y que el ejecutor reconoce la fórmula en modo `--simular` (sin conexión).*
 
 > **Alcance de la firma.** Autoriza los pasos 01–02 en el orden de C3-c, con las huellas de §4. El paso 99 exige una orden expresa aparte. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
+
+## 8. Constancia de ejecución y auditoría en staging
+
+**Ejecución (operador, 2026-11-29).**
+- Comando: `ejecutar_staging.ps1 -DesdePaso 1 -HastaPaso 2` (`aicakncgtuiiuomflkqj`), desde la rama `feat/fase2-lgm-correccion-c3`.
+- Resultado: «OK: pasos completados.».
+- El operador informó el respaldo de 11 filas con RLS verificado y el lote `OLA15_LGM_2016_01` con la huella `5527070f71c6f7962bbcc50ccdc77f93`.
+- El paso 99 no se ejecutó.
+
+**Auditoría de solo lectura (Claude Code, 2026-11-29).** Cada consulta se hizo en `begin transaction read only … rollback`, con `SET LOCAL statement_timeout = '60s'`, a través del MCP de Supabase. **No se escribió en ninguna base.**
+
+### 8.1 Lote y filas corregidas (staging, V4)
+
+| Comprobación | Staging | Esperado |
+|---|---:|---:|
+| Filas del lote / visibles V4 | 87 / 87 | 87 / 87 |
+| PRIMARY vigentes / CONTEXT derogadas (art. 47 de 2010) | 86 / 1 | 86 / 1 |
+| SHA-256 del contenido correcto | 87 | 87 |
+| **Huella del lote** (md5 `id\|hash`, orden «C») | **`5527070f71c6f7962bbcc50ccdc77f93`** | `5527070f…` (§3) |
+
+**Las 11 filas corregidas** (arts. 5, 13, 17, 35, 42, 43, 53, 55, 58, 62 y 75):
+- Cada una tiene **exactamente la huella nueva de §3**, con `sha256(contenido)` correcto y `metadata.article_sha256` igual a la huella.
+- Siguen en V4, vigentes y visibles.
+- **Ninguna conserva un residuo**: ni «ala», «enel», «Enel», «delos», «conla» o «Silos», ni un signo suelto entre palabras.
+- **Constancias:** la última entrada de `correcciones_clo` es `C3`, con `hash_anterior` igual a la huella auditada de cada fila. `correcciones_saneamiento` tiene 1 entrada `C3_RESIDUO_OCR` por edición: 2 en los arts. 13 y 62 y 1 en los demás. Son las 13 de §3.
+- **Solo cambió lo autorizado.** Frente al respaldo, todas las columnas salvo `contenido`, `hash_contenido`, `embedding` y `metadata` son idénticas. En `metadata` solo cambian `article_sha256`, `correcciones_saneamiento` y `correcciones_clo`.
+- **Embeddings:** el primer componente, el último y la suma de los 384 de cada fila coinciden con los recalculados del paquete (`out/c3-lgm/embeddings_cache.jsonl`), con una diferencia máxima de 2·10⁻⁷ (redondeo de `real`). El del art. 5 es el recalculado, idéntico al anterior (§3).
+
+### 8.2 Las 76 filas no corregidas
+
+- Ninguna lleva la constancia C3, y en las 76 `article_sha256` es igual a la huella.
+- md5 de `id|hash` (orden por `id`): `3cc74a22b5a0451392786be35230c201`. Es **idéntico al de producción**, que no se ha tocado, y al calculado sobre el paquete firmado (`rows.jsonl` `a2e4a11e…`).
+- md5 de `id|md5(embedding)`: `98b75b5c5eaa450e4d0cb8a6efe66ccd`, **idéntico al de producción**.
+- C3 no tocó ninguna fila fuera de las 11.
+
+### 8.3 Art. 80 y respaldo
+
+- **Art. 80:** conserva literalmente «entrada en vigencias de la», sin constancia C3 y con su huella original (`c74a5e86…`). Es la decisión C3-b.
+- **Respaldo `public.biblioteca_vectores_c3_lgm_ocr_backup`:**
+  - 11 filas, las 11 en el estado auditado (V4, SHA correcto);
+  - md5 de `id|hash` `28d88c43b33da112589d26736d882188`, el de las huellas anteriores de §3;
+  - **RLS activa**, sin políticas;
+  - **sin privilegios** para `anon` ni `authenticated` (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES y TRIGGER).
+
+### 8.4 Producción (solo lectura, misma fecha)
+
+Lote `OLA15_LGM_2016_01` con su huella auditada `e9af934c1bf5c90c42761519f82d95c3`; 0 filas con la constancia C3; el respaldo C3 no existe. Totales: 92,413 filas, 13,181 visibles y 8,209 V5. **Producción sigue intacta.**
+
+### 8.5 Conclusión
+
+La corrección en staging coincide con el dictamen y con el ensayo PGlite:
+- 11 filas corregidas con las huellas y los embeddings esperados y sus constancias;
+- 76 filas intactas;
+- el art. 80 conservado;
+- el respaldo blindado.
+
+No hay hallazgos.
+
+**Producción (`thgrhueckkjdutjvcufp`, pasos 01–02) queda en condiciones de ejecutarse cuando el CLO lo autorice expresamente.** El paso 99 sigue sin autorizar.
 
 ## Anexo · Reproducir
 
