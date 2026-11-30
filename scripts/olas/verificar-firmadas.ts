@@ -3,7 +3,7 @@
  * Control de no regresión: comprueba, SIN escribir nada, que el constructor común `cedij.ts` sigue produciendo byte a byte las filas
  * de los paquetes ya firmados (OLAS 3, 6, 7, 9, 10, 11, 12, 13 y 14) y que el constructor propio de la OLA 15 (ola15-lgm.ts, sin edición
  * CEDIJ) reproduce las 87 filas de la LGM, y el de la OLA 16 (ola16-rrgm.ts) las 32 del Reglamento del Registro de Garantías Mobiliarias.
- * Además, que la LGM más la corrección C3 (correccion-c3-lgm-ocr.ts, dictamen firmado el 2026-11-29) da las huellas que hay en producción. Correr después de cualquier cambio en `cedij.ts`; si algo difiere, el cambio
+ * Además, que la LGM más la corrección C3 (correccion-c3-lgm-ocr.ts, dictamen firmado el 2026-11-29) da las huellas del manifiesto firmado de C3 (342811c6…). El script no lee staging ni producción. Correr después de cualquier cambio en `cedij.ts`; si algo difiere, el cambio
  * no se puede conservar sin regenerar y volver a firmar.
  * Uso: npx tsx scripts/olas/verificar-firmadas.ts
  */

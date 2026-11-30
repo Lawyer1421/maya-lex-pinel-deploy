@@ -161,7 +161,7 @@ Registro en `out/c3-lgm/ensayo_pglite.log`. **25 comprobaciones superadas**, en 
 | C3-b | **Art. 80, «entrada en vigencias»: se conserva** como grafía auténtica impresa en los tres testigos (fidelidad literal), sin constancia en la fila. Alternativa: añadirle una constancia de errata de origen, que tocaría una fila más |
 | C3-c | **Orden de ejecución, como en la OLA 16:** staging (01–02) → auditoría de solo lectura de Claude Code (§8) → autorización expresa de producción (01–02) → auditoría (§9). El paso 99 queda sin autorizar en ambos destinos |
 | C3-d | **Constancia en la metadata** de cada fila corregida (`correcciones_saneamiento` y `correcciones_clo`, §3). Los documentos firmados de la OLA 15 (matriz `15bece35…`, texto D1 `84effbdb…`, paquete `a2e4a11e…`) **no se modifican**: este dictamen es el delta autorizado |
-| C3-e | Después de ejecutar C3, un PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador siga reflejando lo que hay en producción |
+| C3-e | Después de ejecutar C3, un PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador coincida con el manifiesto firmado de C3 (`342811c6…`) |
 
 ## 7. Firma
 
@@ -248,7 +248,7 @@ La corrección en staging coincide con el dictamen y con el ensayo PGlite:
 
 No hay hallazgos.
 
-**Producción (`thgrhueckkjdutjvcufp`, pasos 01–02) queda en condiciones de ejecutarse cuando el CLO lo autorice expresamente.** El paso 99 sigue sin autorizar.
+**Producción (`thgrhueckkjdutjvcufp`, pasos 01–02) fue autorizada expresamente por el CLO y ejecutada el 2026-11-29, tras esta auditoría**: consta en §7 («Autorización expresa de producción») y en §9. El paso 99 sigue sin autorizar, y el alias `B-RRGM-NOMBRE` queda fuera.
 
 ## 9. Constancia de ejecución y auditoría en producción
 
@@ -307,7 +307,7 @@ Arts. 5, 13, 17, 35, 42, 43, 53, 55, 58, 62 y 75.
 No hay hallazgos.
 
 **Pendientes:**
-1. **C3-e:** PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador refleje lo que hay en producción. `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO.
+1. **C3-e:** PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador coincida con el manifiesto firmado de C3 (`342811c6…`). `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO.
 2. Versionar los SQL ejecutados en `docs/corpus/produccion-ejecutada/`, como en las olas, si el CLO lo ordena. Ya están versionados en esta carpeta, con sus huellas en §4.
 3. El paso 99 sigue sin autorizar en ambos destinos.
 

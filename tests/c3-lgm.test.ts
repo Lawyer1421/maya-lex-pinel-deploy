@@ -28,7 +28,7 @@ describe('insumos firmados de la OLA 15: intactos', () => {
   });
 });
 
-describe('C3-e: OLA 15 + C3 = lo firmado y lo que hay en producción', () => {
+describe('C3-e: OLA 15 + C3 = manifiesto firmado de C3 (342811c6…)', () => {
   it('el manifiesto versionado es el firmado (342811c6…)', () => {
     expect(sha(manifiestoTexto)).toBe(MANIFIESTO_C3);
     expect([manifiesto.lote_md5_pre, manifiesto.lote_md5_post]).toEqual([LOTE_MD5_PRE, LOTE_MD5_POST_C3]);
