@@ -1,6 +1,6 @@
 # Dictamen · Corrección C3 · Ley de Garantías Mobiliarias: residuos mecánicos de OCR
 
-**Estado:** C3 FIRMADA (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · staging ejecutado y auditado (§8) · producción pendiente de autorización expresa · paso 99 sin autorizar
+**Estado:** C3 FIRMADA (2026-11-29, Abg. y Not. Fredy Omar Pinel Flores, CLO) · staging ejecutado y auditado (§8) · producción autorizada expresamente, ejecutada (pasos 01–02) y auditada el 2026-11-29 (§9): **C3 CERRADA EN PRODUCCIÓN** · paso 99 sin autorizar
 **Fecha:** 2026-11-29 · **Lote corregido:** `OLA15_LGM_2016_01` (Decreto No. 182-2009, La Gaceta No. 32,125) · **Destinos:** staging `aicakncgtuiiuomflkqj` (V4) y, tras su auditoría, producción `thgrhueckkjdutjvcufp` (V5)
 **Generador:** `scripts/olas/correccion-c3-lgm-ocr.ts` (sin conexión a ninguna base) · **Paquete:** esta carpeta (SQL, `manifiesto.json`, `ejecutar_*.ps1`)
 
@@ -243,6 +243,67 @@ La corrección en staging coincide con el dictamen y con el ensayo PGlite:
 No hay hallazgos.
 
 **Producción (`thgrhueckkjdutjvcufp`, pasos 01–02) queda en condiciones de ejecutarse cuando el CLO lo autorice expresamente.** El paso 99 sigue sin autorizar.
+
+## 9. Constancia de ejecución y auditoría en producción
+
+**Ejecución (operador, 2026-11-29).**
+- El CLO **autorizó expresamente** la producción tras la auditoría de staging (§8).
+- Comando: `ejecutar_prod.ps1 -DesdePaso 1 -HastaPaso 2` (`thgrhueckkjdutjvcufp`), desde la rama `feat/fase2-lgm-correccion-c3`.
+- Resultado: «OK: pasos completados.». El operador informó el respaldo verificado de 11 filas auditadas con RLS y el lote con la huella `5527070f71c6f7962bbcc50ccdc77f93`.
+- El paso 99 **no se ejecutó y sigue sin autorizar**.
+
+**Auditoría de solo lectura (Claude Code, 2026-11-29).** Cada consulta se hizo en `begin transaction read only … rollback`, con `SET LOCAL statement_timeout = '60s'`, a través del MCP de Supabase. **No se escribió en ninguna base.**
+
+### 9.1 Totales y lote
+
+| Comprobación | Producción | Esperado |
+|---|---:|---:|
+| Filas / visibles / V5 de la tabla | 92,413 / 13,181 / 8,209 | 92,413 / 13,181 / 8,209 (sin cambio: C3 no añade filas) |
+| Filas del lote / visibles V5 | 87 / 87 | 87 / 87 |
+| PRIMARY vigentes / CONTEXT derogadas | 86 / 1 | 86 / 1 |
+| SHA-256 del contenido correcto | 87 | 87 |
+| **Huella del lote** (md5 `id\|hash`, orden «C») | **`5527070f71c6f7962bbcc50ccdc77f93`** | `5527070f…` (§3), la misma de staging (§8) |
+
+### 9.2 Las 11 filas corregidas
+
+Arts. 5, 13, 17, 35, 42, 43, 53, 55, 58, 62 y 75.
+- Cada una tiene **la huella nueva de §3**, con `sha256(contenido)` correcto y `metadata.article_sha256` igual a la huella.
+- Siguen en V5, vigentes y visibles.
+- **Ningún residuo de OCR**: ni «ala», «enel», «Enel», «delos», «conla» o «Silos», ni un signo suelto entre palabras.
+- **Constancias:** la última entrada de `correcciones_clo` es `C3`, con `hash_anterior` igual a la huella del respaldo en las 11 filas. `correcciones_saneamiento` tiene 13 entradas `C3_RESIDUO_OCR` (2 en los arts. 13 y 62 y 1 en los demás).
+- **Solo cambió lo autorizado.** Frente al respaldo, todas las columnas salvo `contenido`, `hash_contenido`, `embedding` y `metadata` son idénticas. En `metadata` solo cambian `article_sha256`, `correcciones_saneamiento` y `correcciones_clo`.
+- **Embeddings:** el primer componente, el último y la suma de cada fila son los mismos valores que en staging (§8.1), que coinciden con el paquete (diferencia máxima 2·10⁻⁷).
+- **Ruta exacta:** `resolver_articulo_exacto('LEY_GARANTIAS_MOBILIARIAS', '42')` devuelve una fila, `…:42`, con la huella `ef3a3b3c…` y el texto «únicamente a la verificación».
+
+### 9.3 Las 76 filas no corregidas, art. 80 y respaldo
+
+- **76 filas no corregidas:**
+  - ninguna lleva la constancia C3;
+  - md5 de `id|hash` (orden por `id`): `3cc74a22b5a0451392786be35230c201`;
+  - md5 de `id|md5(embedding)`: `98b75b5c5eaa450e4d0cb8a6efe66ccd`.
+
+  Ambos son **idénticos a los auditados antes de C3** (§8.2) y a staging: C3 no tocó ninguna fila fuera de las 11.
+- **Art. 80:** conserva literalmente «entrada en vigencias de la», sin constancia C3 y con su huella original (`c74a5e86…`). Es la decisión C3-b.
+- **Respaldo `public.biblioteca_vectores_c3_lgm_ocr_backup`:**
+  - 11 filas en el estado auditado (V5, SHA correcto);
+  - md5 de `id|hash` `28d88c43b33da112589d26736d882188`, las huellas anteriores de §3;
+  - **RLS activa**, sin políticas;
+  - **sin privilegios** para `anon` ni `authenticated` (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES y TRIGGER).
+
+### 9.4 Conclusión
+
+**C3 queda CERRADA EN PRODUCCIÓN.** Las 13 correcciones de OCR en los 11 artículos están aplicadas en staging (V4) y en producción (V5), con huellas, embeddings y constancias idénticos al dictamen. Además:
+- las 76 filas restantes están intactas;
+- el art. 80 se conserva;
+- los respaldos están blindados;
+- los insumos firmados de la OLA 15 (`15bece35…`, `84effbdb…`, `a2e4a11e…`) no cambiaron.
+
+No hay hallazgos.
+
+**Pendientes:**
+1. **C3-e:** PR menor que añada a `verificar-firmadas.ts` el control «paquete OLA 15 + delta C3 = huellas de §3», para que el verificador refleje lo que hay en producción. `B-RRGM-NOMBRE` queda fuera salvo orden expresa del CLO.
+2. Versionar los SQL ejecutados en `docs/corpus/produccion-ejecutada/`, como en las olas, si el CLO lo ordena. Ya están versionados en esta carpeta, con sus huellas en §4.
+3. El paso 99 sigue sin autorizar en ambos destinos.
 
 ## Anexo · Reproducir
 
