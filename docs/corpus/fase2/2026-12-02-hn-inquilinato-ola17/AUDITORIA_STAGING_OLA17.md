@@ -40,4 +40,4 @@ Las funciones `buscar_biblioteca_v2`, `buscar_biblioteca_v3` y `resolver_articul
 
 - Producción: **sin consultar y sin autorizar**.
 - Paso 99 (reversión): **sin autorizar**.
-- Commit, push y PR: **no hechos**, pendientes de orden del CLO.
+- Commit y push: hechos en `feat/ola17-inquilinato` (`bfca96b`). PR #198 abierto contra `main`. No fusionado.

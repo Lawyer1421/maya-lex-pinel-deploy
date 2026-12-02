@@ -1,6 +1,6 @@
-# BORRADOR · Solicitud de staging · OLA 17 · Ley de Inquilinato (actualizado 2026-12-02)
+# Solicitud de staging · OLA 17 · Ley de Inquilinato (2026-12-02)
 
-**ESTADO: BORRADOR. NO EJECUTADO. NO AUTORIZADO PARA ESCRITURA.** Ninguna escritura en staging ni en producción está autorizada. Sin commit, push ni PR. La autorización la da el CLO por escrito.
+**ESTADO: AUTORIZADA Y EJECUTADA EN STAGING (2026-12-02).** Autorización expresa del CLO solo para staging. Producción y paso 99: sin autorizar.
 
 ## 1. Objeto
 
@@ -22,10 +22,10 @@ Solicitar la autorización para preparar en staging la OLA 17, Ley de Inquilinat
 | C3 | Decisión del CLO sobre I-12 | **Cumplida** (2026-12-02) |
 | C4 | Confirmación de I-2 e I-7 | **Cumplida** (2026-12-02) |
 | C5 | Fuente oficial (La Gaceta 1966/1979/1998, CEDIJ) | **Reserva registrada.** El CLO autoriza consolidar sobre copias locales A y B. No declara vigencia |
-| C6 | Ensayo de ingesta en PGlite sin tocar staging | **Cubierta en lo estructural** (22/22 controles, `17_ENSAYO_PGLITE.md`). La búsqueda vectorial no se ensayó: no hay embeddings en local |
-| C7 | Revisión previa del CLO del expediente y paquete | **Pendiente.** Ver el bloque de firma propuesto en `16_EXPEDIENTE_BORRADOR_OLA17.md`, sección 10 |
-| C8 | Expediente de firma con las condiciones del CLO | **Pendiente.** Fórmula propuesta: «OLA17 FIRMADA»; no firmada |
-| C9 | Autorización escrita de staging | **Pendiente.** No concedida |
+| C6 | Ensayo de ingesta en PGlite sin tocar staging | **Cumplida.** 22/22 controles (`17_ENSAYO_PGLITE.md`). La búsqueda vectorial se auditó después en staging |
+| C7 | Revisión previa del CLO del expediente y paquete | **Cumplida** (2026-12-02) |
+| C8 | Expediente de firma con las condiciones del CLO | **Cumplida.** Firmado con la fórmula «OLA17 FIRMADA» |
+| C9 | Autorización escrita de staging | **Cumplida.** Concedida por el CLO el 2026-12-02, solo staging |
 
 ## 4. Lo que se escribiría (solo cuando se autorice)
 
@@ -52,6 +52,6 @@ Borrar únicamente las filas del lote, por identificador. **El paso 99 no está 
 - No usa `/api/chat` ni `/api/rag`.
 - No conoce ni usa `DATABASE_URL`. Las operaciones las ejecuta el operador con sus `.ps1`.
 
-## 8. Decisión solicitada al CLO
+## 8. Decisión del CLO
 
-Autorizar, por escrito, la preparación del lote en staging, o pedir cambios al expediente o al paquete.
+Autorizada la carga en staging. Resultado en `AUDITORIA_STAGING_OLA17.md`.

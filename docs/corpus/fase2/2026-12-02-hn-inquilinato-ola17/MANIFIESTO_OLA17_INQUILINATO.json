@@ -1,5 +1,5 @@
 {
- "estado": "BORRADOR_NO_EJECUTADO_NO_CARGADO",
+ "estado": "FIRMADO_CARGADO_EN_STAGING_PENDIENTE_REVISION",
  "fecha": "2026-12-02",
  "instrumento": "LEY_INQUILINATO_DEC50_1966",
  "articulos": 91,
@@ -24,12 +24,11 @@
   "Derogación del D.11/1965 (I-2) y del párrafo tercero del art. 26 (I-7) documentadas, pendientes de fuente oficial.",
   "Número de Gaceta del D.866 en blanco en la copia A."
  ],
- "pendiente_antes_de_staging": [
-  "Revisión previa del CLO del expediente y del paquete.",
-  "Ensayo de ingesta en PGlite (no ejecutado).",
-  "Expediente de firma con las condiciones del CLO (no iniciado).",
-  "Autorización escrita de staging (no concedida)."
- ],
- "no_escrituras_bd": true,
- "commit_push_pr": "no"
+ "no_escrituras_bd": "Sin escrituras por el agente. La carga en staging la ejecutó el operador con autorización del CLO (2026-12-02).",
+ "commit_push_pr": "no",
+ "pendiente_tras_staging": [
+  "Revisión del auditor del PR #198 (hallazgo MEDIO de higiene documental).",
+  "Producción: sin autorizar.",
+  "Paso 99 (reversión): sin autorizar."
+ ]
 }

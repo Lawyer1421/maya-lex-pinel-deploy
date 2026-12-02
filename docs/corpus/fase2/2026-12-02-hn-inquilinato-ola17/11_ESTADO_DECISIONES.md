@@ -16,9 +16,11 @@
 - Los artefactos de la copia B en I-1 (`seren`, `articulo`, `desearen`) no se corrigen. Quedan marcados.
 - El número de Gaceta del D.866 sigue en blanco en la copia A.
 
-## Qué queda antes del staging
+## Estado tras la autorización de staging (2026-12-02)
 
-1. Revisión previa del CLO del expediente (`16_EXPEDIENTE_BORRADOR_OLA17.md`) y del paquete (`14_PAQUETE_BORRADOR_OLA17.jsonl`).
-2. Ensayo de ingesta en PGlite, sin tocar staging.
-3. Expediente de firma con las condiciones del CLO.
-4. Autorización escrita de staging. **No concedida.**
+1. Revisión del CLO del expediente y del paquete: cumplida.
+2. Ensayo de ingesta en PGlite: cumplido (22/22).
+3. Expediente de firma: firmado por el CLO.
+4. Autorización de staging: concedida, solo staging. Carga ejecutada por el operador y auditada en solo lectura.
+
+Sin autorizar: producción y paso 99.
