@@ -1,0 +1,35 @@
+{
+ "estado": "BORRADOR_NO_EJECUTADO_NO_CARGADO",
+ "fecha": "2026-12-02",
+ "instrumento": "LEY_INQUILINATO_DEC50_1966",
+ "articulos": 91,
+ "sha256_paquete_jsonl": "17f03cc0ec4864769e359fe7115ac8057ade48a6d5f8f21b949b22539dd5377f",
+ "fuentes": {
+  "base_A": "5044510fee75b6f5622cef47e8ac5e0fe93c4aabc8a8ee2d40311c039b3aabf6",
+  "contraste_B": "f70c537b1ba455acc00f65309e64ff61b0dd753868d742b7a1622cef50545c92",
+  "descartada_C": "a946bf42f05f3a17e825c64386f7054517b71dc255082ecd7dd5a25898b007c9"
+ },
+ "decisiones_clo": {
+  "I-1": "Confirmada (CLO, 2026-12-02): numerales 13 y 14 con el texto de B. Artefactos de B conservados y marcados.",
+  "I-21": "Confirmada (CLO, 2026-12-02): numeral 9 con el texto de B.",
+  "I-11": "Resuelta (CLO, 2026-12-02): se adopta A («los arrendamientos y subarrendamientos expiran»).",
+  "I-12": "Resuelta (CLO, 2026-12-02): se adopta la disyunción «o» de B («vivienda o pieza de mesón»). Diferencia con A registrada.",
+  "I-2": "Confirmada (CLO, 2026-12-02) tal como está en 12_DOCUMENTACION_DEROGACIONES.md.",
+  "I-7": "Confirmada (CLO, 2026-12-02) tal como está en 12_DOCUMENTACION_DEROGACIONES.md."
+ },
+ "reservas": [
+  "Sin testigo oficial (La Gaceta 1966, 1979, 1998 o CEDIJ) en el equipo. El lote se consolida sobre copias locales A y B por autorización expresa del CLO (2026-12-02).",
+  "Vigencia no declarada para ningún artículo.",
+  "Artefactos de la copia B conservados en I-1 (seren, articulo, desearen) sin corrección.",
+  "Derogación del D.11/1965 (I-2) y del párrafo tercero del art. 26 (I-7) documentadas, pendientes de fuente oficial.",
+  "Número de Gaceta del D.866 en blanco en la copia A."
+ ],
+ "pendiente_antes_de_staging": [
+  "Revisión previa del CLO del expediente y del paquete.",
+  "Ensayo de ingesta en PGlite (no ejecutado).",
+  "Expediente de firma con las condiciones del CLO (no iniciado).",
+  "Autorización escrita de staging (no concedida)."
+ ],
+ "no_escrituras_bd": true,
+ "commit_push_pr": "no"
+}

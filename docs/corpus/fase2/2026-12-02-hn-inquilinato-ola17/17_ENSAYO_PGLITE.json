@@ -1,0 +1,127 @@
+{
+ "fecha": "2026-12-02",
+ "motor": "PGlite 0.5.4 en memoria",
+ "huella_paquete": "17f03cc0ec4864769e359fe7115ac8057ade48a6d5f8f21b949b22539dd5377f",
+ "huella_lote_pglite": "7e1fbf014a863fc9b4b941977e0428ea",
+ "filas": 91,
+ "controles": 22,
+ "pasan": 22,
+ "fallan": 0,
+ "detalle": [
+  {
+   "name": "huella JSONL = manifiesto",
+   "ok": true,
+   "detail": "17f03cc0ec4864769e359fe7115ac8057ade48a6d5f8f21b949b22539dd5377f"
+  },
+  {
+   "name": "91 filas cargadas",
+   "ok": true,
+   "detail": 91
+  },
+  {
+   "name": "sin duplicados por artículo",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "artículos 1 a 91 completos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "huella por artículo recalculada = guardada",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "huella de lote = recálculo independiente en JS",
+   "ok": true,
+   "detail": "7e1fbf014a863fc9b4b941977e0428ea / 7e1fbf014a863fc9b4b941977e0428ea"
+  },
+  {
+   "name": "ningún artículo declara vigencia",
+   "ok": true,
+   "detail": 91
+  },
+  {
+   "name": "9 artículos con texto vigente por Decreto 866",
+   "ok": true,
+   "detail": 9
+  },
+  {
+   "name": "arts. reformados = 21,27,28,58,59,60,68,71,74",
+   "ok": true,
+   "detail": "[21,27,28,58,59,60,68,71,74]"
+  },
+  {
+   "name": "sin guion inicial en el texto de trabajo",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "art. 26: derogación del párrafo tercero documentada",
+   "ok": true,
+   "detail": "párrafo tercero: Decreto 131-98 art. 30 (La Gaceta 28566, 20-may-1998), declarado en nota"
+  },
+  {
+   "name": "art. 51: numeral 9 de B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "art. 51: numerales 13 y 14 de B con el numeral 14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "art. 51: encabezado de A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "art. 51: artefactos de B conservados (seren)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "art. 62: disyunción o de B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "art. 90: incidencia I-2 documentada",
+   "ok": true,
+   "detail": "art. 90 frente a art. 22 del Decreto 866 (D.11/1965)"
+  },
+  {
+   "name": "rechaza fila duplicada",
+   "ok": true,
+   "detail": "duplicate key value violates unique constraint \"ensayo_ola17_pkey\""
+  },
+  {
+   "name": "rechaza declarar vigencia",
+   "ok": true,
+   "detail": "new row for relation \"ensayo_ola17\" violates check constraint \"ensayo_ola17_vigencia_check\""
+  },
+  {
+   "name": "rechaza estado de carga real",
+   "ok": true,
+   "detail": "new row for relation \"ensayo_ola17\" violates check constraint \"ensayo_ola17_estado_check\""
+  },
+  {
+   "name": "rechaza fila sin texto original",
+   "ok": true,
+   "detail": "null value in column \"texto_original_1966\" of relation \"ensayo_ola17\" violates not-null constraint"
+  },
+  {
+   "name": "tras los intentos fallidos siguen 91 filas",
+   "ok": true,
+   "detail": 91
+  }
+ ],
+ "alcance_no_probado": [
+  "vectores y búsqueda semántica (sin embeddings: no hay modelo local)",
+  "RPC de producción (no aplica a este lote)",
+  "staging y producción (no se tocan)"
+ ]
+}

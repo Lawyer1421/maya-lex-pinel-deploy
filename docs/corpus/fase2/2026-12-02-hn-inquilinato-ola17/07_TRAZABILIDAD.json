@@ -1,0 +1,1124 @@
+{
+ "fuente_base": {
+  "archivo": "Ley del Inquilinato Corregida.pdf",
+  "ruta_relativa": "OneDrive/Email attachments/Documentos/RESPALDO COMPAC/RESPALDO BUFETE PINEL/Fredi Pinel/backupfredy/respaldopinel/6-DOC RESPALDO FREDY/",
+  "sha256": "5044510fee75b6f5622cef47e8ac5e0fe93c4aabc8a8ee2d40311c039b3aabf6",
+  "paginas": 29,
+  "bytes": 378666
+ },
+ "contraste": {
+  "archivo": "Ley de Inquilinato.pdf",
+  "sha256": "f70c537b1ba455acc00f65309e64ff61b0dd753868d742b7a1622cef50545c92",
+  "paginas": 11,
+  "bytes": 123594
+ },
+ "descartada": {
+  "archivo": "Ley de Inquilinato.doc",
+  "sha256": "a946bf42f05f3a17e825c64386f7054517b71dc255082ecd7dd5a25898b007c9",
+  "motivo": "WordPerfect 5.1 con residuos de conversión"
+ },
+ "validaciones": {
+  "articulos_detectados": 91,
+  "articulos_consecutivos_1_a_91": true,
+  "duplicados": 0,
+  "palabras_base_A_total": 9297,
+  "caracteres_de_reemplazo_U_FFFD_en_texto_A": "0",
+  "paginas_con_articulos": 21,
+  "clasificacion": {
+   "Divergencia de forma con B (acentos, guiones, grafía de B)": 57,
+   "Sin divergencia con B": 10,
+   "DIVERGENCIA DE CONTENIDO con B: ver incidencias": 21,
+   "Divergencia de estructura (encabezados o firmas)": 3
+  }
+ },
+ "metodo": [
+  "pdftotext -layout sobre A y B (Poppler 25.07.0).",
+  "Segmentación de artículos por encabezado de línea con numeración secuencial (1–91).",
+  "Para A se corta el texto original antes de la nota «(*) Reformado/Derogado»; el anexo del Decreto 866 se excluye.",
+  "Normalización: minúsculas, sin acentos, solo letras y dígitos.",
+  "Alineación palabra por palabra (LCS), agrupación en bloques y clasificación: IDENTICO / FORMA (distancia de edición ≤ 25 % del bloque) / ESTRUCTURA / contenido.",
+  "Huella por artículo: SHA-256 del texto normalizado."
+ ],
+ "nota": "Los scripts de trabajo están en la carpeta temporal de la sesión, no en el repositorio. La huella por artículo permite repetir el cotejo.",
+ "articulos": [
+  {
+   "articulo": 1,
+   "pag_A": "1",
+   "pag_B": "1",
+   "palabras_A": 35,
+   "palabras_B": 34,
+   "sha256_A_original": "6962119b0670d917c3244f0eb3e5a4254ef0a50cd5fbe97c556503c080a43296",
+   "sha256_B": "2dfe297c766b5b0dc1170433397b930d42d7274d240e7cda353979577410371d",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 2,
+   "pag_A": "1",
+   "pag_B": "1",
+   "palabras_A": 58,
+   "palabras_B": 57,
+   "sha256_A_original": "c7b78f4a60c2d13ca0828ebbcdde79e7da3c9907a4483aeb0ed53b82422e4afa",
+   "sha256_B": "f6b4fae78e3a935ae8e1ea143ffaf30b437ba2ee2f4f3a011caebc2c0a0a7020",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 3,
+   "pag_A": "1",
+   "pag_B": "1",
+   "palabras_A": 33,
+   "palabras_B": 33,
+   "sha256_A_original": "bad392519c1f1fdc6a5d51321174b87828a5746b08ede91826a1a2f94b6a06f1",
+   "sha256_B": "bad392519c1f1fdc6a5d51321174b87828a5746b08ede91826a1a2f94b6a06f1",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": [
+    "I-5"
+   ]
+  },
+  {
+   "articulo": 4,
+   "pag_A": "1–2",
+   "pag_B": "1",
+   "palabras_A": 189,
+   "palabras_B": 185,
+   "sha256_A_original": "523189af4c72f2e2d964834a0069f8aa02553604667df8ee769c5ea652321a1e",
+   "sha256_B": "dbcc8694ff99a51a0ee501fd448e2b0a114311664283003adfffc7935292df82",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 5,
+   "pag_A": "2",
+   "pag_B": "1",
+   "palabras_A": 19,
+   "palabras_B": 19,
+   "sha256_A_original": "c1138e32d3da74046fcf170b4bc32a77d48ae96f4c2d5355ae14b590b30cd293",
+   "sha256_B": "9af6af55047150c7d90b91c5fc38cf1aad2258c94df6beccf9f51ffea60678cd",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 6,
+   "pag_A": "2",
+   "pag_B": "1",
+   "palabras_A": 31,
+   "palabras_B": 32,
+   "sha256_A_original": "628954229ea4fce3e403ecaf3070c85604118f602a6fa189fabf5d007656c48e",
+   "sha256_B": "c0ce68722df9dc1b1db4852fd7eb14fce43dd9e19da2e0ad6e37b373f0d2f1bd",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 7,
+   "pag_A": "2",
+   "pag_B": "1",
+   "palabras_A": 93,
+   "palabras_B": 86,
+   "sha256_A_original": "a1b770a201fa6e66b7fae2a371c12a4c55f01f9f0cc0ddd7cec15298aba40469",
+   "sha256_B": "dbdf1029ab2a4245a6f842199533782025a3fd0824b5c241553fece33931dc63",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 8,
+   "pag_A": "2–3",
+   "pag_B": "1–2",
+   "palabras_A": 92,
+   "palabras_B": 92,
+   "sha256_A_original": "acee691a9b5cfbc7da2eca5d95341430ad271ff9744600a0dca37fa15bae2768",
+   "sha256_B": "3fc857d3a0347c96e07e2efc4de2ea8a490b97d1f17941f8eb8888d459b370e1",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 9,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 96,
+   "palabras_B": 96,
+   "sha256_A_original": "17277f9d0bc8196dd6b8815372183077819e15d2e233daf4176dd519f4926aea",
+   "sha256_B": "17277f9d0bc8196dd6b8815372183077819e15d2e233daf4176dd519f4926aea",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 10,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 35,
+   "palabras_B": 35,
+   "sha256_A_original": "b2d306911d38fce5628a09dd22c4a9dae3346a3f6e155395bcc468e27588d1f8",
+   "sha256_B": "43008f8fc106f5b8df7698ce19d11b91c0dc9ce593f970fa498ea29c3b15b0b6",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-16"
+   ]
+  },
+  {
+   "articulo": 11,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 36,
+   "palabras_B": 36,
+   "sha256_A_original": "61cca6e96673d7b498009246cb2119feff6e2f5ebaef43ed4e19c2d3ab72e354",
+   "sha256_B": "bbe32b0d66459bd9b920aef3bb1dac44637f7c857cbb2b420e2dbbcc1552d731",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 12,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 82,
+   "palabras_B": 82,
+   "sha256_A_original": "410ff52bf4aae812878dfedeee17304dd30d982789e8706d8b01e851811ebf77",
+   "sha256_B": "410ff52bf4aae812878dfedeee17304dd30d982789e8706d8b01e851811ebf77",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 13,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 71,
+   "palabras_B": 71,
+   "sha256_A_original": "76e779fd31d43191085c532ef8724125da9f17ca1812cfb7a20dc7abab8bef8a",
+   "sha256_B": "ce6e3dd2ef8e57641ee92a05779cdd0270cedaabd671099529f39e5f507b6155",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 14,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 38,
+   "palabras_B": 39,
+   "sha256_A_original": "c70bf16b472e018c73e2b136642dd82fc0eadff18e5b225b66731d5d9a70a98f",
+   "sha256_B": "178c444c5ded43255a184cd3c1af42b77cff496c6e66a5959ec107d867b18b39",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 15,
+   "pag_A": "3",
+   "pag_B": "2",
+   "palabras_A": 57,
+   "palabras_B": 58,
+   "sha256_A_original": "428e94cf459cfd5adbe4b1263ce7005eb29f49bffba8b8ce354d0cdbd8e3fa2b",
+   "sha256_B": "02bf72a3b420fc8472eadd2013e4ff5b980cba78ea4835ad6ad1269a86372ccc",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-5"
+   ]
+  },
+  {
+   "articulo": 16,
+   "pag_A": "3–4",
+   "pag_B": "2",
+   "palabras_A": 87,
+   "palabras_B": 88,
+   "sha256_A_original": "040de1428e1a6b24587168758e5e2eec158e64845b5e5bb5dcc7a9f9fc15b1ab",
+   "sha256_B": "7611fc07c172e4c6d0e7ba355c28b42a8d6db8fa134e4642347366426eb69fc1",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-5"
+   ]
+  },
+  {
+   "articulo": 17,
+   "pag_A": "4",
+   "pag_B": "2",
+   "palabras_A": 16,
+   "palabras_B": 17,
+   "sha256_A_original": "5425733d1efd996867d5f8e678b5c7686af9f8f8118682b8e17cec7c1195e25a",
+   "sha256_B": "3a45c9875bd4e64441012d79161efeefbb1ad9c823ab18648aee779d486ad905",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-5"
+   ]
+  },
+  {
+   "articulo": 18,
+   "pag_A": "4",
+   "pag_B": "3",
+   "palabras_A": 31,
+   "palabras_B": 32,
+   "sha256_A_original": "9f349576eb8e129848c44045417a81eccf6891f682d6126eb448e835f7bf349f",
+   "sha256_B": "d12e646194e553c328667f0a5120b42609d467b3334b7c498468fe00614f5e01",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 19,
+   "pag_A": "4",
+   "pag_B": "3",
+   "palabras_A": 34,
+   "palabras_B": 34,
+   "sha256_A_original": "adf85a84b92a0824483070aaf570bd902c91f2758f2bfe349f56e9a572d80200",
+   "sha256_B": "adf85a84b92a0824483070aaf570bd902c91f2758f2bfe349f56e9a572d80200",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 20,
+   "pag_A": "4",
+   "pag_B": "3",
+   "palabras_A": 21,
+   "palabras_B": 21,
+   "sha256_A_original": "6867671edee2624794870b05b801156e499c16070514d43a98cefc68ca737003",
+   "sha256_B": "8c43d4b0a9fe5a186f2fc0b77f2fed3dd74011ed788956753d2eb1ee8924b175",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 21,
+   "pag_A": "4–5",
+   "pag_B": "3",
+   "palabras_A": 224,
+   "palabras_B": 224,
+   "sha256_A_original": "b97374903bf0bae6606e678bf38304516752d86e7bb4fe350f0a5d7a48bb85a0",
+   "sha256_B": "190bcdddd1f580a5d681666a57dd07b1c7b16690db0a90be427fc2385033f709",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 22,
+   "pag_A": "5",
+   "pag_B": "3",
+   "palabras_A": 55,
+   "palabras_B": 40,
+   "sha256_A_original": "ff93276c6fc2c12a25e0836b4952f4ebe201a6eb7868d9a834493b23e03a8560",
+   "sha256_B": "e438b5bf4af05f877c76da525421293f410c7f0eba7d4dae08e13bd2263af97d",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 23,
+   "pag_A": "5",
+   "pag_B": "3",
+   "palabras_A": 52,
+   "palabras_B": 52,
+   "sha256_A_original": "a0c1ac40657afb7569ae3644a62d04e290246828e584f6d8fba9a5bd5c53428e",
+   "sha256_B": "f8d94bd363b283f052d33608580ea8db944d0a9e8f6d85288e6554fbe9583f4b",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 24,
+   "pag_A": "5",
+   "pag_B": "3",
+   "palabras_A": 41,
+   "palabras_B": 39,
+   "sha256_A_original": "ffc29a396909ad084a3cf15c7ecc0cf8afee9eb0ffc53d143b5e8f893a0f0fa1",
+   "sha256_B": "2b07d21ba0ec92e0c568fa868f234c70cc888c3f477bb9cc55e2b9e49fbff68a",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 25,
+   "pag_A": "5–6",
+   "pag_B": "3",
+   "palabras_A": 35,
+   "palabras_B": 34,
+   "sha256_A_original": "352f3f3aee3bef8e615655db0a014481e801e28af1a1275f0da09c249bdedacd",
+   "sha256_B": "f738fcd232988bf20a0c4fce0d89e4af9addb6b1e9e0e5e55f8308537944d3d9",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-5"
+   ]
+  },
+  {
+   "articulo": 26,
+   "pag_A": "6",
+   "pag_B": "3",
+   "palabras_A": 83,
+   "palabras_B": 83,
+   "sha256_A_original": "e6f0fe378ad2723dc425a4666002cd30c2a64faf582e93dce46bf98f7795aaa4",
+   "sha256_B": "e6f0fe378ad2723dc425a4666002cd30c2a64faf582e93dce46bf98f7795aaa4",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": [
+    "I-7"
+   ]
+  },
+  {
+   "articulo": 27,
+   "pag_A": "6–7",
+   "pag_B": "4",
+   "palabras_A": 118,
+   "palabras_B": 115,
+   "sha256_A_original": "ff6dda7b6fcc461eddddeeb122827abb4cce5da417093ad053b2b49cfab63852",
+   "sha256_B": "6a3cb910c51f757311d6fe58b3e1a5b8e2f42460126bf7af6a3d8ae80806edc6",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-13",
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 28,
+   "pag_A": "7",
+   "pag_B": "4",
+   "palabras_A": 64,
+   "palabras_B": 59,
+   "sha256_A_original": "91b1ba9f74cd43067822ed3863945ff4afdba7fa5caf6d7451f50f1aa39aa1b0",
+   "sha256_B": "489b6fd3802c111c2dd757eb0ec5bbd56e2dae577470d31b57cc32a2b49122bd",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-19",
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 29,
+   "pag_A": "7",
+   "pag_B": "4",
+   "palabras_A": 53,
+   "palabras_B": 53,
+   "sha256_A_original": "26c50b46a8e6598c81488c472eb1355c5c6421540fe01e8ae00687822cf63846",
+   "sha256_B": "26c50b46a8e6598c81488c472eb1355c5c6421540fe01e8ae00687822cf63846",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 30,
+   "pag_A": "7",
+   "pag_B": "4",
+   "palabras_A": 77,
+   "palabras_B": 75,
+   "sha256_A_original": "7e1b72a3bbca03d1f083a48b664a77819c6807ca16de01a494385bb8910eb78a",
+   "sha256_B": "c4a2e6627a23757531aa953dd147eab7fc3b9382e37295209ba51fc94ce830bd",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 31,
+   "pag_A": "7",
+   "pag_B": "4",
+   "palabras_A": 44,
+   "palabras_B": 41,
+   "sha256_A_original": "dd0710597c29b21bc3d49994c55ab1c67b162615502370f4ff8e60eb67a046cd",
+   "sha256_B": "f2138be459772808972dd4894fcd7bf714e133950150ce487b3895a469cc4c20",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 32,
+   "pag_A": "8",
+   "pag_B": "4",
+   "palabras_A": 66,
+   "palabras_B": 67,
+   "sha256_A_original": "043f709679aa43cb51b69117257c34ebc81b15df3af79f139bb925c8bded9107",
+   "sha256_B": "371b79ebd1597209c361d17b21057f9ff7fb0c3899df2fae9f0cd421a36fb1de",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-17"
+   ]
+  },
+  {
+   "articulo": 33,
+   "pag_A": "8",
+   "pag_B": "4",
+   "palabras_A": 115,
+   "palabras_B": 116,
+   "sha256_A_original": "00616672fd673016ee5f46ced8fb5d33787785d79b341accab3707d08e7a7df1",
+   "sha256_B": "15239fbfaf2bfa5ac6d4fc689107e45afd67e53faa3df6d218f3a41bc40b4e72",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 34,
+   "pag_A": "8",
+   "pag_B": "4",
+   "palabras_A": 74,
+   "palabras_B": 74,
+   "sha256_A_original": "c5203a5af774282c57611ab87905ef98047b2d540ee1dcf9a6bafe3bfaf2e11c",
+   "sha256_B": "d418e5b38dbd4a81feffa6ea719eb76fe3a244017949c56cb3e7758394062c36",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 35,
+   "pag_A": "8",
+   "pag_B": "4–5",
+   "palabras_A": 24,
+   "palabras_B": 24,
+   "sha256_A_original": "be90f8b14de9072d85cb0205dc36f2ad7a19558b1c4bbfaad0584de5e6f4ec0b",
+   "sha256_B": "75279b214daec844606c70ad7fbd5a7e1ab1ae28f3fcde767168efbf7d096b68",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 36,
+   "pag_A": "8",
+   "pag_B": "5",
+   "palabras_A": 31,
+   "palabras_B": 31,
+   "sha256_A_original": "24f68d3a1c622282d12cb364a9f45229e7257e24bc65a0ce74295a07579ffe6a",
+   "sha256_B": "6de46b808fc8bb11cc7b93ca9bb78b07f4f38915cb3477cad635fa7356a6d700",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 37,
+   "pag_A": "8",
+   "pag_B": "5",
+   "palabras_A": 77,
+   "palabras_B": 77,
+   "sha256_A_original": "74ee7d08a1ed87af860d1614c373a2c346d75532854ed6d38a9207fdb10ade11",
+   "sha256_B": "5d6be8c1668d860c549388f68b556c5273339273640b88c147c3b428baccee87",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 38,
+   "pag_A": "8–9",
+   "pag_B": "5",
+   "palabras_A": 131,
+   "palabras_B": 123,
+   "sha256_A_original": "a970b62a204ae889fd4f22e12587b9e1c7bf50d225cfc6d69e138666eaf0020b",
+   "sha256_B": "8c3516d3d7ba9ca747f3993e55174eceb90dbbb588d4839a1d12869b9eaf35ba",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 39,
+   "pag_A": "9",
+   "pag_B": "5",
+   "palabras_A": 33,
+   "palabras_B": 54,
+   "sha256_A_original": "886a482d71ca06b04490cde5aa246ffe6fcbda60f0de36adf4157fe94ea26ac3",
+   "sha256_B": "2928774c993de60998031708744f32adfb2cb0ec14b2b3126260804450b0380b",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 40,
+   "pag_A": "9",
+   "pag_B": "5",
+   "palabras_A": 20,
+   "palabras_B": 22,
+   "sha256_A_original": "46236125a30b962d9fc16626a17ede3e05169fc9e2613d53ca570dc2db472905",
+   "sha256_B": "c7311e101e4ec54dcd787b9b13b742caaacd76466c078b9836a4268555b89221",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-20"
+   ]
+  },
+  {
+   "articulo": 41,
+   "pag_A": "9",
+   "pag_B": "5",
+   "palabras_A": 46,
+   "palabras_B": 45,
+   "sha256_A_original": "0add6cc8d262f30ae876618bd38e71b1acd909fa6a941818cf8ce40329273654",
+   "sha256_B": "9a99702a5d5bd639735caadb054e7d0189e11b21cd8262fe474f3ac0b4adfe11",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 42,
+   "pag_A": "9",
+   "pag_B": "5",
+   "palabras_A": 64,
+   "palabras_B": 64,
+   "sha256_A_original": "57677cd70b66720c0085564bdf71f74dead0c0bba83939ef6c6ecfcb3de4a627",
+   "sha256_B": "18340ab8a8c6db9f575decf6902733fb621ad19c6a64e264debedcc2262b3145",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 43,
+   "pag_A": "9",
+   "pag_B": "5",
+   "palabras_A": 106,
+   "palabras_B": 106,
+   "sha256_A_original": "8da8d5a1faa85c3071e385080d4692b4e1e560d36775f621ce85f5cdfbba5170",
+   "sha256_B": "c4e70099fe98b6b7d0e2e9bd5604ca1d5cbac0faa4841e59c3db84ad341cfe52",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-14"
+   ]
+  },
+  {
+   "articulo": 44,
+   "pag_A": "9–10",
+   "pag_B": "5–6",
+   "palabras_A": 273,
+   "palabras_B": 276,
+   "sha256_A_original": "09a91499605a82d4c6e3106f0130eadc8f28ab06b4ac2170e6e9d6b8914b55dd",
+   "sha256_B": "417743e3d1a939a5d45c2741f40dff71fcb800e02c4e400e33097fa7be239835",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-24"
+   ]
+  },
+  {
+   "articulo": 45,
+   "pag_A": "10–11",
+   "pag_B": "6",
+   "palabras_A": 143,
+   "palabras_B": 142,
+   "sha256_A_original": "cb9a0ed1b163e61587edca2376f6626e7b47dcbbd69d76d5fbe79ead185e3fc3",
+   "sha256_B": "1d12cc671ab74f602bfa2a582ae4c4dd996d6724c8f926e6e67c7863a15c4205",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 46,
+   "pag_A": "11",
+   "pag_B": "6",
+   "palabras_A": 50,
+   "palabras_B": 50,
+   "sha256_A_original": "8e4c0cd0e003c0d70d9081a2ab4ceeb5cee2752ba68fbd4b34c6f9a65b4dbede",
+   "sha256_B": "85cb0d6a71a0c453e8c19a3741bc65280f17d0d70b2306b9cd24dc929591daf1",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 47,
+   "pag_A": "11",
+   "pag_B": "6",
+   "palabras_A": 109,
+   "palabras_B": 107,
+   "sha256_A_original": "5ffc77ce6186b3c80ae740681827f860959739934aec05f8180ac6ec6d4e3a3f",
+   "sha256_B": "e1c1131307ad9ab94dae2a3e711ed1a8cfffdb5e89b4a026633a096606264907",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 48,
+   "pag_A": "11",
+   "pag_B": "6",
+   "palabras_A": 113,
+   "palabras_B": 112,
+   "sha256_A_original": "31b7f3fbdf9059138c25c0e07d093bccdfe1c96a406ee18a125cca87ad1a8b4c",
+   "sha256_B": "fbec888c51c20a2e35d7a536640efee89fb0d537f9c3604d3a77edf1a65c7068",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-22"
+   ]
+  },
+  {
+   "articulo": 49,
+   "pag_A": "11",
+   "pag_B": "6",
+   "palabras_A": 85,
+   "palabras_B": 86,
+   "sha256_A_original": "680302c23cf896306fa1e5a98073ec589610b9bfca7a12580416b86009f3e5f2",
+   "sha256_B": "718d8d28c4986e17bb40b523d79a9ee4571a86c4a61700f0c9af9ca9710acd32",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 50,
+   "pag_A": "11",
+   "pag_B": "6",
+   "palabras_A": 27,
+   "palabras_B": 20,
+   "sha256_A_original": "a50804edca5b53f4598be8919520aeab59bb3317d88085bd1d1d82dd62553fa0",
+   "sha256_B": "066eff9921a525789b8e3db22e1f977eda0b56a96cf702491fdaaebac7cf4348",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 51,
+   "pag_A": "11–13",
+   "pag_B": "6–7",
+   "palabras_A": 595,
+   "palabras_B": 644,
+   "sha256_A_original": "03ef04fdd470688303686f94138f6399527f4c0670ce05cd36bd507bfad085eb",
+   "sha256_B": "4a72d15c0e7c9b9edf4379c608b8def958487d81a66724aa4cc789ef32ba8714",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-1",
+    "I-11",
+    "I-21"
+   ]
+  },
+  {
+   "articulo": 52,
+   "pag_A": "13",
+   "pag_B": "7",
+   "palabras_A": 21,
+   "palabras_B": 21,
+   "sha256_A_original": "a750ced2a458cb323f6c12fa2bce5c1dc97912b0aef3bc7ca0ce52a19a3cf522",
+   "sha256_B": "a750ced2a458cb323f6c12fa2bce5c1dc97912b0aef3bc7ca0ce52a19a3cf522",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 53,
+   "pag_A": "13",
+   "pag_B": "7",
+   "palabras_A": 31,
+   "palabras_B": 31,
+   "sha256_A_original": "8cc3cc0fb11dd53b6ea9beb48e7977f426795889cbade632f7b53c2da45559e9",
+   "sha256_B": "ce5c0213d9ff833cb1662419d01597209f51875a0019053aaf45a0bcf033859d",
+   "clasificacion": "Divergencia de estructura (encabezados o firmas)",
+   "incidencias": [
+    "I-25"
+   ]
+  },
+  {
+   "articulo": 54,
+   "pag_A": "13",
+   "pag_B": "7",
+   "palabras_A": 147,
+   "palabras_B": 147,
+   "sha256_A_original": "ad9f02137afd9604cfdc7abe997a168df9e0439219e68192a131464e47b51213",
+   "sha256_B": "26ead8fe5a7f192886ab3ca56eeeee8e62a0a7154d37fd9b3ec8ecf3822074c1",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 55,
+   "pag_A": "13–14",
+   "pag_B": "7–8",
+   "palabras_A": 60,
+   "palabras_B": 60,
+   "sha256_A_original": "e13909db13bbae9de7385a137d1e25f179b290d4eec47995922686499a1df939",
+   "sha256_B": "df69a8f754d2993852e8cdf77672cb166b1ef0f8f2854b48b9fd230572bbb42f",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 56,
+   "pag_A": "14",
+   "pag_B": "8",
+   "palabras_A": 69,
+   "palabras_B": 68,
+   "sha256_A_original": "b17b5f19b3fc6e0b2f56acb9a104ac5e59ef848826a573d9517a5919420045da",
+   "sha256_B": "fd0136384ddbbda66f397def261a672635cf0e909613a1b1fe89c5356855fb9c",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 57,
+   "pag_A": "14",
+   "pag_B": "8",
+   "palabras_A": 119,
+   "palabras_B": 111,
+   "sha256_A_original": "5d76c2c7bfb7b0af6c7a8ec8aa3260291b3a048a427edeabddff456924ebbf64",
+   "sha256_B": "f94c912f7a381461f759635db847e528a2375f5b47fc909f3138148e19c91eaa",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-15"
+   ]
+  },
+  {
+   "articulo": 58,
+   "pag_A": "14–15",
+   "pag_B": "8",
+   "palabras_A": 108,
+   "palabras_B": 118,
+   "sha256_A_original": "509311a34febaa9737db7266aa1093217999a83751223132830e09cc2d3e05cc",
+   "sha256_B": "97526ad84a0004c366a19f6784dbb3b423cccbd3d88f691dbf8a835859c0046a",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-28",
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 59,
+   "pag_A": "15–16",
+   "pag_B": "8",
+   "palabras_A": 135,
+   "palabras_B": 142,
+   "sha256_A_original": "d1cead511050a5dc077dbfccddcd0fb01cba3cb0bb65ec712050e5b711c227fe",
+   "sha256_B": "8b5c418b3fed15d1c392c26b94f871dbfd3ec135edae33efade99e6eff2ceca6",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 60,
+   "pag_A": "16",
+   "pag_B": "8",
+   "palabras_A": 107,
+   "palabras_B": 107,
+   "sha256_A_original": "1f7aadf9d456ea9093bc99fbc8c48ff68c9348dad01e9a1d0e8d36d6e93427bc",
+   "sha256_B": "f9a4ca3528dbab6d82dca61ffb5339a90ddb506db2164308cf8c430b285e31bd",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 61,
+   "pag_A": "16",
+   "pag_B": "8",
+   "palabras_A": 25,
+   "palabras_B": 25,
+   "sha256_A_original": "b269877ce9052fe3795c2518b28580198655f6a9bb675cc53e871e44634ec765",
+   "sha256_B": "9d9afd7963a513b638ecf46940df798eb6ad276199aa02b2ea25bcc7fd2c6df4",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 62,
+   "pag_A": "16",
+   "pag_B": "8",
+   "palabras_A": 58,
+   "palabras_B": 59,
+   "sha256_A_original": "63bbe8134deb71d445cd5059af7f18568dc92b75b41d14bee142e25000190e40",
+   "sha256_B": "a6d9836c9d04e8bb316929f52c73127ee86d3b8f559caaaaa2c2762eab4321d6",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-12"
+   ]
+  },
+  {
+   "articulo": 63,
+   "pag_A": "16–17",
+   "pag_B": "9",
+   "palabras_A": 33,
+   "palabras_B": 29,
+   "sha256_A_original": "84b1dd8513e966ef5ace5ecf7f06c102182a99207919c304eedda6f8019458ac",
+   "sha256_B": "f15f1d2787abad50df1ea6e1ee95c8546cbbc7a3bab52f700fcffb27e67d5b23",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 64,
+   "pag_A": "17",
+   "pag_B": "9",
+   "palabras_A": 23,
+   "palabras_B": 29,
+   "sha256_A_original": "daeb16e4fcdec06f96aa0c188e48a8a6a27199e2d6e78fea6cd0cf24d2d52899",
+   "sha256_B": "8657c196ef23de296848e0a8913b3d8a30fdb0432406faecbdfe0f09ffc73389",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 65,
+   "pag_A": "17",
+   "pag_B": "9",
+   "palabras_A": 17,
+   "palabras_B": 17,
+   "sha256_A_original": "a89ec1ecff52b17df8fe187f16e2ff786c72c2afa48d1d15e4a4946f7aa59738",
+   "sha256_B": "e07a7bc95e62a7783d78f7cc8f8eb7992b579fbbf096ea2f9f1215ef2c3ad883",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 66,
+   "pag_A": "17",
+   "pag_B": "9",
+   "palabras_A": 25,
+   "palabras_B": 25,
+   "sha256_A_original": "5daed7acddcbc27b8ac08c7ffa5f70fd9ebb3442dab0bddf50bb4be49e71fb14",
+   "sha256_B": "138145315eaab2e40fc8c58285592ae10544847487bc55c784ca090d1d678909",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 67,
+   "pag_A": "17",
+   "pag_B": "9",
+   "palabras_A": 38,
+   "palabras_B": 38,
+   "sha256_A_original": "291090cc57679960a06dacf5d87fa4e776dfd4209fcfbb11f20cc0029c0680b8",
+   "sha256_B": "291090cc57679960a06dacf5d87fa4e776dfd4209fcfbb11f20cc0029c0680b8",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 68,
+   "pag_A": "17–18",
+   "pag_B": "9",
+   "palabras_A": 130,
+   "palabras_B": 132,
+   "sha256_A_original": "ee182e190ec70516a77b2d7841a9bc3fd79489921d14c75c7355826ad641ea81",
+   "sha256_B": "1d9f05254bbd2b0e4fa97779c0a3b83f18da0b4d97591a1374d215a13e08fa20",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-10",
+    "I-25",
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 69,
+   "pag_A": "18",
+   "pag_B": "9",
+   "palabras_A": 41,
+   "palabras_B": 41,
+   "sha256_A_original": "e043db0ba94bd9e1cbd009f1354997ae05cee695fcd3625201971463e73cd038",
+   "sha256_B": "baa62669b057c0b203bdde35dee094dfb1a800e0c34ab8a536ea21200f407744",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 70,
+   "pag_A": "18",
+   "pag_B": "9",
+   "palabras_A": 74,
+   "palabras_B": 75,
+   "sha256_A_original": "5fb56e5f33647615a87534d40b7a22d0a202af22be7400e83863d920d062ba8c",
+   "sha256_B": "b61f007cb1b3721acd4c76293aafde78d5954c30979afc75dd3ae96fb3ac8407",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 71,
+   "pag_A": "18–19",
+   "pag_B": "9",
+   "palabras_A": 166,
+   "palabras_B": 166,
+   "sha256_A_original": "bdfb9521ea0474009d430261e77648f615c023f9ada82f47b6651684754e45f3",
+   "sha256_B": "88dabe2e220e7fad2019402bb2fbd72303a5a4d8d3cfb38b40579d82c548a9fe",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 72,
+   "pag_A": "19",
+   "pag_B": "10",
+   "palabras_A": 31,
+   "palabras_B": 28,
+   "sha256_A_original": "1a4825070fb014daa8feace95fb1371f7fbcbc7bb9f67bd4f0624c210a1fbeee",
+   "sha256_B": "ca25060b5632f5f1dd633c5d124a29d0c7dd8a70fafbc3c03f9e390957b54de4",
+   "clasificacion": "Divergencia de estructura (encabezados o firmas)",
+   "incidencias": []
+  },
+  {
+   "articulo": 73,
+   "pag_A": "19",
+   "pag_B": "10",
+   "palabras_A": 24,
+   "palabras_B": 29,
+   "sha256_A_original": "a80e11e625c46773aa8cb928d476707a16a8b9419a35917cdad394d006d6a17f",
+   "sha256_B": "65df6e9e441319891f13dc7cf3bbf2942df584978b1ac6e15e0d0d2522818b8b",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 74,
+   "pag_A": "19",
+   "pag_B": "10",
+   "palabras_A": 53,
+   "palabras_B": 54,
+   "sha256_A_original": "12d8daa37ebc3972261c333b10e76f5256c37931d2276a3c6a59fba8164327c1",
+   "sha256_B": "b73873902eed53b71d191768270386abe280457b26ab631cb16f2bbc51e30534",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-18",
+    "I-27"
+   ]
+  },
+  {
+   "articulo": 75,
+   "pag_A": "19–20",
+   "pag_B": "10",
+   "palabras_A": 103,
+   "palabras_B": 105,
+   "sha256_A_original": "3490ff8327d2f125fe6c165a96fbafe525c3a9a30d67e585a2e6212e351c0e62",
+   "sha256_B": "cc93bb001b637ce4426219cc1400963ca22ddd3086d0b603baa14491bc257504",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 76,
+   "pag_A": "20",
+   "pag_B": "10",
+   "palabras_A": 63,
+   "palabras_B": 63,
+   "sha256_A_original": "a8ee8e3ae2130e207a7042302cb4816edddfe76d6ea440ccb037b599e1c8206c",
+   "sha256_B": "eb7694c2c46dcb83e8be0cf01083b8c02e0a0222dcf700e1187c286d957912eb",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 77,
+   "pag_A": "20",
+   "pag_B": "10",
+   "palabras_A": 25,
+   "palabras_B": 24,
+   "sha256_A_original": "a47dec3f35d26c906d17b11b405bbd1a96d82bf37db06fcce37d76d06a76f570",
+   "sha256_B": "e75f19248dfcb02ce9f8cda94122f57881585768ff8c2890ae990fdee618fd05",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-23"
+   ]
+  },
+  {
+   "articulo": 78,
+   "pag_A": "20",
+   "pag_B": "10",
+   "palabras_A": 18,
+   "palabras_B": 12,
+   "sha256_A_original": "11994d18a75c8b0a396070c83b5152740906c533917a7383e86f19388f294ff4",
+   "sha256_B": "fc33c6cbeef314c8198f4782e6297c9984f0e4b9423e41f1904c17177341047e",
+   "clasificacion": "Divergencia de estructura (encabezados o firmas)",
+   "incidencias": []
+  },
+  {
+   "articulo": 79,
+   "pag_A": "20",
+   "pag_B": "10",
+   "palabras_A": 45,
+   "palabras_B": 54,
+   "sha256_A_original": "87318fe826a2ecf925f06efe9c315446fddd3ee6ba8b2d7438f64e72f4022e48",
+   "sha256_B": "b9b04b7da6acfc43412f7370eadf9eef866ce8485c5201316e396e1c5171651c",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 80,
+   "pag_A": "20",
+   "pag_B": "10",
+   "palabras_A": 55,
+   "palabras_B": 55,
+   "sha256_A_original": "092aef6b83dc4b87a06f456994ea6633e3d59dd1d2648234da95b6b0fa4fe2f6",
+   "sha256_B": "f59522c8143ac2a4fa8eb17cd0d4e68ef8adeb20fffdfe3f53514bfbeae796c0",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 81,
+   "pag_A": "20",
+   "pag_B": "10",
+   "palabras_A": 65,
+   "palabras_B": 65,
+   "sha256_A_original": "b53dbbc326ad907c20854e0765b6cd76e66b621bdc70609e806b64cf7ed89543",
+   "sha256_B": "df5944da0269d9b3cb6fb235f8ed5e56eda096d246d53b0a6c5f1abcf0761d7d",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 82,
+   "pag_A": "20",
+   "pag_B": "10–11",
+   "palabras_A": 58,
+   "palabras_B": 58,
+   "sha256_A_original": "72a5c05a3168ad41e680b315ece1bfee6d93d84bb21d7acaec5f801c68d10923",
+   "sha256_B": "0982956a65d2baa369dd75c8e91487736e22ed1e8dd7c4c699c17f3184379f48",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 83,
+   "pag_A": "20",
+   "pag_B": "11",
+   "palabras_A": 49,
+   "palabras_B": 50,
+   "sha256_A_original": "d279f5b51e4e495009034853c0e0ab1f307e0ff92af0be19393edf3b0ba6c495",
+   "sha256_B": "251443ac7facb967c73f15d4d3ceb5ebeecff6eabf90c6de344283cb34002c02",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 84,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 69,
+   "palabras_B": 70,
+   "sha256_A_original": "18168c24be852937839452feec06e91f2ae9192e0ba623558b5b942e740fee74",
+   "sha256_B": "55ccc70eaf0ef031ae95fd524c6cf35904c9bab306da7143128a19479cf9db97",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 85,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 20,
+   "palabras_B": 20,
+   "sha256_A_original": "8c8843668e0e0b6e69ff1b6a53ad9ac4be4a9d796ed05dcc7cc7f6a4049e66da",
+   "sha256_B": "8c8843668e0e0b6e69ff1b6a53ad9ac4be4a9d796ed05dcc7cc7f6a4049e66da",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 86,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 35,
+   "palabras_B": 35,
+   "sha256_A_original": "6cd0b639aae98f7858ee965ae5ec34a4c576b289bb1efd7a663130e9c6f061f9",
+   "sha256_B": "bb422041e57416a8c1a334bcf370d39331a38e7cd410168b50d3a5436c60d086",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 87,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 21,
+   "palabras_B": 21,
+   "sha256_A_original": "0efb8d11b1c8bd4b48e6bc45849bd6b153072409e0be0977516097c5c397665b",
+   "sha256_B": "1f0e5fd655b164aaac4207fd38dcb971b98d1bf8a70ac00af992e7aa2bb44a8f",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 88,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 32,
+   "palabras_B": 32,
+   "sha256_A_original": "8acb1db5716e972508dc615f709dea900019a4e31d2855aaed43f592b15060e6",
+   "sha256_B": "881b6d91cbcbc3eb32de28ff1d1791ab06580f6fefb0b5f378f4dd34347b6dd2",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": []
+  },
+  {
+   "articulo": 89,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 41,
+   "palabras_B": 41,
+   "sha256_A_original": "a7380ac05c8ed93b37bd9b2821c5ac44cb331817d995f58fa19f0bce4661bd08",
+   "sha256_B": "a7380ac05c8ed93b37bd9b2821c5ac44cb331817d995f58fa19f0bce4661bd08",
+   "clasificacion": "Sin divergencia con B",
+   "incidencias": []
+  },
+  {
+   "articulo": 90,
+   "pag_A": "21",
+   "pag_B": "11",
+   "palabras_A": 38,
+   "palabras_B": 38,
+   "sha256_A_original": "1b9d2ad628bb55d5843ab9551a92d8e4a210c6524212c18c7454d3618eaa9c67",
+   "sha256_B": "da4b8c797c7087124901724a0a3e94b3ce173de74fca97571522f2f78cf9d81d",
+   "clasificacion": "Divergencia de forma con B (acentos, guiones, grafía de B)",
+   "incidencias": [
+    "I-2"
+   ]
+  },
+  {
+   "articulo": 91,
+   "pag_A": "21–30",
+   "pag_B": "11–12",
+   "palabras_A": 2843,
+   "palabras_B": 89,
+   "sha256_A_original": "c98536ab5b8632b245522920dd2097fccd5f800de91dcb0a1ed784084b3577b8",
+   "sha256_B": "ddd654cda480921ab8da2db96c5c5222f35319473de7227584acf0552723b5f0",
+   "clasificacion": "DIVERGENCIA DE CONTENIDO con B: ver incidencias",
+   "incidencias": [
+    "I-26"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+import { PGlite } from '@electric-sql/pglite';
+import { vector } from '@electric-sql/pglite-pgvector';
+import { readFileSync } from 'node:fs';
+const db = new PGlite({ extensions: { vector } });
+await db.exec(`CREATE EXTENSION vector; CREATE TABLE public.biblioteca_vectores (id text PRIMARY KEY, coleccion text NOT NULL, materia text, contenido text NOT NULL, num_articulo text, fuente text, metadata jsonb, embedding vector(384), created_at timestamptz DEFAULT now(), jurisdiccion text, fuente_tipo text, es_norma_vigente boolean, revision_pendiente boolean NOT NULL DEFAULT false, instrumento_id text, num_articulo_norm text, hash_contenido text, ingest_batch text, ingested_at timestamptz DEFAULT now(), CONSTRAINT chk_fuente_tipo CHECK (fuente_tipo IS NULL OR fuente_tipo = ANY (ARRAY['ley','codigo','sentencia','doctrina','manual','instrumento'])));`);
+const sql = readFileSync('docs/corpus/fase2/2026-12-02-hn-inquilinato-ola17/01_staging_carga.sql', 'utf8');
+await db.exec(sql);
+const n = (await db.query("SELECT count(*)::int n FROM public.biblioteca_vectores WHERE ingest_batch='OLA17_INQUILINATO_2026_12_02'")).rows[0].n;
+const v = (await db.query("SELECT vector_dims(embedding) d, revision_pendiente rp, es_norma_vigente ev, fuente_tipo ft FROM public.biblioteca_vectores LIMIT 1")).rows[0];
+console.log('filas', n, 'dims', v.d, 'revision_pendiente', v.rp, 'es_norma_vigente', v.ev, 'fuente_tipo', v.ft);
+await db.exec(sql).catch((e) => console.log('segunda carga rechazada:', e.message.split('\n')[0]));
+await db.close();
