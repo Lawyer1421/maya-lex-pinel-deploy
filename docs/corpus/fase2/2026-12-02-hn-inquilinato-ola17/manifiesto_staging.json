@@ -1,0 +1,20 @@
+{
+  "ola": "OLA17_INQUILINATO",
+  "ingest_batch": "OLA17_INQUILINATO_2026_12_02",
+  "pliego": "docs/corpus/fase2/2026-12-02-hn-inquilinato-ola17/EXPEDIENTE_OLA17_INQUILINATO.md",
+  "firma": "OLA17 FIRMADA",
+  "refs": {
+    "staging": "aicakncgtuiiuomflkqj",
+    "prod": "thgrhueckkjdutjvcufp"
+  },
+  "archivos": [
+    {
+      "ruta": "01_staging_carga.sql",
+      "bytes": 429627,
+      "sha256": "9e8c0d6bdd7b41397ecbb1de77369fa635a25242b89648d00c5881066fcd48c6",
+      "destino": "staging",
+      "orden": 1,
+      "requiereFirma": true
+    }
+  ]
+}
