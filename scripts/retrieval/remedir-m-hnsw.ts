@@ -10,9 +10,11 @@
  *   - «rpc»: la función tal como está desplegada en esa base (sea la de main o la de 20261202000000);
  *   - «antes»: el cuerpo de main ejecutado en línea, con hnsw.iterative_scan = off (configuración actual);
  *   - «después»: el cuerpo de 20261202000000 ejecutado en línea, con relaxed_order y cada tope hnsw.max_scan_tuples candidato.
- * Las consultas en línea son SELECT normales: así se mide el «después» sin aplicar la migración. Para cada configuración toma además
- * una muestra de latencia con EXPLAIN (ANALYZE, FORMAT JSON) sobre el peor caso del «antes» y verifica que el nodo superior del plan
- * «después» sea un Sort (orden final por distancia).
+ * Las consultas en línea son SELECT normales: así se mide el «después» sin aplicar la migración. Para cada configuración (el «antes» como
+ * referencia y cada tope) mide además la latencia: al menos MUESTRAS_MINIMAS (5) muestras de EXPLAIN (ANALYZE, FORMAT JSON) sobre las
+ * PEORES_POR_OMISION (5) peores consultas del «antes», en orden aleatorio (semilla registrada en el informe), con mediana y peor caso por
+ * consulta y global, y verifica que el nodo superior del plan «después» sea un Sort (orden final por distancia). El informe declara si se
+ * cumple el umbral del Auditor (UMBRALES): pool vigente 20/20 en las 30 consultas, mediana ≤ 150 ms y peor caso ≤ 500 ms.
  *
  * Salvaguardas (aborta antes de conectar si algo falla):
  *   - DATABASE_URL solo del entorno; nunca se imprime;
@@ -23,9 +25,11 @@
  *
  * Uso (NO ejecutar contra staging ni producción sin autorización escrita nueva del CLO; t958u no la da):
  *   npx tsx scripts/retrieval/remedir-m-hnsw.ts --destino local|staging|prod --ref <ref> [--autorizacion <texto>]
- *        [--topes 20000,10000,5000] [--salida docs/retrieval/REMEDICION_M_HNSW_<fecha>.md] [--json <ruta>] [--simular]
+ *        [--topes 10000,5000] [--muestras 5] [--peores 5] [--semilla-orden <entero>]
+ *        [--salida docs/retrieval/REMEDICION_M_HNSW_<fecha>.md] [--json <ruta>] [--simular]
  */
 import { writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 export const REFS = { staging: 'aicakncgtuiiuomflkqj', prod: 'thgrhueckkjdutjvcufp' } as const;
 export const COLECCION = 'mayalex_normativos';
@@ -35,8 +39,15 @@ export const POOLS = [
   { nombre: 'general', limite: 25, vigente: false },
   { nombre: 'vigente', limite: 20, vigente: true },
 ] as const;
-export const TOPES_POR_OMISION = [20000, 10000, 5000];
+export const TOPES_POR_OMISION = [10000, 5000];
 export const TIMEOUT = '60s';
+/** Latencia: mínimo de muestras por configuración y consulta, y cuántas de las peores consultas del «antes» se miden. */
+export const MUESTRAS_MINIMAS = 5;
+export const PEORES_POR_OMISION = 5;
+/** Umbral del Auditor DevOps (4-dic-2026): pool vigente lleno (20) en todas las consultas, mediana ≤ 150 ms y peor caso ≤ 500 ms. */
+export const UMBRALES = { pool: 20, medianaMs: 150, peorMs: 500 } as const;
+/** Tope que fija la migración 20261202000000 (orden del CLO del 4-dic-2026). El veredicto principal del informe es sobre este valor. */
+export const TOPE_MIGRACION = 10000;
 
 /** Selección determinista de la batería (sin leer embeddings: solo id y materia). */
 export const SQL_BATERIA = `
@@ -125,6 +136,94 @@ export function resumir(valores: number[]): Resumen {
   };
 }
 
+// ───────────────────────────── latencia: muestras, orden aleatorio, mediana y veredicto ─────────────────────────────
+
+export type Rng = () => number;
+
+/** PRNG determinista (mulberry32): la misma semilla da el mismo orden, así el sorteo se puede reproducir y auditar. */
+export function mulberry32(semilla: number): Rng {
+  let a = semilla >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Fisher-Yates sobre una copia: no altera la entrada. */
+export function barajar<T>(items: readonly T[], rng: Rng): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Mediana con un decimal; con un número par de valores promedia los dos centrales. Vacío = 0. */
+export function mediana(valores: number[]): number {
+  if (valores.length === 0) return 0;
+  const s = [...valores].sort((x, y) => x - y);
+  const m = s.length >> 1;
+  const v = s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  return Math.round(v * 10) / 10;
+}
+
+/** Las n peores consultas del «antes»: menor pool vigente, desempate por id (determinista). */
+export function peoresConsultas(filas: Fila[], n: number): Fila[] {
+  return [...filas]
+    .sort((a, b) => a.conteos.antes.vigente - b.conteos.antes.vigente || a.id.localeCompare(b.id))
+    .slice(0, n);
+}
+
+export interface PlanMuestra { fila: Fila; clave: string; muestra: number }
+
+/** Todas las combinaciones (consulta × configuración × muestra) en orden aleatorio, para que el calentamiento de caché no favorezca a nadie. */
+export function planMuestras(peores: Fila[], claves: string[], muestras: number, rng: Rng): PlanMuestra[] {
+  const todas: PlanMuestra[] = [];
+  for (const fila of peores) for (const clave of claves) for (let muestra = 1; muestra <= muestras; muestra++) todas.push({ fila, clave, muestra });
+  return barajar(todas, rng);
+}
+
+export interface Muestra { clave: string; id: string; materia: string; ms: number; planMs: number; filas: number; nodoSuperior: string; orden: number }
+export interface LatenciaConsulta { clave: string; id: string; materia: string; n: number; mediana: number; peor: number }
+export interface LatenciaGlobal { clave: string; n: number; mediana: number; peor: number; medianaPlanificacion: number; nodos: string[] }
+
+/** Mediana y peor caso por consulta y global, en el orden de `claves` y `peores` (no en el del sorteo). */
+export function resumirLatencias(muestras: Muestra[], claves: string[], peores: Fila[]): { porConsulta: LatenciaConsulta[]; global: LatenciaGlobal[] } {
+  const porConsulta: LatenciaConsulta[] = [];
+  const global: LatenciaGlobal[] = [];
+  for (const clave of claves) {
+    const deClave = muestras.filter((m) => m.clave === clave);
+    for (const f of peores) {
+      const v = deClave.filter((m) => m.id === f.id).map((m) => m.ms);
+      porConsulta.push({ clave, id: f.id, materia: f.materia, n: v.length, mediana: mediana(v), peor: v.length ? Math.max(...v) : 0 });
+    }
+    const todas = deClave.map((m) => m.ms);
+    global.push({
+      clave, n: todas.length, mediana: mediana(todas), peor: todas.length ? Math.max(...todas) : 0,
+      medianaPlanificacion: mediana(deClave.map((m) => m.planMs)), nodos: [...new Set(deClave.map((m) => m.nodoSuperior))].sort(),
+    });
+  }
+  return { porConsulta, global };
+}
+
+export interface Veredicto {
+  clave: string; poolLleno: number; total: number; mediana: number; peor: number;
+  cumplePool: boolean; cumpleMediana: boolean; cumplePeor: boolean; cumple: boolean;
+}
+
+/** Aplica UMBRALES a una configuración «después»: pool vigente = 20 en TODAS las consultas, mediana global y peor caso global. */
+export function evaluar(filas: Fila[], clave: string, g: LatenciaGlobal): Veredicto {
+  const poolLleno = filas.filter((f) => f.conteos[clave].vigente >= UMBRALES.pool).length;
+  const cumplePool = filas.length > 0 && poolLleno === filas.length;
+  const cumpleMediana = g.n > 0 && g.mediana <= UMBRALES.medianaMs;
+  const cumplePeor = g.n > 0 && g.peor <= UMBRALES.peorMs;
+  return { clave, poolLleno, total: filas.length, mediana: g.mediana, peor: g.peor, cumplePool, cumpleMediana, cumplePeor, cumple: cumplePool && cumpleMediana && cumplePeor };
+}
+
 /** Valida destino, ref y autorización ANTES de conectar. Devuelve la lista de errores (vacía = se puede seguir). */
 export function validarDestino(p: { destino?: string; ref?: string; url?: string; autorizacion?: string }): string[] {
   const e: string[] = [];
@@ -165,7 +264,22 @@ async function enLectura<T>(c: Cliente, ajustes: string[], f: () => Promise<T>):
   }
 }
 
-export async function medir(c: Cliente, topes: number[]) {
+export interface OpcionesLatencia { muestras?: number; peores?: number; semilla?: number; rng?: Rng }
+
+/** Errores de las opciones de latencia (vacío = válidas). El mínimo de muestras no se puede bajar. */
+export function validarOpciones(o: { muestras?: number; peores?: number }): string[] {
+  const e: string[] = [];
+  if (o.muestras !== undefined && (!Number.isInteger(o.muestras) || o.muestras < MUESTRAS_MINIMAS)) e.push(`--muestras debe ser un entero ≥ ${MUESTRAS_MINIMAS}`);
+  if (o.peores !== undefined && (!Number.isInteger(o.peores) || o.peores < 1)) e.push('--peores debe ser un entero ≥ 1');
+  return e;
+}
+
+export async function medir(c: Cliente, topes: number[], opc: OpcionesLatencia = {}) {
+  const muestras = opc.muestras ?? MUESTRAS_MINIMAS;
+  const errores = validarOpciones({ muestras, peores: opc.peores });
+  if (errores.length) throw new Error(errores.join('; '));
+  const semilla = opc.semilla ?? (Date.now() >>> 0);
+  const rng = opc.rng ?? mulberry32(semilla);
   const estado = await enLectura(c, [], async () => (await c.query(SQL_ESTADO)).rows[0]);
   const bateria = await enLectura(c, [], async () => (await c.query(SQL_BATERIA)).rows as Array<{ id: string; materia: string }>);
   const confs = configuraciones(topes);
@@ -180,24 +294,34 @@ export async function medir(c: Cliente, topes: number[]) {
       f.conteos[conf.clave] = par;
     }
   }
-  // Peor caso del «antes»: menor pool vigente (desempate por id). Muestra de latencia y forma del plan en cada configuración.
-  const peor = [...filas].sort((a, b) => a.conteos.antes.vigente - b.conteos.antes.vigente || a.id.localeCompare(b.id))[0];
-  const latencias: Array<{ clave: string; ms: number; filas: number; nodoSuperior: string }> = [];
-  if (peor) {
-    for (const conf of confs) {
-      const plan = await enLectura(c, conf.ajustes, async () =>
-        (await c.query(`EXPLAIN (ANALYZE, FORMAT JSON) ${conf.sql}`, [peor.id, 20, true])).rows[0]);
-      const j = (Object.values(plan)[0] as Array<{ Plan: { 'Node Type': string; 'Actual Rows': number }; 'Execution Time': number }>)[0];
-      latencias.push({ clave: conf.clave, ms: Math.round(j['Execution Time']), filas: j.Plan['Actual Rows'], nodoSuperior: j.Plan['Node Type'] });
-    }
+  // Latencia: las N peores consultas del «antes» (menor pool vigente, desempate por id), ≥ 5 muestras por configuración, en orden aleatorio.
+  // Se mide el pool vigente (…, 20, true). «rpc» no entra: es la función desplegada, que hoy es la de main. Cada muestra es una
+  // transacción READ ONLY que termina en ROLLBACK (EXPLAIN ANALYZE ejecuta la consulta, pero nunca escribe).
+  const peores = peoresConsultas(filas, opc.peores ?? PEORES_POR_OMISION);
+  const clavesLatencia = confs.filter((x) => x.clave !== 'rpc').map((x) => x.clave);
+  const plan = planMuestras(peores, clavesLatencia, muestras, rng);
+  const muestrasLatencia: Muestra[] = [];
+  let orden = 0;
+  for (const p of plan) {
+    const conf = confs.find((x) => x.clave === p.clave)!;
+    const fila = await enLectura(c, conf.ajustes, async () =>
+      (await c.query(`EXPLAIN (ANALYZE, FORMAT JSON) ${conf.sql}`, [p.fila.id, 20, true])).rows[0]);
+    const j = (Object.values(fila)[0] as Array<{ Plan: { 'Node Type': string; 'Actual Rows': number }; 'Execution Time': number; 'Planning Time'?: number }>)[0];
+    muestrasLatencia.push({
+      clave: p.clave, id: p.fila.id, materia: p.fila.materia,
+      ms: Math.round(j['Execution Time'] * 10) / 10, planMs: Math.round((j['Planning Time'] ?? 0) * 10) / 10,
+      filas: j.Plan['Actual Rows'], nodoSuperior: j.Plan['Node Type'], orden: ++orden,
+    });
   }
-  return { estado, filas, confs, peor, latencias };
+  const latencia = resumirLatencias(muestrasLatencia, clavesLatencia, peores);
+  return { estado, filas, confs, peores, muestrasPorConfiguracion: muestras, semilla, clavesLatencia, muestrasLatencia, latencia };
 }
 
-export function informe(r: Awaited<ReturnType<typeof medir>>, meta: { destino: string; ref: string; autorizacion?: string; fecha: string }): string {
+export function informe(r: Awaited<ReturnType<typeof medir>>, meta: { destino: string; ref: string; autorizacion?: string; fecha: string; sha?: string }): string {
   const l: string[] = [];
   l.push(`# Re-medición M-HNSW · ${meta.fecha}`, '');
   l.push(`**Destino:** ${meta.destino} (\`${meta.ref}\`) · **Autorización:** ${meta.autorizacion?.trim() || '— (local)'}`);
+  l.push(`**SHA medido (cabeza del repositorio al ejecutar):** \`${meta.sha ?? 'no disponible'}\``);
   l.push(`**Método:** scripts/retrieval/remedir-m-hnsw.ts, mismo que docs/retrieval/MEDICION_M_HNSW_2026-11-29.md: ${r.filas.length} consultas, ${POR_MATERIA} por materia visible, semilla \`md5(id || '${SEMILLA}')\`, pools general (…, 25, false) y vigente (…, 20, true), cada medición en \`BEGIN TRANSACTION READ ONLY … ROLLBACK\` con \`statement_timeout = ${TIMEOUT}\`. No se escribió nada en la base.`, '');
   l.push('## Estado de la base', '', '| Campo | Valor |', '|---|---|');
   for (const [k, v] of Object.entries(r.estado)) l.push(`| ${k} | ${v ?? '—'} |`);
@@ -208,11 +332,24 @@ export function informe(r: Awaited<ReturnType<typeof medir>>, meta: { destino: s
     const v = resumir(r.filas.map((f) => f.conteos[c.clave].vigente));
     l.push(`| ${c.descripcion} | ${g.promedio} | ${g.menos20}/${r.filas.length} | ${v.promedio} | ${v.menos20}/${r.filas.length} | ${v.menos5}/${r.filas.length} | ${v.vacias} | ${v.minimo} |`);
   }
-  l.push('', `## Latencia (una muestra, EXPLAIN ANALYZE, pool vigente del peor caso del «antes»: \`${r.peor?.id ?? '—'}\`, ${r.peor?.materia ?? ''})`, '');
-  l.push('| Configuración | Tiempo | Filas | Nodo superior del plan |', '|---|---:|---:|---|');
-  for (const x of r.latencias) l.push(`| ${x.clave} | ${x.ms} ms | ${x.filas} | ${x.nodoSuperior} |`);
-  l.push('', 'En las configuraciones «después» el nodo superior debe ser `Sort`: es el ORDER BY final por distancia sobre el CTE materializado.');
-  l.push('El umbral de latencia aceptable lo fija el Auditor; este informe no lo declara.', '');
+  l.push('', `## Latencia (EXPLAIN ANALYZE, tiempo de ejecución en el servidor, pool vigente (…, 20, true))`, '');
+  l.push(`**Método:** las ${r.peores.length} peores consultas del «antes» (menor pool vigente, desempate por id), ${r.muestrasPorConfiguracion} muestras por consulta y configuración (${r.muestrasLatencia.length} mediciones en total, en **orden aleatorio**, semilla \`${r.semilla}\`). «antes» entra como referencia; \`rpc\` no, porque es la función desplegada hoy. Cada muestra es una transacción \`READ ONLY\` que termina en \`ROLLBACK\`. El tiempo es el \`Execution Time\` del plan: no incluye la planificación ni la red hasta el cliente (la mediana de planificación va aparte).`, '');
+  l.push('### Global por configuración', '', '| Configuración | Muestras | Mediana | Peor caso | Planificación (mediana) | Nodo superior del plan |', '|---|---:|---:|---:|---:|---|');
+  for (const g of r.latencia.global) l.push(`| ${g.clave} | ${g.n} | ${g.mediana} ms | ${g.peor} ms | ${g.medianaPlanificacion} ms | ${g.nodos.join(', ')} |`);
+  l.push('', 'En las configuraciones «después» el nodo superior debe ser `Sort`: es el ORDER BY final por distancia sobre el CTE materializado.', '');
+  l.push('### Por consulta (mediana / peor caso)', '', '| Consulta | Materia | Configuración | Muestras | Mediana | Peor caso |', '|---|---|---|---:|---:|---:|');
+  for (const x of r.latencia.porConsulta) l.push(`| \`${x.id}\` | ${x.materia} | ${x.clave} | ${x.n} | ${x.mediana} ms | ${x.peor} ms |`);
+  l.push('', `## Veredicto frente al umbral del Auditor`, '');
+  l.push(`Umbral: pool vigente de ${UMBRALES.pool}/${UMBRALES.pool} en las ${r.filas.length} consultas, **mediana ≤ ${UMBRALES.medianaMs} ms** y **peor caso ≤ ${UMBRALES.peorMs} ms**. Mediana y peor caso son globales: la mediana de todas las muestras de las ${r.peores.length} peores consultas y la muestra más lenta, para cada configuración.`, '');
+  l.push('| Configuración | Pool vigente lleno | Mediana | Peor caso | Resultado |', '|---|---:|---:|---:|---|');
+  const veredictos = r.latencia.global.filter((g) => g.clave.startsWith('despues_')).map((g) => evaluar(r.filas, g.clave, g));
+  for (const v of veredictos) {
+    l.push(`| ${v.clave} | ${v.poolLleno}/${v.total} ${v.cumplePool ? '✔' : '✘'} | ${v.mediana} ms ${v.cumpleMediana ? '✔' : '✘'} | ${v.peor} ms ${v.cumplePeor ? '✔' : '✘'} | **${v.cumple ? 'CUMPLE' : 'NO CUMPLE'}** |`);
+  }
+  const mig = veredictos.find((v) => v.clave === `despues_${TOPE_MIGRACION}`);
+  l.push('');
+  if (mig) l.push(`**Con \`hnsw.max_scan_tuples = ${TOPE_MIGRACION}\` (el valor de la migración): ${mig.cumple ? 'SE CUMPLE el umbral del Auditor' : 'NO SE CUMPLE el umbral del Auditor'}.**`, '');
+  else l.push(`No se midió el tope ${TOPE_MIGRACION} de la migración; no hay veredicto sobre el valor que se propone aplicar.`, '');
   l.push('## Detalle por consulta (general / vigente)', '');
   l.push(`| Materia | id | ${r.confs.map((c) => c.clave).join(' | ')} |`, `|---|---|${r.confs.map(() => '---:').join('|')}|`);
   for (const f of r.filas) l.push(`| ${f.materia} | \`${f.id}\` | ${r.confs.map((c) => `${f.conteos[c.clave].general}/${f.conteos[c.clave].vigente}`).join(' | ')} |`);
@@ -224,6 +361,17 @@ function arg(nombre: string): string | undefined {
   return i === -1 ? undefined : process.argv[i + 1];
 }
 
+/** SHA de la cabeza del repositorio; añade «+ cambios sin confirmar» si hay archivos rastreados modificados. Nunca falla la medición. */
+export function shaCabeza(): string | undefined {
+  try {
+    const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    const sucio = execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8' }).trim() !== '';
+    return sucio ? `${sha} (+ cambios sin confirmar en archivos rastreados)` : sha;
+  } catch {
+    return undefined;
+  }
+}
+
 async function main(): Promise<void> {
   const destino = arg('destino');
   const ref = arg('ref');
@@ -233,9 +381,16 @@ async function main(): Promise<void> {
   if (errores.length) throw new Error(errores.join('; '));
   const topes = (arg('topes') ?? TOPES_POR_OMISION.join(',')).split(',').map((t) => Number(t.trim()));
   if (topes.some((t) => !Number.isInteger(t) || t < 1)) throw new Error('--topes: enteros positivos separados por comas');
+  const numero = (v: string | undefined) => (v === undefined ? undefined : Number(v));
+  const muestras = numero(arg('muestras'));
+  const peores = numero(arg('peores'));
+  const semilla = numero(arg('semilla-orden'));
+  const erroresOpc = validarOpciones({ muestras, peores });
+  if (semilla !== undefined && !Number.isInteger(semilla)) erroresOpc.push('--semilla-orden debe ser un entero');
+  if (erroresOpc.length) throw new Error(erroresOpc.join('; '));
   const fecha = new Date().toISOString().slice(0, 10);
   const salida = arg('salida') ?? `docs/retrieval/REMEDICION_M_HNSW_${fecha}.md`;
-  console.log(`Re-medición M-HNSW → ${destino} (${ref}); topes ${topes.join(', ')}; informe ${salida}`);
+  console.log(`Re-medición M-HNSW → ${destino} (${ref}); topes ${topes.join(', ')}; muestras ${muestras ?? MUESTRAS_MINIMAS}; peores ${peores ?? PEORES_POR_OMISION}; informe ${salida}`);
   if (process.argv.includes('--simular')) { console.log('--simular: no se conecta.'); return; }
 
   const { Client } = await import('pg');
@@ -247,8 +402,8 @@ async function main(): Promise<void> {
   });
   await client.connect();
   try {
-    const r = await medir(client, topes);
-    writeFileSync(salida, informe(r, { destino: destino!, ref: ref!, autorizacion, fecha }));
+    const r = await medir(client, topes, { muestras, peores, semilla });
+    writeFileSync(salida, informe(r, { destino: destino!, ref: ref!, autorizacion, fecha, sha: shaCabeza() }));
     const json = arg('json');
     if (json) writeFileSync(json, JSON.stringify(r, null, 2));
     console.log(`Listo: ${r.filas.length} consultas; informe en ${salida}`);

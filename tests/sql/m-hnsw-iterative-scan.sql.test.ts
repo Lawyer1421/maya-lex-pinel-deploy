@@ -165,7 +165,7 @@ describe.each(['v2', 'v3'] as const)('buscar_biblioteca_%s tras M-HNSW: contrato
       `select current_setting('hnsw.iterative_scan', true) s, current_setting('hnsw.max_scan_tuples', true) t`,
     );
     expect(r.rows[0].s ?? '').not.toBe('relaxed_order');
-    expect(r.rows[0].t ?? '').not.toBe('20000');
+    expect(r.rows[0].t ?? '').not.toBe('10000');
   });
 });
 
@@ -196,8 +196,8 @@ describe('migración M-HNSW: huellas, falla cerrada, rollback', () => {
     const m = await md5s(db);
     expect(MD5.v2Nuevo).toContain(m.v2.md5);
     expect(MD5.v3Nuevo).toContain(m.v3.md5);
-    expect(m.v2.proconfig).toEqual(['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=20000']);
-    expect(m.v3.proconfig).toEqual(['search_path=public, pg_temp', 'hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=20000']);
+    expect(m.v2.proconfig).toEqual(['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']);
+    expect(m.v3.proconfig).toEqual(['search_path=public, pg_temp', 'hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']);
   });
 
   it('no altera ninguna fila de biblioteca_vectores (ni al aplicarse ni al consultarse)', async () => {

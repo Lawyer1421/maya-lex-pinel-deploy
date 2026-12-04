@@ -64,7 +64,7 @@ RETURNS TABLE(id text, contenido text, num_articulo text, fuente text, fuente_ti
 LANGUAGE sql
 STABLE
 SET hnsw.iterative_scan = 'relaxed_order'
-SET hnsw.max_scan_tuples = '20000'
+SET hnsw.max_scan_tuples = '10000'
 AS $function$
   WITH candidatos AS MATERIALIZED (
     SELECT b.id, b.contenido, b.num_articulo, b.fuente,
@@ -99,7 +99,7 @@ STABLE
 SECURITY INVOKER
 SET search_path = public, pg_temp
 SET hnsw.iterative_scan = 'relaxed_order'
-SET hnsw.max_scan_tuples = '20000'
+SET hnsw.max_scan_tuples = '10000'
 AS $function$
 BEGIN
   IF jurisdiccion_filtro IS NULL OR jurisdiccion_filtro NOT IN ('HN', 'SV', 'GT', 'CR', 'NI', 'PA') THEN
@@ -145,8 +145,8 @@ BEGIN
   END IF;
   SELECT proconfig INTO c2 FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v2(vector, text, text, integer, boolean)'::regprocedure;
   SELECT proconfig INTO c3 FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text)'::regprocedure;
-  IF NOT (c2 @> ARRAY['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=20000']
-          AND c3 @> ARRAY['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=20000']) THEN
+  IF NOT (c2 @> ARRAY['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']
+          AND c3 @> ARRAY['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']) THEN
     RAISE EXCEPTION 'postcondición M-HNSW: faltan los parámetros hnsw de la función (v2 %, v3 %)', c2, c3;
   END IF;
   IF has_function_privilege('anon', 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text)', 'execute') THEN
