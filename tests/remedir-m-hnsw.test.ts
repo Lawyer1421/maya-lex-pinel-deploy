@@ -8,10 +8,10 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
-  validarDestino, medir, informe, resumir, configuraciones, REFS, SQL_ANTES, SQL_DESPUES, SQL_RPC, SQL_BATERIA, SQL_ESTADO, POOLS,
+  validarDestino, medir, informe, medirDecision, informeDecision, percentil, elegirConsultasDecision, planDecision, evaluarTope, decidirTope, resumirDecision, fechaHonduras, UMBRAL_DECISION, TOPES_DECISION, CALENTAMIENTO, MUESTRAS_VALIDAS, CONSULTAS_DECISION, CONSULTAS_EXTRA_DECISION, medirRecall, informeRecall, recallDe, resumirRecall, evaluarRecall, SQL_EXACTA, AJUSTES_EXACTA, UMBRAL_RECALL, resumir, configuraciones, REFS, SQL_ANTES, SQL_DESPUES, SQL_RPC, SQL_BATERIA, SQL_ESTADO, POOLS,
   mulberry32, barajar, mediana, peoresConsultas, planMuestras, resumirLatencias, evaluar, validarOpciones,
   UMBRALES, MUESTRAS_MINIMAS, PEORES_POR_OMISION, TOPES_POR_OMISION, TOPE_MIGRACION,
-  type Fila, type Muestra, type LatenciaGlobal,
+  type Fila, type Muestra, type LatenciaGlobal, type FilaRecall,
 } from '../scripts/retrieval/remedir-m-hnsw';
 
 const MIGRACION = readFileSync(resolve(__dirname, '../supabase/migrations/20261202000000_m_hnsw_iterative_scan.sql'), 'utf8').replace(/\r\n/g, '\n');
@@ -187,6 +187,117 @@ describe('latencia: orden aleatorio, mediana, peor caso y veredicto', () => {
   });
 });
 
+describe('recall@20 contra la búsqueda exacta', () => {
+  const f = (id: string, r5: number, r10: number): FilaRecall => ({ id, materia: 'm', exactos: 20, recall: { despues_5000: r5, despues_10000: r10 } });
+
+  it('umbral del Auditor: promedio ≥ 0.95 y mínimo ≥ 0.80', () => {
+    expect(UMBRAL_RECALL).toEqual({ promedio: 0.95, minimo: 0.8, k: 20 });
+  });
+  it('la búsqueda exacta lleva los mismos filtros, desempata por id y apaga los recorridos por índice', () => {
+    expect(SQL_EXACTA).toMatch(/es_norma_vigente = true/);
+    expect(SQL_EXACTA).toMatch(/revision_pendiente = false/);
+    expect(SQL_EXACTA).toContain('<=> (SELECT embedding FROM public.biblioteca_vectores WHERE id = $1), b.id');
+    expect(SQL_EXACTA).not.toMatch(/hnsw/i);
+    expect(AJUSTES_EXACTA).toContain('SET LOCAL enable_indexscan = off');
+  });
+  it('recallDe: intersección sobre los exactos; vacío exacto = 1', () => {
+    expect(recallDe(['a', 'b', 'c', 'd'], ['a', 'b', 'x', 'y'])).toBe(0.5);
+    expect(recallDe(['a', 'b'], ['b', 'a'])).toBe(1);
+    expect(recallDe(['a', 'b'], [])).toBe(0);
+    expect(recallDe([], ['a'])).toBe(1);
+  });
+  it('resumirRecall y evaluarRecall: cumple solo con promedio ≥ 0.95 Y mínimo ≥ 0.80', () => {
+    const buenas = [f('a', 1, 1), f('b', 0.9, 1), f('c', 1, 1), f('d', 1, 1)];
+    expect(resumirRecall(buenas, 'despues_5000')).toMatchObject({ promedio: 0.975, minimo: 0.9, peorId: 'b', bajo080: 0 });
+    expect(evaluarRecall(buenas, 'despues_5000').cumple).toBe(true);
+    const unaBaja = [f('a', 1, 1), f('b', 0.75, 1), f('c', 1, 1), f('d', 1, 1), f('e', 1, 1), f('g', 1, 1), f('h', 1, 1), f('i', 1, 1), f('j', 1, 1), f('k', 1, 1)];
+    expect(evaluarRecall(unaBaja, 'despues_5000')).toMatchObject({ cumplePromedio: true, cumpleMinimo: false, cumple: false, bajo080: 1 });
+    const promBajo = [f('a', 0.9, 1), f('b', 0.9, 1), f('c', 0.9, 1)];
+    expect(evaluarRecall(promBajo, 'despues_5000')).toMatchObject({ cumplePromedio: false, cumpleMinimo: true, cumple: false });
+  });
+  it('aborta si el plan «exacto» usa el índice HNSW (no entrega un recall engañoso)', async () => {
+    const cliente = {
+      query: async (sql: string) => {
+        if (/^EXPLAIN/.test(sql)) return { rows: [{ 'QUERY PLAN': [{ Plan: { 'Index Name': 'idx_biblio_hnsw' } }] }] };
+        if (sql.includes('FROM c WHERE rn')) return { rows: [{ id: 'x', materia: 'm' }] };
+        return { rows: [{}] };
+      },
+    };
+    await expect(medirRecall(cliente, [5000])).rejects.toThrow(/usa el índice HNSW/);
+  });
+});
+
+describe('decisión del tope: percentil, calentamiento, regla', () => {
+  const filas = (n: number): Fila[] => Array.from({ length: n }, (_, i) => ({ id: 'q' + String(i).padStart(2, '0'), materia: 'm', conteos: { antes: { general: 20, vigente: i } } }));
+  const rec = (r10: number[], r75: number[]): FilaRecall[] => r10.map((x, i) => ({ id: 'q' + i, materia: 'm', exactos: 20, recall: { despues_10000: x, despues_7500: r75[i] } }));
+  const bueno = { n: 160, mediana: 5, p95: 40, maximo: 700 };
+
+  it('umbral y constantes declarados: recall 0.95/0.80, mediana 150, p95 500; 2 de calentamiento, 20 válidas, 8 consultas, topes 10000 y 7500', () => {
+    expect(UMBRAL_DECISION).toEqual({ recallPromedio: 0.95, recallMinimo: 0.8, medianaMs: 150, p95Ms: 500 });
+    expect([CALENTAMIENTO, MUESTRAS_VALIDAS, CONSULTAS_DECISION, TOPES_DECISION]).toEqual([2, 20, 8, [10000, 7500]]);
+    expect(CONSULTAS_EXTRA_DECISION).toHaveLength(3);
+  });
+  it('percentil por rango más cercano', () => {
+    const v = Array.from({ length: 20 }, (_, i) => i + 1);
+    expect(percentil(v, 0.95)).toBe(19);
+    expect(percentil(v, 1)).toBe(20);
+    expect(percentil([5], 0.95)).toBe(5);
+    expect(percentil([], 0.95)).toBe(0);
+    expect(percentil([30, 10, 20], 0.5)).toBe(20);
+  });
+  it('elegirConsultasDecision: peores + extras sin repetir y, si se solapan, completa con las siguientes peores hasta el total', () => {
+    const f = filas(12);
+    const e = elegirConsultasDecision(f, ['q01', 'q09', 'q03'], 5, 8);
+    expect(e.map((x) => x.id)).toEqual(['q00', 'q01', 'q02', 'q03', 'q04', 'q09', 'q05', 'q06']);
+    expect(elegirConsultasDecision(f, ['nope'], 5, 5).map((x) => x.id)).toEqual(['q00', 'q01', 'q02', 'q03', 'q04']);
+  });
+  it('planDecision: (2 + 20) ejecuciones por consulta y configuración; exactamente 2 de calentamiento en cada celda; reproducible', () => {
+    const cs = filas(3);
+    const a = planDecision(cs, ['despues_10000', 'despues_7500'], 2, 20, mulberry32(7));
+    expect(a).toHaveLength(3 * 2 * 22);
+    expect(a.map((x) => x.orden)).toEqual(Array.from({ length: 132 }, (_, i) => i + 1));
+    for (const c of cs) for (const k of ['despues_10000', 'despues_7500']) {
+      const celda = a.filter((x) => x.fila.id === c.id && x.clave === k);
+      expect(celda).toHaveLength(22);
+      expect(celda.filter((x) => x.descartada)).toHaveLength(2);
+      expect(celda.slice(0, 2).every((x) => x.descartada)).toBe(true);
+    }
+    expect(planDecision(cs, ['despues_10000', 'despues_7500'], 2, 20, mulberry32(7)).map((x) => x.fila.id + x.clave)).toEqual(a.map((x) => x.fila.id + x.clave));
+  });
+  it('resumirDecision: mediana, p95 y máximo por consulta y global', () => {
+    const cs = filas(2);
+    const m = (id: string, ms: number): Muestra => ({ clave: 'despues_10000', id, materia: 'm', ms, planMs: 0, filas: 20, nodoSuperior: 'Sort', orden: 1 });
+    const s = resumirDecision([...Array.from({ length: 20 }, (_, i) => m('q00', i + 1)), m('q01', 100)], ['despues_10000'], cs);
+    expect(s.porConsulta[0]).toMatchObject({ id: 'q00', n: 20, mediana: 10.5, p95: 19, maximo: 20 });
+    expect(s.porConsulta[1]).toMatchObject({ id: 'q01', n: 1, mediana: 100, p95: 100, maximo: 100 });
+    expect(s.global[0]).toMatchObject({ n: 21, maximo: 100 });
+  });
+  it('evaluarTope exige recall promedio, recall mínimo, mediana y p95 (el máximo NO decide)', () => {
+    const ok = Array.from({ length: 10 }, () => 1);
+    expect(evaluarTope(rec(ok, ok), 'despues_10000', bueno).cumple).toBe(true);
+    const bajo = [...ok.slice(1), 0.75];
+    expect(evaluarTope(rec(bajo, ok), 'despues_10000', bueno)).toMatchObject({ cumpleRecallPromedio: true, cumpleRecallMinimo: false, cumple: false });
+    expect(evaluarTope(rec(ok, ok), 'despues_10000', { ...bueno, p95: 501 })).toMatchObject({ cumpleP95: false, cumple: false });
+    expect(evaluarTope(rec(ok, ok), 'despues_10000', { ...bueno, mediana: 151 })).toMatchObject({ cumpleMediana: false, cumple: false });
+    expect(evaluarTope(rec(ok, ok), 'despues_10000', { ...bueno, n: 0 }).cumple).toBe(false);
+  });
+  it('decidirTope: 10000 si cumple; si no y 7500 cumple, 7500; si ninguno, null', () => {
+    const ok = Array.from({ length: 10 }, () => 1);
+    const mala = [...ok.slice(1), 0.5];
+    const lento = { ...bueno, p95: 900 };
+    const v = (r10: number[], r75: number[], g10 = bueno, g75 = bueno) => [evaluarTope(rec(r10, r75), 'despues_10000', g10), evaluarTope(rec(r10, r75), 'despues_7500', g75)];
+    expect(decidirTope(v(ok, ok))).toBe(10000);
+    expect(decidirTope(v(ok, ok, lento))).toBe(7500);
+    expect(decidirTope(v(mala, ok))).toBe(7500);
+    expect(decidirTope(v(ok, ok, lento, lento))).toBeNull();
+    expect(decidirTope(v(mala, mala))).toBeNull();
+  });
+  it('fechaHonduras usa UTC−6: las 02:00 UTC del 5-dic siguen siendo el 4-dic', () => {
+    expect(fechaHonduras(new Date('2026-12-05T02:00:00Z'))).toBe('2026-12-04');
+    expect(fechaHonduras(new Date('2026-12-05T06:00:00Z'))).toBe('2026-12-05');
+  });
+});
+
 describe('medir contra PGlite (solo lectura, ROLLBACK siempre)', () => {
   let db: PGlite;
   const enviadas: string[] = [];
@@ -271,6 +382,19 @@ describe('medir contra PGlite (solo lectura, ROLLBACK siempre)', () => {
     expect(enviadas.length).toBe(antes);
   });
 
+  it('medirRecall: sin índice HNSW en PGlite el aproximado coincide con el exacto (recall 1) y el informe declara CUMPLE', async () => {
+    const rr = await medirRecall(cliente, [10000, 5000]);
+    expect(rr.claves).toEqual(['antes', 'despues_10000', 'despues_5000']);
+    expect(rr.filas).toHaveLength(12);
+    for (const fila of rr.filas) { expect(fila.exactos).toBe(12); for (const k of rr.claves) expect(fila.recall[k]).toBe(1); }
+    const md = informeRecall(rr, { destino: 'local', ref: 'pglite', fecha: '2026-12-04', sha: 'abc1234' });
+    expect(md).toMatch(/# Recall@20 M-HNSW · 2026-12-04/);
+    expect(md).toContain('| despues_5000 | 1 ✔ | 1 ✔ | 0 |');
+    expect(md).toContain('Con `hnsw.max_scan_tuples = 5000`: SE CUMPLE');
+    expect(md).toContain('| referencia |');
+    expect(md).not.toContain('postgres://');
+  });
+
   it('las muestras de latencia son EXPLAIN ANALYZE, todas dentro de transacciones READ ONLY', () => {
     const explain = enviadas.filter((s) => /^EXPLAIN \(ANALYZE, FORMAT JSON\)/.test(s));
     expect(explain).toHaveLength(75);
@@ -281,6 +405,28 @@ describe('medir contra PGlite (solo lectura, ROLLBACK siempre)', () => {
     const aperturas = enviadas.filter((s) => s === 'BEGIN TRANSACTION READ ONLY').length;
     expect(aperturas).toBe(enviadas.filter((s) => s === 'ROLLBACK').length);
     expect(enviadas.filter((s) => /^COMMIT/i.test(s))).toEqual([]);
-    for (const s of enviadas) expect(s).toMatch(/^(BEGIN TRANSACTION READ ONLY|ROLLBACK|SET LOCAL (statement_timeout|hnsw\.)|SELECT|WITH|EXPLAIN \(ANALYZE, FORMAT JSON\))/);
+    for (const s of enviadas) expect(s).toMatch(/^(BEGIN TRANSACTION READ ONLY|ROLLBACK|SET LOCAL (statement_timeout|hnsw\.|enable_(indexscan|indexonlyscan|bitmapscan) = off)|SELECT|WITH|EXPLAIN \((ANALYZE, )?FORMAT JSON\))/);
   });
+
+  it('medirDecision: una corrida, calentamiento descartado, regla aplicada, solo lectura y sin tocar la tabla', async () => {
+    const antes = enviadas.length;
+    const rd = await medirDecision(cliente, [10000, 7500], { calentamiento: 2, validas: 5, total: 4, extras: [], semilla: 3 });
+    expect(rd.consultas).toHaveLength(4);
+    expect(rd.descartadas).toBe(4 * 2 * 2);
+    expect(rd.muestras).toHaveLength(4 * 2 * 5);
+    expect(rd.latencia.global.map((g) => g.n)).toEqual([20, 20]);
+    for (const f of rd.recall) { expect(f.recall.despues_10000).toBe(1); expect(f.recall.despues_7500).toBe(1); }
+    expect(rd.decision).toBe(10000);
+    const md = informeDecision(rd, { destino: 'local', ref: 'pglite', fecha: '2026-12-04', sha: 'abc1234' });
+    expect(md).toContain('# Decisión del tope hnsw.max_scan_tuples · 2026-12-04');
+    expect(md).toContain('## Criterio declarado antes de medir');
+    expect(md).toContain('el tope se queda en 10000');
+    expect(md).toContain('| 7500 | 1 ✔ | 1 ✔ |');
+    expect(md).not.toContain('postgres://');
+    const nuevas = enviadas.slice(antes);
+    expect(nuevas.filter((s) => s === 'BEGIN TRANSACTION READ ONLY').length).toBe(nuevas.filter((s) => s === 'ROLLBACK').length);
+    expect(nuevas.filter((s) => /^(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|COMMIT)/i.test(s))).toEqual([]);
+    expect((await db.query<{ h: string }>('select md5(string_agg(t::text, $$|$$ order by id)) h from public.biblioteca_vectores t')).rows[0].h).toBe(huella);
+  });
+
 });
