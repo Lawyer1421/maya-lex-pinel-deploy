@@ -1,0 +1,3 @@
+Re-medici├│n M-HNSW ÔåÆ prod (thgrhueckkjdutjvcufp); topes 10000, 5000; muestras 5; peores 5; informe C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v2\MEDICION_RPC_despues.md
+Listo (rpc): 30 consultas; v2 p95 752.6 ms, v3 p95 109.6 ms; informe en C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v2\MEDICION_RPC_despues.md
+ROLLBACK_INDICADO: (c) p95 de v2 = 752.6 ms > 500 ms
