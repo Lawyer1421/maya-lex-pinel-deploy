@@ -8,7 +8,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
-  validarDestino, medir, informe, medirDecision, informeDecision, percentil, elegirConsultasDecision, planDecision, evaluarTope, decidirTope, resumirDecision, fechaHonduras, UMBRAL_DECISION, TOPES_DECISION, CALENTAMIENTO, MUESTRAS_VALIDAS, CONSULTAS_DECISION, CONSULTAS_EXTRA_DECISION, medirRecall, informeRecall, recallDe, resumirRecall, evaluarRecall, SQL_EXACTA, AJUSTES_EXACTA, UMBRAL_RECALL, resumir, configuraciones, REFS, SQL_ANTES, SQL_DESPUES, SQL_RPC, SQL_BATERIA, SQL_ESTADO, POOLS,
+  validarDestino, medir, informe, medirRpc, informeRpc, evaluarPosaplicacion, SQL_RPC3, UMBRAL_POSAPLICACION, type ConteoRpc, medirDecision, informeDecision, percentil, elegirConsultasDecision, planDecision, evaluarTope, decidirTope, resumirDecision, fechaHonduras, UMBRAL_DECISION, TOPES_DECISION, CALENTAMIENTO, MUESTRAS_VALIDAS, CONSULTAS_DECISION, CONSULTAS_EXTRA_DECISION, medirRecall, informeRecall, recallDe, resumirRecall, evaluarRecall, SQL_EXACTA, AJUSTES_EXACTA, UMBRAL_RECALL, resumir, configuraciones, REFS, SQL_ANTES, SQL_DESPUES, SQL_RPC, SQL_BATERIA, SQL_ESTADO, POOLS,
   mulberry32, barajar, mediana, peoresConsultas, planMuestras, resumirLatencias, evaluar, validarOpciones,
   UMBRALES, MUESTRAS_MINIMAS, PEORES_POR_OMISION, TOPES_POR_OMISION, TOPE_MIGRACION,
   type Fila, type Muestra, type LatenciaGlobal, type FilaRecall,
@@ -298,6 +298,35 @@ describe('decisión del tope: percentil, calentamiento, regla', () => {
   });
 });
 
+describe('posaplicación: criterio de rollback del CLO', () => {
+  const c = (id: string, v2: [number, number], v3: [number, number]): ConteoRpc => ({ id, materia: 'm', conteos: { v2: { general: v2[0], vigente: v2[1] }, v3: { general: v3[0], vigente: v3[1] } } });
+  const base = { conteos: [c('a', [20, 5], [20, 5]), c('b', [18, 0], [18, 0])] };
+  const g = (p2: number, p3: number) => [{ funcion: 'v2' as const, n: 10, mediana: 5, p95: p2, maximo: p2 }, { funcion: 'v3' as const, n: 10, mediana: 5, p95: p3, maximo: p3 }];
+  it('umbral p95 500 ms', () => { expect(UMBRAL_POSAPLICACION.p95Ms).toBe(500); });
+  it('sin regresión y p95 ≤ 500: no hay rollback', () => {
+    const v = evaluarPosaplicacion({ conteos: [c('a', [20, 20], [20, 20]), c('b', [20, 20], [20, 20])], global: g(40, 500) }, base);
+    expect(v).toMatchObject({ rollback: false, motivos: [], regresiones: [] });
+  });
+  it('(b) una consulta con menos resultados que antes (cualquier función y pool) indica rollback', () => {
+    const v = evaluarPosaplicacion({ conteos: [c('a', [20, 20], [20, 4]), c('b', [20, 20], [20, 20])], global: g(10, 10) }, base);
+    expect(v.rollback).toBe(true);
+    expect(v.regresiones).toEqual(['a v3 vigente: 5 → 4']);
+    expect(v.motivos[0].startsWith('(b)')).toBe(true);
+  });
+  it('(b) consulta ausente después también cuenta como regresión', () => {
+    expect(evaluarPosaplicacion({ conteos: [c('a', [20, 20], [20, 20])], global: g(1, 1) }, base).rollback).toBe(true);
+  });
+  it('(c) p95 > 500 ms de cualquiera de las dos funciones indica rollback; 500 exacto no', () => {
+    const ok = [c('a', [20, 20], [20, 20]), c('b', [20, 20], [20, 20])];
+    expect(evaluarPosaplicacion({ conteos: ok, global: g(500.1, 1) }, base)).toMatchObject({ rollback: true });
+    expect(evaluarPosaplicacion({ conteos: ok, global: g(1, 501) }, base).motivos[0].startsWith('(c) p95 de v3')).toBe(true);
+    expect(evaluarPosaplicacion({ conteos: ok, global: g(500, 500) }, base).rollback).toBe(false);
+  });
+  it('sin línea base solo evalúa el p95', () => {
+    expect(evaluarPosaplicacion({ conteos: [c('a', [0, 0], [0, 0])], global: g(1, 1) }).rollback).toBe(false);
+  });
+});
+
 describe('medir contra PGlite (solo lectura, ROLLBACK siempre)', () => {
   let db: PGlite;
   const enviadas: string[] = [];
@@ -426,6 +455,30 @@ describe('medir contra PGlite (solo lectura, ROLLBACK siempre)', () => {
     const nuevas = enviadas.slice(antes);
     expect(nuevas.filter((s) => s === 'BEGIN TRANSACTION READ ONLY').length).toBe(nuevas.filter((s) => s === 'ROLLBACK').length);
     expect(nuevas.filter((s) => /^(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|COMMIT)/i.test(s))).toEqual([]);
+    expect((await db.query<{ h: string }>('select md5(string_agg(t::text, $$|$$ order by id)) h from public.biblioteca_vectores t')).rows[0].h).toBe(huella);
+  });
+
+
+  it('medirRpc: llama v2 y v3 tal como están, sin SET LOCAL de prueba, solo lectura y sin tocar la tabla', async () => {
+    await db.exec("do $$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $$");
+    await db.exec('create or replace function public.buscar_biblioteca_v3(q vector, c text, m text, l integer, v boolean, j text) returns table(id text, similarity double precision) language sql stable as $$ select r.id, r.similarity from public.buscar_biblioteca_v2(q, c, m, l, v) r $$');
+    const antes = enviadas.length;
+    const rm = await medirRpc(cliente, { calentamiento: 2, validas: 5, semilla: 5 });
+    expect(rm.conteos).toHaveLength(12);
+    for (const f of rm.conteos) { expect(f.conteos.v2).toEqual({ general: 20, vigente: 12 }); expect(f.conteos.v3).toEqual({ general: 20, vigente: 12 }); }
+    expect(rm.descartadas).toBe(12 * 2 * 2);
+    expect(rm.muestras).toBe(12 * 2 * 5);
+    expect(rm.global.map((x) => x.n)).toEqual([60, 60]);
+    expect(['true', 'false']).toContain(String(rm.estado.anon_v3));
+    const nuevas = enviadas.slice(antes);
+    expect(nuevas.filter((s) => /^SET LOCAL (hnsw|enable_)/.test(s))).toEqual([]);
+    expect(nuevas.some((s) => s.includes('buscar_biblioteca_v3'))).toBe(true);
+    expect(nuevas.filter((s) => s === 'BEGIN TRANSACTION READ ONLY').length).toBe(nuevas.filter((s) => s === 'ROLLBACK').length);
+    expect(nuevas.filter((s) => /^(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|COMMIT|REVOKE|GRANT)/i.test(s))).toEqual([]);
+    const md = informeRpc(rm, { destino: 'local', ref: 'pglite', fecha: '2026-12-04', sha: 'abc1234', etiqueta: 'despues' }, evaluarPosaplicacion(rm, { conteos: rm.conteos }));
+    expect(md).toContain('Ninguna condición de rollback se cumple');
+    expect(md).toContain('sin `SET LOCAL` de prueba');
+    expect(SQL_RPC3).toContain("'HN'");
     expect((await db.query<{ h: string }>('select md5(string_agg(t::text, $$|$$ order by id)) h from public.biblioteca_vectores t')).rows[0].h).toBe(huella);
   });
 

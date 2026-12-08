@@ -27,12 +27,14 @@
  *   npx tsx scripts/retrieval/remedir-m-hnsw.ts --destino local|staging|prod --ref <ref> [--autorizacion <texto>]
  *        [--topes 10000,5000] [--muestras 5] [--peores 5] [--semilla-orden <entero>]
  *        [--salida docs/retrieval/REMEDICION_M_HNSW_<fecha>.md] [--json <ruta>] [--simular]
+ *   npx tsx scripts/retrieval/remedir-m-hnsw.ts --rpc --etiqueta antes|despues [--comparar <base.json>] --json <ruta> --destino … --ref … --autorizacion …
+ *        (v2 y v3 TAL COMO ESTÁN DESPLEGADAS, sin SET LOCAL de prueba: resultados en los dos pools y latencia; con --comparar evalúa el criterio de rollback y sale con código 3)
  *   npx tsx scripts/retrieval/remedir-m-hnsw.ts --decision --destino … --ref … --autorizacion … [--salida docs/retrieval/DECISION_TOPE_M_HNSW_<fecha>.md]
  *        (una sola corrida: recall@20 + latencia con calentamiento, mediana/p95/máximo; topes 10000 y 7500; veredicto y regla del CLO)
  *   npx tsx scripts/retrieval/remedir-m-hnsw.ts --recall --destino … --ref … --autorizacion … --topes 10000,5000 [--salida docs/retrieval/RECALL_M_HNSW_<fecha>.md]
  *        (recall@20 del pool vigente contra la búsqueda exacta, enable_indexscan = off; mismo régimen de solo lectura y autorización)
  */
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 export const REFS = { staging: 'aicakncgtuiiuomflkqj', prod: 'thgrhueckkjdutjvcufp' } as const;
@@ -418,6 +420,128 @@ export function informeRecall(r: Awaited<ReturnType<typeof medirRecall>>, meta: 
   return l.join('\n') + '\n';
 }
 
+// ───────────────────────────── posaplicación (--rpc): las funciones tal como están desplegadas ─────────────────────────────
+
+/** v3 tal cual la llama la aplicación con jurisdicción HN; sin SET LOCAL de prueba. */
+export const SQL_RPC3 = `
+  SELECT r.id, r.similarity
+  FROM public.buscar_biblioteca_v3(${QV}, '${COLECCION}', NULL, $2::int, $3::boolean, 'HN') r`;
+export const SQL_ANON_V3 = `SELECT has_function_privilege('anon', 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text)', 'EXECUTE') AS anon_v3`;
+/** Criterio de rollback del CLO (4-dic-2026): funciones con error, alguna consulta con menos resultados que antes, o p95 > 500 ms. */
+export const UMBRAL_POSAPLICACION = { p95Ms: 500 } as const;
+export const FUNCIONES_RPC = [
+  { clave: 'v2', sql: SQL_RPC },
+  { clave: 'v3', sql: SQL_RPC3 },
+] as const;
+type ClaveRpc = 'v2' | 'v3';
+
+export interface ConteoRpc { id: string; materia: string; conteos: Record<ClaveRpc, { general: number; vigente: number }> }
+export interface LatenciaRpc { funcion: ClaveRpc; id: string; materia: string; n: number; mediana: number; p95: number; maximo: number }
+export interface GlobalRpc { funcion: ClaveRpc; n: number; mediana: number; p95: number; maximo: number }
+
+export interface VeredictoRpc { rollback: boolean; motivos: string[]; regresiones: string[]; p95: Record<ClaveRpc, number> }
+
+/**
+ * Criterio de rollback: (b) alguna consulta devuelve menos resultados que en la línea base (cualquier función y pool) y (c) el p95 global de
+ * alguna función supera UMBRAL_POSAPLICACION.p95Ms. El caso (a), función con error, lo cubre la excepción de `medirRpc` (el proceso sale con
+ * un código distinto de 0 y de 3).
+ */
+export function evaluarPosaplicacion(despues: { conteos: ConteoRpc[]; global: GlobalRpc[] }, base?: { conteos: ConteoRpc[] }): VeredictoRpc {
+  const regresiones: string[] = [];
+  if (base) {
+    for (const b of base.conteos) {
+      const d = despues.conteos.find((x) => x.id === b.id);
+      if (!d) { regresiones.push(`${b.id}: ausente después`); continue; }
+      for (const f of ['v2', 'v3'] as const) for (const pool of ['general', 'vigente'] as const) {
+        if (d.conteos[f][pool] < b.conteos[f][pool]) regresiones.push(`${b.id} ${f} ${pool}: ${b.conteos[f][pool]} → ${d.conteos[f][pool]}`);
+      }
+    }
+  }
+  const p95 = { v2: despues.global.find((g) => g.funcion === 'v2')?.p95 ?? 0, v3: despues.global.find((g) => g.funcion === 'v3')?.p95 ?? 0 };
+  const motivos: string[] = [];
+  if (regresiones.length) motivos.push(`(b) ${regresiones.length} consulta(s) devuelven menos resultados que antes`);
+  for (const f of ['v2', 'v3'] as const) if (p95[f] > UMBRAL_POSAPLICACION.p95Ms) motivos.push(`(c) p95 de ${f} = ${p95[f]} ms > ${UMBRAL_POSAPLICACION.p95Ms} ms`);
+  return { rollback: motivos.length > 0, motivos, regresiones, p95 };
+}
+
+export interface OpcionesRpc { calentamiento?: number; validas?: number; semilla?: number; rng?: Rng }
+
+/** Solo lectura, READ ONLY … ROLLBACK: cuenta resultados de v2 y v3 en los dos pools y mide su latencia en las 30 consultas, sin SET LOCAL. */
+export async function medirRpc(c: Cliente, opc: OpcionesRpc = {}) {
+  const calentamiento = opc.calentamiento ?? CALENTAMIENTO;
+  const validas = opc.validas ?? MUESTRAS_MINIMAS;
+  if (!Number.isInteger(calentamiento) || calentamiento < 0) throw new Error('--calentamiento debe ser un entero ≥ 0');
+  if (!Number.isInteger(validas) || validas < MUESTRAS_MINIMAS) throw new Error(`--validas debe ser un entero ≥ ${MUESTRAS_MINIMAS}`);
+  const semilla = opc.semilla ?? (Date.now() >>> 0);
+  const rng = opc.rng ?? mulberry32(semilla);
+  const estado = await enLectura(c, [], async () => ({ ...(await c.query(SQL_ESTADO)).rows[0], ...(await c.query(SQL_ANON_V3)).rows[0] }));
+  const bateria = await enLectura(c, [], async () => (await c.query(SQL_BATERIA)).rows as Array<{ id: string; materia: string }>);
+  const conteos: ConteoRpc[] = [];
+  for (const b of bateria) {
+    const fila: ConteoRpc = { id: b.id, materia: b.materia, conteos: { v2: { general: 0, vigente: 0 }, v3: { general: 0, vigente: 0 } } };
+    for (const f of FUNCIONES_RPC) for (const pool of POOLS) {
+      const r = await enLectura(c, [], async () => (await c.query(f.sql, [b.id, pool.limite, pool.vigente])).rows);
+      fila.conteos[f.clave][pool.nombre] = r.length;
+    }
+    conteos.push(fila);
+  }
+  const vigente = POOLS.find((p) => p.nombre === 'vigente')!;
+  const todas: Array<{ funcion: ClaveRpc; sql: string; id: string }> = [];
+  for (const b of bateria) for (const f of FUNCIONES_RPC) for (let i = 0; i < calentamiento + validas; i++) todas.push({ funcion: f.clave, sql: f.sql, id: b.id });
+  const vistas = new Map<string, number>();
+  const muestras: Array<{ funcion: ClaveRpc; id: string; ms: number; orden: number }> = [];
+  let descartadas = 0;
+  let orden = 0;
+  for (const t of barajar(todas, rng)) {
+    orden++;
+    const k = `${t.funcion}|${t.id}`;
+    const n = (vistas.get(k) ?? 0) + 1;
+    vistas.set(k, n);
+    const fila = await enLectura(c, [], async () => (await c.query(`EXPLAIN (ANALYZE, FORMAT JSON) ${t.sql}`, [t.id, vigente.limite, vigente.vigente])).rows[0]);
+    if (n <= calentamiento) { descartadas++; continue; }
+    const j = (Object.values(fila)[0] as Array<{ 'Execution Time': number }>)[0];
+    muestras.push({ funcion: t.funcion, id: t.id, ms: Math.round(j['Execution Time'] * 10) / 10, orden });
+  }
+  const porConsulta: LatenciaRpc[] = FUNCIONES_RPC.flatMap((f) => bateria.map((b) => ({ funcion: f.clave as ClaveRpc, id: b.id, materia: b.materia, ...estadistica(muestras.filter((m) => m.funcion === f.clave && m.id === b.id).map((m) => m.ms)) })));
+  const global: GlobalRpc[] = FUNCIONES_RPC.map((f) => ({ funcion: f.clave as ClaveRpc, ...estadistica(muestras.filter((m) => m.funcion === f.clave).map((m) => m.ms)) }));
+  return { estado, conteos, calentamiento, validas, descartadas, semilla, muestras: muestras.length, porConsulta, global };
+}
+
+export function informeRpc(
+  r: Awaited<ReturnType<typeof medirRpc>>,
+  meta: { destino: string; ref: string; autorizacion?: string; fecha: string; sha?: string; etiqueta: string },
+  veredicto?: VeredictoRpc,
+): string {
+  const l: string[] = [];
+  l.push(`# Medición de las funciones desplegadas (${meta.etiqueta}) · ${meta.fecha}`, '');
+  l.push(`**Destino:** ${meta.destino} (\`${meta.ref}\`) · **Autorización:** ${meta.autorizacion?.trim() || '— (local)'}`);
+  l.push(`**SHA del script (cabeza del repositorio al ejecutar):** \`${meta.sha ?? 'no disponible'}\``);
+  l.push(`**Método:** \`--rpc\`. Llama \`buscar_biblioteca_v2\` y \`buscar_biblioteca_v3\` (jurisdicción HN) tal como están desplegadas, sin \`SET LOCAL\` de prueba, en las ${r.conteos.length} consultas de la batería (misma selección de siempre), pools general (…, 25, false) y vigente (…, 20, true). Latencia: \`Execution Time\` de EXPLAIN (ANALYZE) del pool vigente, ${r.calentamiento} ejecuciones de calentamiento descartadas y ${r.validas} válidas por función y consulta, en orden aleatorio (semilla \`${r.semilla}\`). Todo en \`BEGIN TRANSACTION READ ONLY … ROLLBACK\`. No se escribió nada en la base.`, '');
+  l.push('## Estado de la base', '', '| Campo | Valor |', '|---|---|');
+  for (const [k, v] of Object.entries(r.estado)) l.push(`| ${k} | ${v ?? '—'} |`);
+  l.push('', '## Resumen de resultados devueltos', '', '| Función | Pool | Promedio | Consultas con 20 | Con menos de 20 | Con 0 |', '|---|---|---:|---:|---:|---:|');
+  for (const f of ['v2', 'v3'] as const) for (const pool of POOLS) {
+    const v = r.conteos.map((x) => x.conteos[f][pool.nombre]);
+    l.push(`| ${f} | ${pool.nombre} (límite ${pool.limite}) | ${resumir(v).promedio} | ${v.filter((x) => x >= 20).length}/${v.length} | ${v.filter((x) => x < 20).length} | ${v.filter((x) => x === 0).length} |`);
+  }
+  l.push('', '## Latencia global (Execution Time, pool vigente)', '', '| Función | Muestras | Mediana | p95 | Máximo |', '|---|---:|---:|---:|---:|');
+  for (const g of r.global) l.push(`| ${g.funcion} | ${g.n} | ${g.mediana} ms | ${g.p95} ms | ${g.maximo} ms |`);
+  if (veredicto) {
+    l.push('', '## Criterio de rollback (CLO, 4-dic-2026)', '');
+    l.push('Rollback solo si: (a) las funciones dan error, (b) alguna consulta devuelve menos resultados que antes, o (c) el p95 supera 500 ms.');
+    l.push(veredicto.rollback ? `**SE CUMPLE al menos una condición de rollback:** ${veredicto.motivos.join('; ')}.` : '**Ninguna condición de rollback se cumple** (sin error, sin regresión de resultados y p95 ≤ 500 ms).');
+    if (veredicto.regresiones.length) l.push('', ...veredicto.regresiones.map((x) => `- ${x}`));
+  }
+  l.push('', '## Por consulta (resultados general/vigente; latencia: mediana / p95 / máximo)', '');
+  l.push('| Materia | id | v2 | v3 | v2 ms | v3 ms |', '|---|---|---:|---:|---|---|');
+  for (const c of r.conteos) {
+    const a = r.porConsulta.find((x) => x.funcion === 'v2' && x.id === c.id)!;
+    const b = r.porConsulta.find((x) => x.funcion === 'v3' && x.id === c.id)!;
+    l.push(`| ${c.materia} | \`${c.id}\` | ${c.conteos.v2.general}/${c.conteos.v2.vigente} | ${c.conteos.v3.general}/${c.conteos.v3.vigente} | ${a.mediana} / ${a.p95} / ${a.maximo} | ${b.mediana} / ${b.p95} / ${b.maximo} |`);
+  }
+  return l.join('\n') + '\n';
+}
+
 // ───────────────────────────── decisión del tope (--decision): recall + latencia con calentamiento, p95 ─────────────────────────────
 
 /**
@@ -657,6 +781,7 @@ async function main(): Promise<void> {
   const errores = validarDestino({ destino, ref, url, autorizacion });
   if (errores.length) throw new Error(errores.join('; '));
   const decision = process.argv.includes('--decision');
+  const rpc = process.argv.includes('--rpc');
   const topes = (arg('topes') ?? (decision ? TOPES_DECISION : TOPES_POR_OMISION).join(',')).split(',').map((t) => Number(t.trim()));
   if (topes.some((t) => !Number.isInteger(t) || t < 1)) throw new Error('--topes: enteros positivos separados por comas');
   const numero = (v: string | undefined) => (v === undefined ? undefined : Number(v));
@@ -668,7 +793,7 @@ async function main(): Promise<void> {
   if (erroresOpc.length) throw new Error(erroresOpc.join('; '));
   const fecha = fechaHonduras();
   const recall = process.argv.includes('--recall');
-  const salida = arg('salida') ?? (decision ? `docs/retrieval/DECISION_TOPE_M_HNSW_${fecha}.md` : recall ? `docs/retrieval/RECALL_M_HNSW_${fecha}.md` : `docs/retrieval/REMEDICION_M_HNSW_${fecha}.md`);
+  const salida = arg('salida') ?? (rpc ? `docs/retrieval/MEDICION_RPC_M_HNSW_${arg('etiqueta') ?? 'despues'}_${fecha}.md` : decision ? `docs/retrieval/DECISION_TOPE_M_HNSW_${fecha}.md` : recall ? `docs/retrieval/RECALL_M_HNSW_${fecha}.md` : `docs/retrieval/REMEDICION_M_HNSW_${fecha}.md`);
   console.log(`Re-medición M-HNSW → ${destino} (${ref}); topes ${topes.join(', ')}; muestras ${muestras ?? MUESTRAS_MINIMAS}; peores ${peores ?? PEORES_POR_OMISION}; informe ${salida}`);
   if (process.argv.includes('--simular')) { console.log('--simular: no se conecta.'); return; }
 
@@ -681,6 +806,18 @@ async function main(): Promise<void> {
   });
   await client.connect();
   try {
+    if (rpc) {
+      const rm = await medirRpc(client, { calentamiento: numero(arg('calentamiento')), validas: numero(arg('validas')), semilla });
+      const basePath = arg('comparar');
+      const base = basePath ? (JSON.parse(readFileSync(basePath, 'utf8')) as { conteos: ConteoRpc[] }) : undefined;
+      const veredicto = evaluarPosaplicacion(rm, base);
+      writeFileSync(salida, informeRpc(rm, { destino: destino!, ref: ref!, autorizacion, fecha, sha: shaCabeza(), etiqueta: arg('etiqueta') ?? 'despues' }, basePath ? veredicto : undefined));
+      const jm = arg('json');
+      if (jm) writeFileSync(jm, JSON.stringify(rm, null, 2));
+      console.log(`Listo (rpc): ${rm.conteos.length} consultas; v2 p95 ${veredicto.p95.v2} ms, v3 p95 ${veredicto.p95.v3} ms; informe en ${salida}`);
+      if (basePath) { console.log(veredicto.rollback ? `ROLLBACK_INDICADO: ${veredicto.motivos.join('; ')}` : 'SIN_CONDICION_DE_ROLLBACK'); if (veredicto.rollback) process.exitCode = 3; }
+      return;
+    }
     if (decision) {
       const rd = await medirDecision(client, topes, { semilla });
       writeFileSync(salida, informeDecision(rd, { destino: destino!, ref: ref!, autorizacion, fecha, sha: shaCabeza() }));
