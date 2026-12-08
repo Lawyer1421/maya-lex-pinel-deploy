@@ -1,6 +1,6 @@
 /**
- * Contrato de buscar_biblioteca_v2 / v3 tras la corrección M-HNSW (supabase/migrations/20261202000000_m_hnsw_iterative_scan.sql),
- * ejecutado contra PostgreSQL REAL (PGlite en memoria).
+ * Contrato de buscar_biblioteca_v3 tras la corrección M-HNSW (supabase/migrations/20261202000000_m_hnsw_iterative_scan.sql, C.3.1: acotada
+ * SOLO a v3) y garantía de que buscar_biblioteca_v2 queda intacta (cuerpo y proconfig), ejecutado contra PostgreSQL REAL (PGlite en memoria).
  *
  * PGlite no trae pgvector: como en tests/sql/buscar-biblioteca-v3.sql.test.ts se declara un `vector` mínimo (dominio sobre float8[] con
  * `<=>` = distancia coseno) y una fila falsa de pg_extension con la versión de pgvector, solo dentro de este PGlite efímero. Sin índice
@@ -112,12 +112,14 @@ async function huellaTabla(db: PGlite): Promise<string> {
 
 let db: PGlite;
 let huellaInicial: string;
+let md5V2Inicial: string;
 
 beforeAll(async () => {
   db = await nuevaBase();
   const antes = await md5s(db);
   expect(MD5.v2Original).toContain(antes.v2.md5);
   expect(MD5.v3Original).toContain(antes.v3.md5);
+  md5V2Inicial = antes.v2.md5;
   huellaInicial = await huellaTabla(db);
   await db.exec(MIGRACION);
 });
@@ -126,7 +128,7 @@ afterAll(async () => {
   await db.close();
 });
 
-describe.each(['v2', 'v3'] as const)('buscar_biblioteca_%s tras M-HNSW: contrato', (v) => {
+describe.each(['v3'] as const)('buscar_biblioteca_%s tras M-HNSW: contrato', (v) => {
   it('excluye revision_pendiente = true y otras colecciones aunque sean las más cercanas', async () => {
     const ids = (await rpc(db, v)).map((r) => r.id);
     expect(ids).not.toContain('pend-cerca');
@@ -197,12 +199,48 @@ describe('buscar_biblioteca_v3 tras M-HNSW: jurisdicción y permisos intactos', 
   });
 });
 
-describe('migración M-HNSW: huellas, falla cerrada, rollback', () => {
-  it('deja los md5 de prosrc documentados y los parámetros hnsw en proconfig', async () => {
+describe('buscar_biblioteca_v2 tras M-HNSW (C.3.1): intacta', () => {
+  it('conserva el cuerpo de main y no tiene proconfig ni parámetros hnsw', async () => {
     const m = await md5s(db);
-    expect(MD5.v2Nuevo).toContain(m.v2.md5);
+    expect(m.v2.md5).toBe(md5V2Inicial);
+    expect(MD5.v2Original).toContain(m.v2.md5);
+    expect(m.v2.proconfig).toBeNull();
+  });
+
+  it('sigue devolviendo resultados (la migración no la rompe)', async () => {
+    expect((await rpc(db, 'v2', { vigente: true })).map((r) => r.id).sort()).toEqual(['b', 'c', 'e', 'empate-1', 'empate-2']);
+  });
+
+  it('si v2 está en cualquier otro estado (variante desconocida, o ya con proconfig de la primera versión), la migración la deja EXACTAMENTE como estaba', async () => {
+    const otra = await nuevaBase();
+    await otra.exec(bloque(V2_ORIGINAL_ARCHIVO, 'buscar_biblioteca_v2').replace('LIMIT least(limite, 20);', 'LIMIT least(limite, 25);').replace('LANGUAGE sql', "LANGUAGE sql SET hnsw.iterative_scan = 'strict_order'"));
+    const antes = (await md5s(otra)).v2;
+    await otra.exec(MIGRACION);
+    const despues = (await md5s(otra)).v2;
+    expect(despues.md5).toBe(antes.md5);
+    expect(despues.proconfig).toEqual(antes.proconfig);
+    expect(despues.proconfig).toEqual(['hnsw.iterative_scan=strict_order']);
+    await otra.close();
+  });
+
+  it('GUARDA: una versión de la migración que tocara v2 abortaría en la postcondición y no dejaría nada aplicado', async () => {
+    const otra = await nuevaBase();
+    const v2Distinta = bloque(V2_ORIGINAL_ARCHIVO, 'buscar_biblioteca_v2').replace('LIMIT least(limite, 20);', 'LIMIT least(limite, 19);');
+    const tocaV2 = MIGRACION.replace('DO $post$', `${v2Distinta}\n\nDO $post$`);
+    expect(tocaV2).not.toBe(MIGRACION);
+    await expect(otra.exec(tocaV2)).rejects.toThrow(/buscar_biblioteca_v2 cambió/);
+    await otra.exec('ROLLBACK');
+    const m = await md5s(otra);
+    expect(MD5.v2Original).toContain(m.v2.md5);
+    expect(MD5.v3Original).toContain(m.v3.md5);
+    await otra.close();
+  });
+});
+
+describe('migración M-HNSW: huellas, falla cerrada, rollback', () => {
+  it('deja v3 con el md5 de prosrc documentado y con search_path + parámetros hnsw en proconfig', async () => {
+    const m = await md5s(db);
     expect(MD5.v3Nuevo).toContain(m.v3.md5);
-    expect(m.v2.proconfig).toEqual(['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']);
     expect(m.v3.proconfig).toEqual(['search_path=public, pg_temp', 'hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']);
   });
 
@@ -214,7 +252,9 @@ describe('migración M-HNSW: huellas, falla cerrada, rollback', () => {
 
   it('es idempotente', async () => {
     await db.exec(MIGRACION);
-    expect(MD5.v2Nuevo).toContain((await md5s(db)).v2.md5);
+    const m = await md5s(db);
+    expect(MD5.v3Nuevo).toContain(m.v3.md5);
+    expect(m.v2.md5).toBe(md5V2Inicial);
   });
 
   it('aborta sin cambiar nada con pgvector anterior a 0.8.0', async () => {
@@ -222,39 +262,58 @@ describe('migración M-HNSW: huellas, falla cerrada, rollback', () => {
     await expect(vieja.exec(MIGRACION)).rejects.toThrow(/requiere 0\.8\.0/);
     await vieja.exec('ROLLBACK'); // el RAISE deja abierta y abortada la transacción del archivo; nada llegó a COMMIT
     const m = await md5s(vieja);
-    expect(MD5.v2Original).toContain(m.v2.md5);
-    expect(m.v2.proconfig).toBeNull();
+    expect(MD5.v3Original).toContain(m.v3.md5);
+    expect(m.v3.proconfig).toEqual(['search_path=public, pg_temp']);
     await vieja.close();
   });
 
-  it('aborta si v2 está en una variante desconocida', async () => {
+  it('aborta si v3 está en una variante desconocida', async () => {
     const otra = await nuevaBase();
-    await otra.exec(bloque(V2_ORIGINAL_ARCHIVO, 'buscar_biblioteca_v2').replace('LIMIT least(limite, 20);', 'LIMIT least(limite, 25);'));
-    await expect(otra.exec(MIGRACION)).rejects.toThrow(/buscar_biblioteca_v2 en estado desconocido/);
+    await otra.exec(V3_ORIGINAL.replace('LIMIT least(limite, 20);', 'LIMIT least(limite, 25);'));
+    await expect(otra.exec(MIGRACION)).rejects.toThrow(/buscar_biblioteca_v3 en estado desconocido/);
     await otra.close();
   });
 
-  it('el rollback restituye exactamente los cuerpos de main, sin parámetros hnsw, y la migración se puede volver a aplicar', async () => {
+  it('el rollback restituye v3 exactamente al cuerpo de main, sin parámetros hnsw, deja v2 como estaba, y la migración se puede volver a aplicar', async () => {
     const r = await nuevaBase();
     await r.exec(MIGRACION);
     await r.exec(ROLLBACK);
     const m = await md5s(r);
-    expect(MD5.v2Original).toContain(m.v2.md5);
-    expect(MD5.v3Original).toContain(m.v3.md5);
+    expect(m.v2.md5).toBe(md5V2Inicial);
     expect(m.v2.proconfig).toBeNull();
+    expect(MD5.v3Original).toContain(m.v3.md5);
     expect(m.v3.proconfig).toEqual(['search_path=public, pg_temp']);
     await r.exec(MIGRACION);
     expect(MD5.v3Nuevo).toContain((await md5s(r)).v3.md5);
+    await r.close();
+  });
+
+  it('el rollback tampoco toca v2 aunque esté en otro estado', async () => {
+    const r = await nuevaBase();
+    await r.exec(bloque(V2_ORIGINAL_ARCHIVO, 'buscar_biblioteca_v2').replace('LANGUAGE sql', "LANGUAGE sql SET hnsw.iterative_scan = 'strict_order'"));
+    await r.exec(MIGRACION);
+    await r.exec(ROLLBACK);
+    expect((await md5s(r)).v2.proconfig).toEqual(['hnsw.iterative_scan=strict_order']);
+    expect(MD5.v3Original).toContain((await md5s(r)).v3.md5);
     await r.close();
   });
 });
 
 describe('migración M-HNSW: texto (guardas estáticas)', () => {
   const sql = sinComentarios(MIGRACION_REAL);
-  const v2 = bloque(MIGRACION_REAL, 'buscar_biblioteca_v2');
   const v3 = bloque(MIGRACION_REAL, 'buscar_biblioteca_v3');
 
-  it.each([['v2', v2], ['v3', v3]])('%s conserva filtros, tope y orden por distancia', (_n, f) => {
+  it('la migración y el rollback NO recrean ni alteran buscar_biblioteca_v2 (solo la leen para comprobar que no cambió)', () => {
+    for (const texto of [sql, sinComentarios(ROLLBACK)]) {
+      expect(texto).not.toMatch(/CREATE\s+(OR\s+REPLACE\s+)?FUNCTION\s+(public\.)?buscar_biblioteca_v2/i);
+      expect(texto).not.toMatch(/ALTER\s+FUNCTION/i);
+      expect(texto).not.toMatch(/(GRANT|REVOKE)[^;]*buscar_biblioteca_v2/i);
+    }
+    expect(sql.match(/CREATE OR REPLACE FUNCTION/g)).toHaveLength(1);
+    expect(sinComentarios(ROLLBACK).match(/CREATE OR REPLACE FUNCTION/g)).toHaveLength(1);
+  });
+
+  it.each([['v3', v3]])('%s conserva filtros, tope y orden por distancia', (_n, f) => {
     expect(f).toMatch(/AND b\.revision_pendiente = false/);
     expect(f).toMatch(/AND \(NOT solo_norma_vigente OR b\.es_norma_vigente = true\)/);
     expect(f).toMatch(/WHERE b\.coleccion = coleccion_filtro/);

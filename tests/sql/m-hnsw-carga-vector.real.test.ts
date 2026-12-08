@@ -20,12 +20,14 @@ import { join, resolve } from 'path';
 
 const leer = (r: string) => readFileSync(resolve(__dirname, '../..', r), 'utf8').replace(/\r\n/g, '\n');
 const MIGRACION = leer('supabase/migrations/20261202000000_m_hnsw_iterative_scan.sql');
+const ROLLBACK = leer('supabase/rollbacks/20261202000000_m_hnsw_iterative_scan_rollback.sql');
 const V2_ORIGINAL_ARCHIVO = leer('supabase/migrations/20260925055249_revision_pendiente_instrumentos.sql');
 const V3_ORIGINAL = leer('supabase/migrations/20261115000000_multi_jurisdiction_v3.sql');
 const PRECARGA = "PERFORM '[1,2,3]'::vector;";
 const sinComentarios = (s: string) => s.split('\n').filter((l) => !l.trim().startsWith('--')).join('\n');
 
-const MD5_NUEVO = { v2: 'd03fce83812c848e030f54525e938e59', v3: '014170b079719e734134dee986f7b28b' };
+const MD5_NUEVO = { v3: '014170b079719e734134dee986f7b28b' };
+const MD5_V2_ORIGINAL = 'ad99a36b16681b09dc5a4a9f054422d6'; // v2 de 20260925055249 (LF): la migración C.3.1 no la toca
 const ERROR_PERMISO = 'permission denied to set parameter "hnsw.iterative_scan"';
 
 function bloque(sql: string, nombre: string): string {
@@ -110,21 +112,39 @@ describe('carga de pgvector antes de SET hnsw.* (incidente del 8-dic-2026)', () 
     // La transacción de la migración queda abortada: v2 y v3 siguen intactas.
     await db.exec('rollback').catch(() => {});
     expect((await db.query<{ p: string[] | null }>("select proconfig p from pg_proc where proname = 'buscar_biblioteca_v2'")).rows[0].p).toBeNull();
+    expect((await db.query<{ p: string[] | null }>("select proconfig p from pg_proc where proname = 'buscar_biblioteca_v3'")).rows[0].p).toEqual(['search_path=public, pg_temp']);
     await db.close();
   }, 120_000);
 
   it('LA MIGRACIÓN CON LA PRECARGA se aplica en sesión nueva como no superusuario, con los md5 esperados y sin permisos nuevos', async () => {
     const db = await sesionNueva();
-    await db.exec(MIGRACION);
     const md5 = (n: string) => `select md5(prosrc) m, proconfig c from pg_proc where proname = '${n}'`;
-    const v2 = (await db.query<{ m: string; c: string[] }>(md5('buscar_biblioteca_v2'))).rows[0];
+    const v2Antes = (await db.query<{ m: string; c: string[] | null }>(md5('buscar_biblioteca_v2'))).rows[0];
+    expect(v2Antes.m).toBe(MD5_V2_ORIGINAL);
+    await db.exec(MIGRACION);
+    const v2 = (await db.query<{ m: string; c: string[] | null }>(md5('buscar_biblioteca_v2'))).rows[0];
     const v3 = (await db.query<{ m: string; c: string[] }>(md5('buscar_biblioteca_v3'))).rows[0];
-    expect(v2.m).toBe(MD5_NUEVO.v2);
+    // C.3.1: v3 queda configurada; v2 NO se toca (mismo cuerpo, sin proconfig).
     expect(v3.m).toBe(MD5_NUEVO.v3);
-    expect(v2.c).toEqual(['hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']);
     expect(v3.c).toEqual(['search_path=public, pg_temp', 'hnsw.iterative_scan=relaxed_order', 'hnsw.max_scan_tuples=10000']);
+    expect(v2.m).toBe(MD5_V2_ORIGINAL);
+    expect(v2.c).toBeNull();
     expect((await db.query<{ p: boolean }>("select has_function_privilege('anon', 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text)', 'EXECUTE') p")).rows[0].p).toBe(false);
     expect((await db.query<{ n: number }>('select count(*)::int n from pg_parameter_acl')).rows[0].n).toBe(0);
+    await db.close();
+  }, 120_000);
+
+  it('EL ROLLBACK, como no superusuario tras aplicar la migración: v3 vuelve a su cuerpo original sin hnsw.* y v2 sigue intacta', async () => {
+    const db = await sesionNueva();
+    await db.exec(MIGRACION);
+    await db.exec(ROLLBACK);
+    const fila = (n: string) => `select md5(prosrc) m, proconfig c from pg_proc where proname = '${n}'`;
+    const v3 = (await db.query<{ m: string; c: string[] }>(fila('buscar_biblioteca_v3'))).rows[0];
+    const v2 = (await db.query<{ m: string; c: string[] | null }>(fila('buscar_biblioteca_v2'))).rows[0];
+    expect(v3.m).toBe('4392a97aebc5ae90860a8ed2caa8124e');
+    expect(v3.c).toEqual(['search_path=public, pg_temp']);
+    expect(v2.m).toBe(MD5_V2_ORIGINAL);
+    expect(v2.c).toBeNull();
     await db.close();
   }, 120_000);
 

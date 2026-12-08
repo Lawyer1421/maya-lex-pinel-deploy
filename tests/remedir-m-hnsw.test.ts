@@ -84,7 +84,7 @@ describe('texto del script', () => {
     expect(TOPES_POR_OMISION).toEqual([10000, 5000]);
     expect(TOPE_MIGRACION).toBe(10000);
     const topes = [...MIGRACION.matchAll(/SET hnsw\.max_scan_tuples = '(\d+)'/g)].map((m) => Number(m[1]));
-    expect(topes).toEqual([TOPE_MIGRACION, TOPE_MIGRACION]);
+    expect(topes).toEqual([TOPE_MIGRACION]); // C.3.1: la migración configura solo buscar_biblioteca_v3
     expect(MIGRACION).toMatch(/'hnsw\.iterative_scan=relaxed_order', 'hnsw\.max_scan_tuples=10000'/);
     expect(MIGRACION).not.toMatch(/max_scan_tuples\s*=\s*'?20000/);
   });
