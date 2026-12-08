@@ -14,7 +14,13 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
 const leer = (r: string) => readFileSync(resolve(__dirname, '../..', r), 'utf8').replace(/\r\n/g, '\n');
-const MIGRACION = leer('supabase/migrations/20261202000000_m_hnsw_iterative_scan.sql');
+const MIGRACION_REAL = leer('supabase/migrations/20261202000000_m_hnsw_iterative_scan.sql');
+// La migración carga pgvector con `PERFORM '[1,2,3]'::vector` (incidente del 8-dic-2026, ver m-hnsw-carga-vector.real.test.ts). El `vector` de
+// juguete de este PGlite es un dominio sobre float8[] y no admite ese literal: aquí solo esa línea se cambia por `PERFORM 1;`; el resto del
+// archivo es el real. La precarga se prueba con pgvector real en m-hnsw-carga-vector.real.test.ts.
+const PRECARGA = "PERFORM '[1,2,3]'::vector;";
+if (!MIGRACION_REAL.includes(PRECARGA)) throw new Error('la migración ya no contiene la precarga de pgvector');
+const MIGRACION = MIGRACION_REAL.replace(PRECARGA, 'PERFORM 1;');
 const ROLLBACK = leer('supabase/rollbacks/20261202000000_m_hnsw_iterative_scan_rollback.sql');
 const V2_ORIGINAL_ARCHIVO = leer('supabase/migrations/20260925055249_revision_pendiente_instrumentos.sql');
 const V3_ORIGINAL = leer('supabase/migrations/20261115000000_multi_jurisdiction_v3.sql');
@@ -244,9 +250,9 @@ describe('migración M-HNSW: huellas, falla cerrada, rollback', () => {
 });
 
 describe('migración M-HNSW: texto (guardas estáticas)', () => {
-  const sql = sinComentarios(MIGRACION);
-  const v2 = bloque(MIGRACION, 'buscar_biblioteca_v2');
-  const v3 = bloque(MIGRACION, 'buscar_biblioteca_v3');
+  const sql = sinComentarios(MIGRACION_REAL);
+  const v2 = bloque(MIGRACION_REAL, 'buscar_biblioteca_v2');
+  const v3 = bloque(MIGRACION_REAL, 'buscar_biblioteca_v3');
 
   it.each([['v2', v2], ['v3', v3]])('%s conserva filtros, tope y orden por distancia', (_n, f) => {
     expect(f).toMatch(/AND b\.revision_pendiente = false/);

@@ -29,6 +29,9 @@
 -- Falla cerrado si: pgvector < 0.8.0 (sin iterative_scan el SET no tendría efecto
 -- o fallaría), o si v2/v3 no están en una variante conocida (md5 de prosrc).
 -- Idempotente: sobre una base que ya tiene esta versión, la reescribe igual.
+--
+-- Carga de pgvector: el bloque DO inicial ejecuta PERFORM '[1,2,3]'::vector para que hnsw.* exista como parámetro conocido cuando se
+-- ejecutan los CREATE OR REPLACE FUNCTION (ver el comentario en el bloque). No cambia ningún cuerpo de función ni md5(prosrc).
 -- ═══════════════════════════════════════════════════════════════════════════
 
 BEGIN;
@@ -40,6 +43,11 @@ BEGIN
   IF v IS NULL OR string_to_array(split_part(v, '-', 1), '.')::int[] < ARRAY[0, 8, 0] THEN
     RAISE EXCEPTION 'M-HNSW: pgvector % no admite hnsw.iterative_scan (requiere 0.8.0 o superior)', coalesce(v, 'ausente');
   END IF;
+  -- Carga de la biblioteca de pgvector en ESTA sesión, dentro de esta transacción y antes de los CREATE OR REPLACE FUNCTION.
+  -- Sin ella, en una sesión nueva (p. ej. psql) hnsw.* es un parámetro desconocido y PostgreSQL 15+ exige superusuario o un GRANT SET ON
+  -- PARAMETER para ponerlo como cláusula SET de una función: «permission denied to set parameter "hnsw.iterative_scan"» (rol postgres de
+  -- Supabase, que no es superusuario). Con la biblioteca cargada son parámetros normales (context = user). No lee ni escribe tablas.
+  PERFORM '[1,2,3]'::vector;
   SELECT md5(prosrc) INTO b2 FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v2(vector, text, text, integer, boolean)'::regprocedure;
   SELECT md5(prosrc) INTO b3 FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text)'::regprocedure;
   -- v2: 20260925055249 LF · CRLF · esta migración LF · CRLF
