@@ -46,3 +46,9 @@ Las consultas a producción fueron `SELECT` de conteo; no hay línea base previa
 0 credenciales y 0 correos en este informe y en los archivos del commit (escaneo del diff). Sin merge de #199 ni #200.
 
 **Conclusión:** C6 cumplida sin hallazgos: staging coincide con lo firmado y producción y `feature_flags` siguen intactos.
+
+## 5. Reverificación posterior y nota sobre `revision_pendiente`
+
+- **Segunda lectura (2026-12-09, solo lectura):** staging 1,304 filas, borrador 0, lote 100, ajenas con huella `50bb426151885f366c3a0ea492b8ed71`, 0 filas OLA18; producción 92,413 filas, 0 filas de OLA17/OLA18, `feature_flags` 9 filas con última modificación 2026-11-01.
+- **`revision_pendiente`:** las 100 filas del lote tienen `revision_pendiente = false` (0 en `true`), no `true`. Es lo correcto en V4: el paso 4 (`04_visibilidad_v4_staging.sql`) las hace visibles, y el pliego (D5(d)) exige `false` en las 100. Con `true` ninguna función de búsqueda las devolvería.
+- **OLA 18 (preparación de staging 1–4, sin ejecutar):** el paquete regenerado en la rama da el manifiesto `958d01232b62b2cb75b1a5203b5475443381f2295251a09df1684fbfac65a379` (coincide carácter por carácter) y `--simular` de staging 1–4 pasa (firma verificada en el paso 4). Script: `out/ola18-ljca/paquete/ejecutar_staging.ps1` (frase: `PROMOVER OLA18_JCA_1987_01 A STAGING`).
