@@ -1,0 +1,36 @@
+Aplicacion M-HNSW en produccion - 2026-12-08 13:44:35 (hora local)
+sha256 20261202000000_m_hnsw_iterative_scan.sql = c71354d3f6f82666c59ae92f0e0cf5845553fb87481446d7d21543576620d1fc
+sha256 20261202000000_m_hnsw_iterative_scan_rollback.sql = 15577702a34a00187ea3f16d31d2481c2ad4c71308a5fa14da54de3e0134b761
+Migracion = blob de b08a2a21d3d58885ba5a0b967465cadcac6bc614 (LF). Cliente psql: C:\Program Files\PostgreSQL\17\bin\psql.exe
+Destino verificado: proyecto thgrhueckkjdutjvcufp, puerto 5432 (credenciales no registradas)
+[ANTES] pgvector=0.8.0 postgres=17.6
+[ANTES] v2_md5=ad99a36b16681b09dc5a4a9f054422d6
+[ANTES] v3_md5=4392a97aebc5ae90860a8ed2caa8124e
+[ANTES] v2_proconfig=(sin proconfig)
+[ANTES] v3_proconfig={"search_path=public, pg_temp"}
+[ANTES] anon_EXECUTE_v3=f
+ANTES: pgvector >= 0.8.0 y md5 de v2 y v3 coinciden. Continuo.
+Midiendo la linea base (funciones actuales, solo lectura)...
+APLICANDO (13:49:12)...
+psql termino con codigo 0 (COMMIT).
+[DESPUES] pgvector=0.8.0 postgres=17.6
+[DESPUES] v2_md5=d03fce83812c848e030f54525e938e59
+[DESPUES] v3_md5=014170b079719e734134dee986f7b28b
+[DESPUES] v2_proconfig={hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}
+[DESPUES] v3_proconfig={"search_path=public, pg_temp",hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}
+[DESPUES] anon_EXECUTE_v3=f
+DESPUES: estado esperado (md5 d03fce83/014170b0, proconfig relaxed_order + 10000, anon sin EXECUTE en v3) = True
+Re-midiendo las funciones desplegadas (solo lectura)...
+Criterio de rollback (b) o (c) CUMPLIDO segun el script.
+EJECUTANDO ROLLBACK autorizado (mismo metodo)...
+[TRAS_ROLLBACK] pgvector=0.8.0 postgres=17.6
+[TRAS_ROLLBACK] v2_md5=ad99a36b16681b09dc5a4a9f054422d6
+[TRAS_ROLLBACK] v3_md5=4392a97aebc5ae90860a8ed2caa8124e
+[TRAS_ROLLBACK] v2_proconfig=(sin proconfig)
+[TRAS_ROLLBACK] v3_proconfig={"search_path=public, pg_temp"}
+[TRAS_ROLLBACK] anon_EXECUTE_v3=f
+TRAS_ROLLBACK: md5 vuelven a ad99a36b/4392a97a = True
+HISTORIAL: filas con version 20261202000000 en supabase_migrations.schema_migrations = 0 (no se registro a mano)
+
+LISTO. Resumen: C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v2\resumen.txt
+Informes de medicion: C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v2\MEDICION_RPC_antes.md y C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v2\MEDICION_RPC_despues.md
