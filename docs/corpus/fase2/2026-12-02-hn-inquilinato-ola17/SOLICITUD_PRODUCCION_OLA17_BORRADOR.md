@@ -30,10 +30,11 @@ Solicitar la autorización expresa del CLO para cargar en producción, como V5, 
 
 ## 4. Qué se escribiría (solo cuando se autorice; descripción, sin SQL)
 
-1. **Paso 0:** verificación previa (el lote no existe, conteos de partida de producción: 92,413 filas, 13,149 visibles normativas, 8,209 V5) y respaldo.
+0. **Pre-chequeo de solo lectura (fuera del paquete, justo antes de ejecutar):** total de producción 92,413 filas, 0 filas de OLA 17 y de OLA 18, `md5(prosrc)` de v2 y v3, `feature_flags` 9 filas y su huella; archivado en [PRECHEQUEO_PROD_OLA17.md](PRECHEQUEO_PROD_OLA17.md) (hecho el 2026-12-09, a repetir si pasa tiempo).
+1. **Paso 0 (respaldo C9):** acotado al lote `OLA17_LI_1966_01` y al instrumento `LEY_INQUILINATO`: aborta si la tabla de respaldo ya existe o si el lote ya tiene filas V5; copia a una tabla de respaldo solo las filas del lote/instrumento. **No** verifica ni condiciona nada al total global de filas.
 2. **Paso 1:** 100 filas del lote nuevo, con el esquema de metadata de las OLA 13 a 16.
 3. **Paso 2:** sus embeddings (384 dimensiones).
-4. **Paso 3:** activación V5 y verificación de postcondiciones. **Estado esperado:** 92,513 filas (+100), 23 lotes V5 y 8,309 filas V5; los conteos de visibles los fija `03_activacion_v5_prod.sql` (las 100 filas quedan visibles, 82 vigentes). Cualquier otra cifra aborta.
+4. **Paso 3:** activación V5 y verificación de postcondiciones. Los pasos 1–3 están igualmente acotados al lote: el paso 3 aborta si las postcondiciones **del lote** no cumplen (100 filas visibles V5, 82 PRIMARY vigentes, 18 CONTEXT no vigentes —9 derogadas y 9 históricas—, 0 CONTEXT vigentes, 9 sin `num_articulo_norm`). **Referencia informativa, no verificada por el SQL:** el total esperado tras la carga es 92,513 filas (+100); se confirma en la verificación posterior de solo lectura (§5).
 5. Sin cambios en otros instrumentos ni en filas existentes.
 
 ## 5. Verificación posterior (solo lectura)
@@ -41,7 +42,12 @@ Solicitar la autorización expresa del CLO para cargar en producción, como V5, 
 - Conteos y huellas fila a fila contra el manifiesto; embeddings; las 9 históricas no salen por número ni por la búsqueda de vigentes.
 - Los 82 artículos vigentes se recuperan por la ruta exacta y por la semántica **después** del PR de código R4.
 - Las demás OLA no cambian (`verificar-firmadas.ts` 17/17).
-- Efecto en latencia: ya medido el 2026-12-08 con la migración M-HNSW (v3 p95 99,7 ms; v2 p95 14,6 ms con 20/20 en las 30 consultas de la batería); el lote suma ≈ 0,1 % de filas al índice (100 de 92,413) y no cambia esas funciones.
+- Efecto en latencia: el lote suma ≈ 0,1 % de filas al índice (100 de 92,413) y no cambia las funciones. Mediciones del 2026-12-08, separadas por versión (batería de 30 consultas, pool vigente):
+  - **`buscar_biblioteca_v2` vigente** (`ad99a36b16681b09dc5a4a9f054422d6`, sin cambios): p95 ≈ 14,6 ms (`docs/retrieval/aplicacion-v3-exitosa-2026-12-08/`). Su recall es el conocido: solo 12/30 consultas devuelven 20 resultados y 5 devuelven 0.
+  - **`buscar_biblioteca_v3`** (`014170b079719e734134dee986f7b28b`, tras C.3.1): p95 ≈ 99,7 ms y 30/30 consultas con 20 resultados (misma medición).
+  - **Variante de `v2` con M-HNSW (`d03fce83812c848e030f54525e938e59`), aplicada en producción y revertida el mismo día:** recall 30/30 con 20 resultados, pero p95 ≈ 752,6 ms (`docs/retrieval/aplicacion-2026-12-08/`). Ese recall **no** pertenece a la `v2` vigente y su latencia no es la de 14,6 ms.
+
+**Orden secuencial obligatorio.** OLA 17 va primero: pre-chequeo, orden literal, pasos 0–3, auditoría post-carga de solo lectura y batería en vivo. **Solo después** de esas verificaciones puede el CLO emitir una orden para OLA 18, que permanece en espera.
 
 ## 6. Reversión
 

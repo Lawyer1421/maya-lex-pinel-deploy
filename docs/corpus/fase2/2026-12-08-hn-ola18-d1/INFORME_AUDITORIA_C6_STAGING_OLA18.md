@@ -146,3 +146,5 @@ Inspección de solo lectura de `lib/` y `scripts/olas/`:
 **Resolución formal del CLO (2026-12-09) sobre el hallazgo `md5(prosrc)` de `buscar_biblioteca_v2`:**
 - Producción (`thgrhueckkjdutjvcufp`) conserva intacto el hash histórico de `buscar_biblioteca_v2` (`ad99a36b16681b09dc5a4a9f054422d6`) y el hash vigente de `buscar_biblioteca_v3` tras C.3.1 (`014170b079719e734134dee986f7b28b`).
 - El hash `d03fce83812c848e030f54525e938e59` de `buscar_biblioteca_v2` en staging (`aicakncgtuiiuomflkqj`) no fue provocado por OLA 17 ni por OLA 18 (cuyos SQL no alteran funciones en `pg_proc`): corresponde a la variante previa de la migración M-HNSW aplicada en staging sobre `v2` y `v3`. Queda **fijado como línea base documentada de staging**, con la salvedad de inferencia documental por ausencia de una lectura anterior a las olas.
+
+**Precisión posterior (2026-12-09):** `docs/retrieval/aplicacion-2026-12-08/` documenta una aplicación de M-HNSW **en producción** (v2 y v3) revertida ese día; no es evidencia de cómo llegó la variante `d03fce83…` a staging. De staging solo consta que su v2 tiene ese mismo hash; el origen es la inferencia documental fijada por el CLO.
