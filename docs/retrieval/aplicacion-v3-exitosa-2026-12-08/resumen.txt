@@ -1,0 +1,30 @@
+Aplicacion M-HNSW en produccion - 2026-12-08 20:26:36 (hora local)
+sha256 20261202000000_m_hnsw_iterative_scan.sql = 58caa04acd3dbcbff5f77c31319eb582156e9f872d9557c131494becb70f299e
+sha256 20261202000000_m_hnsw_iterative_scan_rollback.sql = 083d9f75baacab76148632e9b2d42ed60ae0f3134fab658e507665aa2072f02b
+Migracion (solo v3) = blob de 3c7609c6c69a0900678bd3bdfe85c777aa23e1b5 (LF). Cliente psql: C:\Program Files\PostgreSQL\17\bin\psql.exe
+Destino verificado: proyecto thgrhueckkjdutjvcufp, puerto 5432 (credenciales no registradas)
+[ANTES] pgvector=0.8.0 postgres=17.6
+[ANTES] v2_md5=ad99a36b16681b09dc5a4a9f054422d6
+[ANTES] v3_md5=4392a97aebc5ae90860a8ed2caa8124e
+[ANTES] v2_proconfig=(sin proconfig)
+[ANTES] v3_proconfig={"search_path=public, pg_temp"}
+[ANTES] anon_EXECUTE_v3=f
+ANTES: pgvector >= 0.8.0, md5 de v2 y v3 originales y sin hnsw.* en ninguna. Continuo.
+Midiendo la linea base (funciones actuales, solo lectura)...
+APLICANDO (20:40:53)...
+psql termino con codigo 0 (COMMIT).
+[DESPUES] pgvector=0.8.0 postgres=17.6
+[DESPUES] v2_md5=ad99a36b16681b09dc5a4a9f054422d6
+[DESPUES] v3_md5=014170b079719e734134dee986f7b28b
+[DESPUES] v2_proconfig=(sin proconfig)
+[DESPUES] v3_proconfig={"search_path=public, pg_temp",hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}
+[DESPUES] anon_EXECUTE_v3=f
+DESPUES: v3 = md5 014170b0, search_path + relaxed_order + 10000, anon sin EXECUTE: True
+DESPUES: v2 INTACTA (mismo md5 ad99a36b y sin proconfig que ANTES): True
+DESPUES: estado esperado = True
+Re-midiendo las funciones desplegadas (solo lectura)...
+Ninguna condicion de rollback (sin error, sin regresion de resultados, p95 <= 500 ms).
+HISTORIAL: filas con version 20261202000000 en supabase_migrations.schema_migrations = 0 (no se registro a mano)
+
+LISTO. Resumen: C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v3\resumen.txt
+Informes de medicion: C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v3\MEDICION_RPC_antes.md y C:\Users\fredy\AppData\Local\Temp\claude\3799fcdfda173649\9f9e1007-08f3-4fb4-8ae8-ef6bf1a691a6\scratchpad\aplicacion-v3\MEDICION_RPC_despues.md
