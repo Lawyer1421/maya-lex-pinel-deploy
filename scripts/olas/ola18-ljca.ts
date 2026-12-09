@@ -392,7 +392,7 @@ if (process.argv[1]?.endsWith('ola18-ljca.ts')) {
     const manifiestoArt = {
       instrumento: CFG.normId, ingest_batch: LOTE, materia: MATERIA, fuente: FUENTE,
       fuentes: { pdf_sha256: SHA_PDF, texto_preliminar_sha256: SHA_PRELIMINAR, texto_parrafos_sha256: SHA_PARRAFOS, gaceta_33336_pdf_sha256: SHA_GACETA_33336,
-        reformas_texto_cotejado_sha256: sha256(readFileSync(join(DIR, 'JCA_reformas_texto_cotejado.json'))) },
+        reformas_texto_cotejado_sha256: sha256(leerLF(join(DIR, 'JCA_reformas_texto_cotejado.json'))) },
       texto_sha256: sha256(filas.map((f) => `${f.id}\n${f.contenido}`).join('\n\n')), conteos: contar(filas),
       estructura: { sin_reforma_conocida: 123, art4_original_con_constancia: 1, reformados_vigentes: [...REFORMADOS], historicas_1987: IDS_HISTORICOS.length, superados_context: [...SUPERADOS_SIN_TEXTO], derogados_context: [...DEROGADOS] },
       articulos_detalle: filas.map((f) => ({ id: f.id, numero: f.num_articulo, num_articulo_norm: f.num_articulo_norm, sha256: f.hash_contenido, vigencia: f.clasificacion.vigencia, rol: f.clasificacion.rol ?? 'PRIMARY', largo: f.contenido.length })),
