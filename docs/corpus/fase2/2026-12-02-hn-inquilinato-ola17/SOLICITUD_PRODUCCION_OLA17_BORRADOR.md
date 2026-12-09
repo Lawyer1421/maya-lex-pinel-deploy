@@ -1,6 +1,6 @@
-# Solicitud de paso a producción · OLA 17 · Ley de Inquilinato · LISTA PARA FIRMA DEL CLO (2026-12-09)
+# Solicitud de paso a producción · OLA 17 · Ley de Inquilinato · FIRMADA POR EL CLO (2026-12-09), SIN AUTORIZAR EJECUCIÓN
 
-**ESTADO: BORRADOR. NO ES UNA AUTORIZACIÓN. NO SE PUEDE EJECUTAR.** Producción (`thgrhueckkjdutjvcufp`) y paso 99: **sin autorizar**. Este borrador solo queda listo para tu firma cuando se cumplan las condiciones de §3; a 2026-12-09 **C2, C3, C4, C5, C6 y C7 están cumplidas** (C5 y C6 con evidencia cruda en [INFORME_AUDITORIA_C6_STAGING_OLA17.md](INFORME_AUDITORIA_C6_STAGING_OLA17.md)); **C8 y C9 siguen pendientes** (C8: el PR de código R4 no está hecho; mientras tanto las filas operan como CONTEXT, ver §3) y la autorización de §8 está **sin firmar**.
+**ESTADO: SOLICITUD FIRMADA POR EL CLO EL 2026-12-09. NO AUTORIZA EJECUCIÓN EN PRODUCCIÓN (ver §8).** Producción (`thgrhueckkjdutjvcufp`) y paso 99: **sin autorizar**. Este borrador solo queda listo para tu firma cuando se cumplan las condiciones de §3; a 2026-12-09 **C2, C3, C4, C5, C6 y C7 están cumplidas** (C5 y C6 con evidencia cruda en [INFORME_AUDITORIA_C6_STAGING_OLA17.md](INFORME_AUDITORIA_C6_STAGING_OLA17.md)); **C8 y C9 siguen pendientes** (C8: el PR de código R4 no está hecho; mientras tanto las filas operan como CONTEXT, ver §3) y la firma de §8 **no autoriza la ejecución**.
 
 ## 1. Objeto
 
@@ -25,7 +25,7 @@ Solicitar la autorización expresa del CLO para cargar en producción, como V5, 
 | C5 | Staging V4 limpio: reversión por lote del borrador (por orden del CLO) y carga del paquete V5, ejecutada por el operador | **Cumplida** (2026-12-09: pasos 0–4 con `OK: pasos completados`, paso 99 excluido; registro del operador y su contraste con el servidor en el informe C6, §8) |
 | C6 | Auditoría de solo lectura de staging (§9 del pliego) | **Cumplida** (2026-12-09 ~22:13 UTC): 1,304 filas al cierre de OLA 17 (1,449 con OLA 18), lote de 100 filas en `V4` (82 + 9 + 9, `sha_ok` y embedding 100/100), borrador retirado (0 residuales), 1,204 ajenas con huella `50bb426151885f366c3a0ea492b8ed71`; salida cruda con marca de tiempo, `md5(prosrc)` de v2/v3 y línea base de `feature_flags` en [el informe](INFORME_AUDITORIA_C6_STAGING_OLA17.md); SQL exacto en [C6_AUDITORIA_STAGING_SOLO_LECTURA.sql](C6_AUDITORIA_STAGING_SOLO_LECTURA.sql) |
 | C7 | Decisión sobre la reserva R5-INQ | Barrido hecho ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)): 9 artículos derogados expresamente por el CPC 921(5). **Cumplida:** el CLO aceptó el límite restante (sin archivo completo de La Gaceta posterior a 1998) el 2026-12-08 |
-| C8 | PR de código R4 (registro del instrumento) preparado para desplegar justo después de la carga; mientras tanto las filas salen CONTEXT (falla cerrado) | **Pendiente.** Inspección de solo lectura (2026-12-09): `LEY_INQUILINATO` **no está registrada** en `lib/legal-retrieval/`; hace falta un PR de código posterior (R4) y su alta en `verificar-firmadas.ts` (17/17). **Mientras ese registro no se complete, `clasificarFragmentoClo` falla cerrado (`SIN_INSTRUMENT_ID`): las 100 filas ingresadas operan solo como `CONTEXT`, no pueden ser fundamento (PRIMARY) y no alteran la clasificación de los demás instrumentos.** No se midió aquí el posible desplazamiento de candidatos de otros instrumentos en la búsqueda semántica; se confirma con la batería en vivo tras el despliegue (precedente OLA 15–16). Detalle en el informe C6 §9 |
+| C8 | PR de código R4 (registro del instrumento) preparado para desplegar justo después de la carga; mientras tanto las filas salen CONTEXT (falla cerrado) | **Pendiente (CLO 2026-12-09: ambos instrumentos (`LEY_INQUILINATO` y `LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO`) quedan **pendientes de registro** en `lib/legal-retrieval/` (PR R4); mientras tanto operan en modo fail-closed (`SIN_INSTRUMENT_ID`) como `CONTEXT`, y el impacto de desplazamiento en la búsqueda semántica se medirá en la batería en vivo posterior al despliegue.).** Inspección de solo lectura (2026-12-09): `LEY_INQUILINATO` **no está registrada** en `lib/legal-retrieval/`; hace falta un PR de código posterior (R4) y su alta en `verificar-firmadas.ts` (17/17). **Mientras ese registro no se complete, `clasificarFragmentoClo` falla cerrado (`SIN_INSTRUMENT_ID`): las 100 filas ingresadas operan solo como `CONTEXT`, no pueden ser fundamento (PRIMARY) y no alteran la clasificación de los demás instrumentos.** No se midió aquí el posible desplazamiento de candidatos de otros instrumentos en la búsqueda semántica; se confirma con la batería en vivo tras el despliegue (precedente OLA 15–16). Detalle en el informe C6 §9 |
 | C9 | Respaldo de seguridad en producción antes del paso 1 (paso 0 del paquete) | **Pendiente** (parte del paquete) |
 
 ## 4. Qué se escribiría (solo cuando se autorice; descripción, sin SQL)
@@ -53,9 +53,14 @@ No escribe en ninguna base de datos; no usa `/api/chat` ni `/api/rag`; no toca `
 
 ## 8. Decisión del CLO
 
-☐ Autorizo el paso a producción (pasos 0 a 3) de la OLA 17 **una sola vez**, con el manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf`, después de la auditoría de staging (C5 y C6 cumplidas, evidencia cruda en el informe C6). Excluye el paso 99 y cualquier escritura en `feature_flags`. Entiendo que C8 sigue pendiente y que las filas operan como `CONTEXT` hasta el PR de código R4.
-☐ No autorizo.
+Manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf` · 100 filas V5 (82 PRIMARY vigentes, 9 derogadas por CPC art. 921(5), 9 históricas `-TEXTO-1966`) · pasos 0–3 solamente; paso 99 y cualquier escritura en `feature_flags` excluidos.
 
-Firma: ______________________ · Fecha: ____________
+**Resolución formal del CLO (2026-12-09) sobre el hallazgo `md5(prosrc)` de `buscar_biblioteca_v2`:**
+- Producción (`thgrhueckkjdutjvcufp`) conserva intacto el hash histórico de `buscar_biblioteca_v2` (`ad99a36b16681b09dc5a4a9f054422d6`) y el hash vigente de `buscar_biblioteca_v3` tras C.3.1 (`014170b079719e734134dee986f7b28b`).
+- El hash `d03fce83812c848e030f54525e938e59` de `buscar_biblioteca_v2` en staging (`aicakncgtuiiuomflkqj`) no fue provocado por OLA 17 ni por OLA 18 (cuyos SQL no alteran funciones en `pg_proc`): corresponde a la variante previa de la migración M-HNSW aplicada en staging sobre `v2` y `v3`. Queda **fijado como línea base documentada de staging**, con la salvedad de inferencia documental por ausencia de una lectura anterior a las olas.
 
-*Preparada por Claude Code el 2026-12-09. Sin firmar; no es una autorización. Los pasos de producción además exigen la auditoría DevOps de C3/C4 y la orden expresa posterior del CLO.*
+**SOLICITUD FIRMADA POR CLO (2026-12-09, Abg. y Not. Fredy Omar Pinel Flores, CLO).**
+
+Esta firma **no autoriza ejecución inmediata en producción**. La ejecución exige, además: (i) el dictamen favorable del Auditor DevOps sobre los 6 entregables de evidencia; (ii) el respaldo previo C9 (paso 0 del paquete); y (iii) una **orden literal separada por ola** del CLO, limitada a los pasos 0–3 y con exclusión expresa del paso 99. Hasta entonces: producción sin escrituras y `feature_flags` sin cambios.
+
+*Preparada por Claude Code el 2026-12-09; firmada por el CLO el mismo día. No contiene la fórmula de firma del ejecutor.*
