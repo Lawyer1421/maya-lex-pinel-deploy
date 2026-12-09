@@ -47,7 +47,7 @@ Se incorporan como **constancias en la metadata**; **no alteran el texto literal
 | 4(a) | **Reforma pendiente del Decreto No. 161-2000** (art. 95): se carga la redacción original; la constancia permanece hasta incorporar La Gaceta oficial del D.161-2000 (OLA 19). |
 | 136 | **Dato de publicación (de la nota de la copia):** La Gaceta No. 25,416, 31-dic-1987; vigencia: 1-jul-1988 (texto del propio art. 136). `vigente_desde = 1988-07-01` queda **aceptado como dato del art. 136 y de la nota de la copia**, no como dato verificado en La Gaceta (R2-JCA sigue abierta). |
 
-*Punto que queda para D5 (no cambia lo firmado):* la `materia` del lote se fijará al preparar el generador contra el catálogo vigente.
+*Punto que queda para D5 (no cambia lo firmado):* la `materia` del lote se fija contra el catálogo de producción: propuesta `10_LEYES_REGLAMENTOS` (ver [pliego D5–D8 borrador](PLIEGO_D5_D8_JCA_OLA18_BORRADOR.md)); el barrido R3-JCA ([informe](R3_JCA_BARRIDO.md)) halló 13 artículos superados.
 
 ## 4. Otras reservas
 
