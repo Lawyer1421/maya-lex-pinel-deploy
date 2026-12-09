@@ -1,10 +1,10 @@
-# Pliego D5–D8 · OLA 18 · Ley de la Jurisdicción de lo Contencioso Administrativo (Decreto No. 189-87, La Gaceta No. 25,416, 31-dic-1987) · BORRADOR
+# Pliego D5–D8 · OLA 18 · Ley de la Jurisdicción de lo Contencioso Administrativo (Decreto No. 189-87, La Gaceta No. 25,416, 31-dic-1987) · FIRMADO
 
-**Estado:** BORRADOR · RESOLUCIONES DEL CLO REGISTRADAS (2026-12-09) · D5–D8 PENDIENTES DE LA RÚBRICA DEL CLO · no autoriza ninguna escritura
+**Estado:** D1–D8 FIRMADAS (2026-12-09, Abg. y Not. Fredy Omar Pinel Flores, CLO) · D1–D4 firmadas el 2026-12-08; D5–D8 firmadas hoy para el paquete `OLA18_JCA_1987_01` (manifiesto `958d01232b62b2cb75b1a5203b5475443381f2295251a09df1684fbfac65a379`, 145 filas) · Condiciones de ejecución: ninguna escritura sin orden expresa posterior del CLO; staging por orden del CLO; producción solo tras la auditoría de staging, la auditoría DevOps de C3/C4 y autorización expresa posterior; paso 99 sin autorizar
 **Fecha:** 2026-12-09 · **Instrumento:** `HN:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO` · **Lote:** `OLA18_JCA_1987_01` · **Materia:** `10_LEYES_REGLAMENTOS`
 **Antecedentes:** [pliego D1–D4 (firmadas)](PLIEGO_D1_D4_JCA_OLA18_BORRADOR.md) · [cotejo](REPORTE_COTEJO_D1_JCA_OLA18.md) · [R3-JCA](R3_JCA_BARRIDO.md)
 
-> **Firma.** Este documento **no** contiene la fórmula de firma que lee el ejecutor (`scripts/olas/ejecutar-sql.ts`) en su línea **Estado**. El bloque listo para la rúbrica del CLO está en §8; hasta que el CLO lo copie a la línea **Estado**, ningún paso con firma puede ejecutarse. Solo lectura: no se ha escrito nada en ninguna base.
+> **Firma.** La línea **Estado** lleva la fórmula de firma que lee el ejecutor (`scripts/olas/ejecutar-sql.ts`), estampada por instrucción expresa del CLO el 2026-12-09. La firma **no ejecuta nada**: abre la posibilidad de que el operador corra los pasos con firma solo cuando el CLO lo ordene (§10). Solo lectura: no se ha escrito nada en ninguna base.
 
 ## 1. Resoluciones del CLO (2026-12-09)
 
@@ -12,6 +12,7 @@
 - **Estructura D5–D8, opción (a): 145 filas V5 = 133 PRIMARY + 12 CONTEXT** (§3), sujeta a la verificación del código tributario (§4).
 - **Cotejo visual autorizado** de La Gaceta No. 33,336 (Decreto No. 266-2013), págs. 11–13 del PDF de FAOLEX (§5).
 - Generador `scripts/olas/ola18-ljca.ts` y ensayo PGlite en modo LF (§6–§7).
+- **Resoluciones del CLO sobre el reporte del commit `078d07e` (2026-12-09):** 145 filas aprobadas, sin componer texto por inferencia donde hay elisiones (arts. 39 y 50 permanecen CONTEXT hasta aportar La Gaceta); art. 66 PRIMARY literal; lectura de la pág. 14 del PDF ratificada retroactivamente; `.gitattributes` LF aprobado; testigo único a 130 ppi y literalidad «al acto impugnado» (art. 82 a) aprobados con la reserva documental.
 
 ## 2. Hallazgo H1-JCA
 
@@ -82,16 +83,12 @@ Registro local `out/ola18-ljca/paquete/ensayo_pglite.log`. Staging V4 (04 antes 
 
 | Decisión | Propuesta | Firma |
 |---|---|---|
-| D5 | Estructura de §3 (145 filas), materia `10_LEYES_REGLAMENTOS`, constancias de D1–D4, cotejo de §5, reservas de §9 | ☐ |
-| D6 | Embeddings recalculados y SQL con las huellas completas de §6 | ☐ |
-| D7 | Ensayo de §7; staging por carga limpia (no hay borrador que retirar) | ☐ |
-| D8 | Producción 0–3 solo tras la auditoría de staging y con autorización expresa; paso 99 sin autorizar; PR de código R4 | ☐ |
+| D5 | Estructura de §3 (145 filas), materia `10_LEYES_REGLAMENTOS`, constancias de D1–D4, cotejo de §5, reservas de §9 | ☑ 2026-12-09 |
+| D6 | Embeddings recalculados y SQL con las huellas completas de §6 | ☑ 2026-12-09 |
+| D7 | Ensayo de §7; staging por carga limpia (no hay borrador que retirar) | ☑ 2026-12-09 |
+| D8 | Producción 0–3 solo tras la auditoría de staging y con autorización expresa; paso 99 sin autorizar; PR de código R4 | ☑ 2026-12-09 |
 
-**Bloque listo para la rúbrica del CLO** (el CLO lo copia a la línea **Estado** de este pliego; no se estampa sin su orden expresa):
-
-```
-**Estado:** D1–D8 FIRMADAS (<fecha>, Abg. y Not. Fredy Omar Pinel Flores, CLO) · D1–D4 firmadas el 2026-12-08; D5–D8 para el paquete `OLA18_JCA_1987_01` (manifiesto `958d01232b62b2cb75b1a5203b5475443381f2295251a09df1684fbfac65a379`, 145 filas) · Condiciones de ejecución: ninguna escritura sin orden expresa posterior del CLO; staging por orden del CLO; producción solo tras la auditoría de staging y autorización expresa; paso 99 sin autorizar
-```
+**Firma estampada** por instrucción expresa del CLO el 2026-12-09 en la línea **Estado** (arriba). El bloque coincide con la fórmula que lee el ejecutor; no ejecuta nada.
 
 ## 9. Reservas
 
@@ -106,7 +103,7 @@ Registro local `out/ola18-ljca/paquete/ensayo_pglite.log`. Staging V4 (04 antes 
 
 ## 10. Condiciones de ejecución
 
-1. Este pliego **no autoriza ninguna escritura**; staging y producción siguen sin el lote.
+1. La firma de este pliego **no autoriza ninguna escritura**; staging y producción siguen sin el lote.
 2. Staging solo por orden expresa del CLO, y producción solo con autorización posterior a la auditoría de staging. El paso 99 queda sin autorizar. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` desde la rama (el paquete se regenera con el generador; si un byte cambia, el ejecutor aborta).
 
-*Borrador preparado por Claude Code el 2026-12-09.*
+*Pliego preparado por Claude Code el 2026-12-09 y firmado por el CLO el mismo día.*

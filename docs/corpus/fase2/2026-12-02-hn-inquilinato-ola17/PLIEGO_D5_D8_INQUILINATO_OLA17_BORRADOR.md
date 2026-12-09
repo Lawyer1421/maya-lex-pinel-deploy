@@ -1,8 +1,8 @@
-# Pliego D5–D8 · OLA 17 · Ley de Inquilinato (Decreto Legislativo No. 50, 24-ago-1966) · BORRADOR
+# Pliego D5–D8 · OLA 17 · Ley de Inquilinato (Decreto Legislativo No. 50, 24-ago-1966) · FIRMADO
 
 **Estado:** D1–D8 FIRMADAS (2026-12-08, Abg. y Not. Fredy Omar Pinel Flores, CLO) · D1–D4 firmadas el 2026-12-02 en el expediente; D5–D8 firmadas hoy para el paquete `OLA17_LI_1966_01` (manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf`) · Condiciones de ejecución: ninguna escritura sin orden expresa posterior del CLO; staging por orden del CLO; producción solo tras la auditoría de staging, la auditoría DevOps de C3/C4 y autorización expresa posterior; paso 99 sin autorizar
 
-**Resoluciones del CLO (2026-12-08, sobre el PR #200):** D5(a) aprobado con ajuste expreso (82 vigentes + 9 derogados por CPC 921(5) + 9 históricas `…-TEXTO-1966`); corte del art. 91 aprobado (276 caracteres); arts. 59 y 60 con doble registro no vigente aprobados; **R5-INQ aceptada con su alcance acotado** ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). El paquete V5 se regeneró desde una exportación LF limpia de la rama (`git archive`, sin conversión CRLF) y el ensayo PGlite volvió a superar **43 comprobaciones**: las huellas de §4 son las **definitivas** para esta versión de decisiones (idénticas a las de la primera corrida). La firma formal de D5–D8 sigue pendiente; cualquier cambio de decisión las altera.
+**Resoluciones del CLO (2026-12-08, sobre el PR #200):** D5(a) aprobado con ajuste expreso (82 vigentes + 9 derogados por CPC 921(5) + 9 históricas `…-TEXTO-1966`); corte del art. 91 aprobado (276 caracteres); arts. 59 y 60 con doble registro no vigente aprobados; **R5-INQ aceptada con su alcance acotado** ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). El paquete V5 se regeneró desde una exportación LF limpia de la rama (`git archive`, sin conversión CRLF) y el ensayo PGlite volvió a superar **43 comprobaciones**: las huellas de §4 son las **definitivas** para esta versión de decisiones (idénticas a las de la primera corrida). D5–D8 firmadas el 2026-12-08 (línea **Estado**); cualquier cambio de decisión altera las huellas.
 
 **Fecha de corte:** 2026-12-08 · **Instrumento:** `HN:LEY_INQUILINATO` · **Lote en staging (borrador):** `OLA17_INQUILINATO_2026_12_02` (91 filas, ocultas)
 **Documentos hermanos:** [expediente firmado](EXPEDIENTE_OLA17_INQUILINATO.md) · [auditoría de staging](AUDITORIA_STAGING_OLA17.md) · [borrador de solicitud de producción](SOLICITUD_PRODUCCION_OLA17_BORRADOR.md)
@@ -12,7 +12,7 @@
 ## 0. Resumen
 
 - La OLA 17 firmada el 2026-12-02 cargó en staging un **borrador de una sola pasada** (`01_staging_carga.sql`, `9e8c0d6b…`): 91 filas ocultas, sin vigencia declarada. **No es un lote V5/V4**: no sigue el esquema de las OLA 1 a 16 (ver §2).
-- Para que en producción las búsquedas recuperen los artículos vigentes, las filas deben cargarse como V5 (visibles y vigentes) y el instrumento debe registrarse en el código (D8). Hoy no existe ese paquete; **este pliego lo define y propone**, y su generación y ensayo son trabajo previo a la firma (§4, §5).
+- Para que en producción las búsquedas recuperen los artículos vigentes, las filas deben cargarse como V5 (visibles y vigentes) y el instrumento debe registrarse en el código (D8). El paquete V5 lo genera `scripts/olas/ola17-linq.ts`; este pliego lo define y consigna sus huellas y su ensayo (§4, §5), ya cumplidos antes de la firma.
 - La auditoría de este borrador encontró **un punto que impide pasar el lote tal cual**: en los 9 artículos reformados por el Decreto 866 (21, 27, 28, 58, 59, 60, 68, 71 y 74), el texto cargado es la **redacción original de 1966**, no la reformada. Cargarlos como «vigentes» con la redacción superada sería un error jurídico (§2, H1).
 - **Resultado del barrido R5-INQ:** el art. 921(5) del CPC (D.211-2006) **deroga expresamente** los arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 de esta ley. Por tanto el paquete es de **100 filas = 82 PRIMARY vigentes + 9 PRIMARY derogados (CONTEXT) + 9 históricas CONTEXT**, no «91 vigentes». Es un ajuste de la literalidad de D5(a), **aprobado por el CLO el 2026-12-08** (§6, D5(f)).
 - **H0 (nuevo):** la fila del art. 91 del borrador contiene 17,786 caracteres porque arrastra el texto del D.866 completo; el generador la corta en «DECRETO NUMERO 866» (art. 91 = 276 caracteres). Corte **aprobado por el CLO el 2026-12-08** (§6, D5(g)).
@@ -31,7 +31,7 @@
 
 ## 2. Hallazgos de la auditoría del borrador (propuesta de tratamiento)
 
-Verificados el 2026-12-08 con consultas `SELECT` a staging y la lectura del paquete. **Ninguno se ha corregido todavía.**
+Verificados el 2026-12-08 con consultas `SELECT` a staging y la lectura del paquete. Todos se tratan en el paquete V5 (§3) y en las decisiones D5–D8 firmadas (§6).
 
 | # | Hallazgo | Gravedad | Tratamiento propuesto |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Verificados el 2026-12-08 con consultas `SELECT` a staging y la lectura del paqu
 | H7 | El instrumento no está registrado en el código (catálogo de identidad, detector, gate, guardianes). | Media | D8: PR de código posterior a la carga, como R4 de la OLA 16. Hasta entonces, las filas V5 salen CONTEXT en la aplicación (falla cerrado). |
 | H8 | Art. 26, párrafo tercero (timbres): derogado por el D.131-98, art. 30, pero **impreso** en el texto. Art. 90: conserva el D.11/1965 «en su parte conducente», derogado después por el art. 22 del D.866 (I-2). | Media | D5(e): se conserva el texto literal impreso, con constancia `DEROGACION_PARCIAL` (art. 26, párr. 3) y `NOTA_DEROGACION` (art. 90) en la metadata, sin borrar texto. |
 
-**Sobre `revision_pendiente` y la búsqueda en producción (H5).** Las funciones `buscar_biblioteca_v2`, `buscar_biblioteca_v3` y `resolver_articulo_exacto` exigen `revision_pendiente = false`; la búsqueda con solo vigentes exige además `es_norma_vigente = true`. Para que producción recupere los artículos, las filas deben entrar con `revision_pendiente = false`, `es_norma_vigente = true` (PRIMARY) y `num_articulo_norm` informado. Esa clasificación **no declara vigencia oficial**: es una presunción del CLO acotada en metadatos (`vigencia = TRUE_PRESUNTA`, igual que RLMUN) con `motivo_rol` y `reservas`. Las 9 históricas quedan `es_norma_vigente = false` y sin `num_articulo_norm`, así que no salen por número ni por la búsqueda de vigentes. Los controles que lo demuestran se definen en §5; su resultado aún no existe.
+**Sobre `revision_pendiente` y la búsqueda en producción (H5).** Las funciones `buscar_biblioteca_v2`, `buscar_biblioteca_v3` y `resolver_articulo_exacto` exigen `revision_pendiente = false`; la búsqueda con solo vigentes exige además `es_norma_vigente = true`. Para que producción recupere los artículos, las filas deben entrar con `revision_pendiente = false`, `es_norma_vigente = true` (PRIMARY) y `num_articulo_norm` informado. Esa clasificación **no declara vigencia oficial**: es una presunción del CLO acotada en metadatos (`vigencia = TRUE_PRESUNTA`, igual que RLMUN) con `motivo_rol` y `reservas`. Las 9 históricas quedan `es_norma_vigente = false` y sin `num_articulo_norm`, así que no salen por número ni por la búsqueda de vigentes. Los controles que lo demuestran se definen y su resultado consta en §5 (ensayo superado).
 
 ## 3. El paquete propuesto
 
@@ -65,7 +65,7 @@ El **embedding** debe recalcularse: cambia el texto de 9 filas y se añaden 9; e
 
 ## 4. Huellas del manifiesto
 
-Las del borrador están en §1. Las del paquete V5 **no existen todavía**: hay que generarlas con un generador nuevo sobre `scripts/olas/paquete-ola.ts` (sin cambios en este), por ejemplo `scripts/olas/ola17-linq.ts`, en un PR de código **sin escrituras en bases de datos**. Se completarán en esta tabla, con el SHA-256 completo que el ejecutor exige citar:
+Las del borrador están en §1. Las del paquete V5 las genera `scripts/olas/ola17-linq.ts` sobre `scripts/olas/paquete-ola.ts` (sin cambios en este), en un PR de código **sin escrituras en bases de datos**. Se consignan aquí con el SHA-256 completo que el ejecutor exige citar:
 
 | Destino | Paso | Archivo | SHA-256 completo (definitivo) | Firma |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Generadas con `npx tsx scripts/olas/ola17-linq.ts --ensayar`; verificadas tambi�
 Resultado del 2026-12-08 (registro local `out/ola17-linq/paquete/ensayo_pglite.log`): borrador cargado con su SQL real; el paso 0 aborta si una fila del borrador está visible o repetida; pasos 01–04 y prod 00–03 idempotentes y con guardas; barrido 1–91 por `resolver_articulo_exacto` (82 vigentes, 9 derogados); la ruta de `search.ts` devuelve 82; la búsqueda semántica solo-vigentes nunca devuelve históricas ni derogadas (2,000 resultados); art. 91 = 276 caracteres; guardián CLO → CONTEXT mientras R4 siga abierta; filas ajenas intactas; paso 99 ×2 retira el lote. Los puntos 1 y 3 siguientes se leen con la clasificación 82/18 en lugar de «91».
 
 
-El generador no se acepta hasta que el ensayo supere, como mínimo:
+El generador se aceptó porque el ensayo superó, como mínimo:
 1. **Conteos:** 100 filas = 91 PRIMARY + 9 históricas; 91 números distintos 1–91 resuelven 91 filas vigentes.
 2. **R3-INQ (históricas):** ninguna de las 9 históricas sale por número, por la consulta exacta (`resolver_articulo_exacto`) ni por la búsqueda semántica con solo vigentes, ni siquiera con el embedding exacto de su propio texto; sin filtro de vigencia salen marcadas `false`.
 3. **Recuperación en producción:** con `revision_pendiente = false` y `es_norma_vigente = true`, los 91 PRIMARY salen por la ruta exacta y por la semántica; con el borrador actual (`true`/NULL), 0 salen.
@@ -101,7 +101,7 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 5. **Huellas:** hash de contenido, `article_sha256` y embedding verificados fila a fila; dos corridas dan las mismas huellas.
 6. **No regresión:** `verificar-firmadas.ts` (16/16 hoy) pasa a **17/17** con el lote; las OLA 1 a 16 siguen idénticas.
 
-## 6. Decisiones D5–D8 (propuestas)
+## 6. Decisiones D5–D8 (firmadas)
 
 **D5 · Clasificación y metadatos.**
 - **(a)** *(aprobado por el CLO 2026-12-08)* Los 9 artículos reformados por el D.866: PRIMARY con la redacción reformada + histórica de 1966 (recomendado), o PRIMARY solo con el texto de 1966 más constancia (no recomendado: deja como «vigente» la redacción superada).
@@ -150,4 +150,4 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 3. Staging solo por orden expresa del CLO, y producción solo con la autorización posterior a la auditoría de staging.
 4. El paso 99 queda sin autorizar. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
 
-*Borrador preparado por Claude Code el 2026-12-08 a petición del CLO. Sin escrituras en bases de datos.*
+*Pliego preparado por Claude Code el 2026-12-08 a petición del CLO y firmado por el CLO el mismo día. Sin escrituras en bases de datos.*
