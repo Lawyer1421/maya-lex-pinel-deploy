@@ -2,6 +2,8 @@
 
 **Estado:** BORRADOR · PENDIENTE DE REVISIÓN Y FIRMA DEL CLO · no autoriza ninguna escritura
 
+**Actualización 2026-12-08 (tarde):** D5(a) aprobado por el CLO; R5-INQ barrida ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)); paquete V5 generado y ensayado (`scripts/olas/ola17-linq.ts`, 43 comprobaciones). Las huellas de §4 son **provisionales hasta la firma**: cualquier cambio de decisión las altera.
+
 **Fecha de corte:** 2026-12-08 · **Instrumento:** `HN:LEY_INQUILINATO` · **Lote en staging (borrador):** `OLA17_INQUILINATO_2026_12_02` (91 filas, ocultas)
 **Documentos hermanos:** [expediente firmado](EXPEDIENTE_OLA17_INQUILINATO.md) · [auditoría de staging](AUDITORIA_STAGING_OLA17.md) · [borrador de solicitud de producción](SOLICITUD_PRODUCCION_OLA17_BORRADOR.md)
 
@@ -12,6 +14,8 @@
 - La OLA 17 firmada el 2026-12-02 cargó en staging un **borrador de una sola pasada** (`01_staging_carga.sql`, `9e8c0d6b…`): 91 filas ocultas, sin vigencia declarada. **No es un lote V5/V4**: no sigue el esquema de las OLA 1 a 16 (ver §2).
 - Para que en producción las búsquedas recuperen los artículos vigentes, las filas deben cargarse como V5 (visibles y vigentes) y el instrumento debe registrarse en el código (D8). Hoy no existe ese paquete; **este pliego lo define y propone**, y su generación y ensayo son trabajo previo a la firma (§4, §5).
 - La auditoría de este borrador encontró **un punto que impide pasar el lote tal cual**: en los 9 artículos reformados por el Decreto 866 (21, 27, 28, 58, 59, 60, 68, 71 y 74), el texto cargado es la **redacción original de 1966**, no la reformada. Cargarlos como «vigentes» con la redacción superada sería un error jurídico (§2, H1).
+- **Resultado del barrido R5-INQ:** el art. 921(5) del CPC (D.211-2006) **deroga expresamente** los arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 de esta ley. Por tanto el paquete es de **100 filas = 82 PRIMARY vigentes + 9 PRIMARY derogados (CONTEXT) + 9 históricas CONTEXT**, no «91 vigentes». Es una desviación de la literalidad de D5(a) que el CLO debe confirmar (§6, D5(f)).
+- **H0 (nuevo):** la fila del art. 91 del borrador contiene 17,786 caracteres porque arrastra el texto del D.866 completo; el generador la corta en «DECRETO NUMERO 866» (art. 91 = 276 caracteres). El CLO debe confirmar el corte (§6, D5(g)).
 - Reservas que **se conservan íntegras**: copias locales A y B sin testigo oficial; artefactos literales del art. 51 (`seren`, `articulo`, `desearen`); ningún artículo declara vigencia oficial (§7).
 
 ## 1. Antecedentes firmados (no se reabren)
@@ -47,10 +51,10 @@ Verificados el 2026-12-08 con consultas `SELECT` a staging y la lectura del paqu
 | Campo | Valor propuesto |
 |---|---|
 | `id` | `<lote>:LEY_INQUILINATO:<n>`; históricas `…:<n>-TEXTO-1966` |
-| Filas | **100** = 91 PRIMARY + 9 históricas CONTEXT (decisión D5(a)) |
+| Filas | **100** = 82 PRIMARY vigentes + 9 PRIMARY derogados por el CPC 921(5) (CONTEXT) + 9 históricas CONTEXT (D5(a) + R5-INQ). Los arts. 59 y 60 son a la vez reformados por el D.866 y derogados por el CPC: su fila PRIMARY lleva la redacción del D.866 como CONTEXT derogado, y su histórica el texto de 1966 |
 | `materia` | `02_CIVIL` (ya firmada en el borrador; se mantiene) |
 | `coleccion` / `jurisdiccion` / `fuente_tipo` | `mayalex_normativos` / `HN` / `codigo` |
-| `contenido` | texto firmado del expediente, con las decisiones I-1, I-21, I-11, I-12; en los 9 reformados, el PRIMARY lleva la redacción del D.866 |
+| `contenido` | texto firmado (art. 91 cortado en «DECRETO NUMERO 866», H0) del expediente, con las decisiones I-1, I-21, I-11, I-12; en los 9 reformados, el PRIMARY lleva la redacción del D.866 |
 | `vigente_desde` | `NULL` en todas: ni la publicación del D.50 ni la del D.866 constan con fecha de La Gaceta (el número de Gaceta del D.866 está en blanco en la copia A). **No se inventan fechas.** |
 | Enlaces | PRIMARY `version_anterior_id` → histórica; histórica `version_vigente_id` → PRIMARY |
 | `reservas` | `R1-INQ`, `R2-INQ`, `R3-INQ` y `R5-INQ` (§7) en las 100 filas; `R3-INQ` además marca el art. 51 |
@@ -63,21 +67,31 @@ El **embedding** debe recalcularse: cambia el texto de 9 filas y se añaden 9; e
 
 Las del borrador están en §1. Las del paquete V5 **no existen todavía**: hay que generarlas con un generador nuevo sobre `scripts/olas/paquete-ola.ts` (sin cambios en este), por ejemplo `scripts/olas/ola17-linq.ts`, en un PR de código **sin escrituras en bases de datos**. Se completarán en esta tabla, con el SHA-256 completo que el ejecutor exige citar:
 
-| Destino | Paso | Archivo | SHA-256 | Firma |
+| Destino | Paso | Archivo | SHA-256 completo (provisional) | Firma |
 |---|---|---|---|---|
-| staging | — | reversión del borrador `OLA17_INQUILINATO_2026_12_02` (opción A de D7) | *pendiente de generar* | por orden del CLO |
-| staging | 1 | `01_insert_staging.sql` | *pendiente de generar* | no |
-| staging | 2 | `02_embeddings_staging.sql` | *pendiente de generar* | no |
-| staging | 3 | `03_verificacion_staging.sql` | *pendiente de generar* | no |
-| staging | 4 | `04_visibilidad_v4_staging.sql` | *pendiente de generar* | **sí** |
-| prod | 0 | `00_precheck_y_respaldo_prod.sql` | *pendiente de generar* | **sí** |
-| prod | 1 | `01_datos_prod.sql` | *pendiente de generar* | **sí** |
-| prod | 2 | `02_embeddings_prod.sql` | *pendiente de generar* | **sí** |
-| prod | 3 | `03_activacion_v5_prod.sql` | *pendiente de generar* | **sí** |
-| prod | 99 | `99_reversion_prod.sql` (solo por orden del CLO) | *pendiente de generar* | **sí** |
-| — | — | `manifiesto_paquete.json`, `rows.jsonl`, `ejecutar_staging.ps1`, `ejecutar_prod.ps1` | *pendiente de generar* | — |
+| staging | 0 | `00_retiro_borrador_staging.sql` (opción A de D7; guardas: lote nuevo ausente, 91 filas ocultas del borrador, ROW_COUNT=91) | `fa87a1052c38d3975cd1748c129fc8f67eebf9cf9a524f36ef6824c6c9da9396` | por orden del CLO |
+| staging | 1 | `01_insert_staging.sql` | `10773bfa8304ed4efa6ad381d1add090ec0f231e93056d513db07e50334b5a7c` | no |
+| staging | 2 | `02_embeddings_staging.sql` | `e4a6f5244ed047368f9f64af4eaa916e370dad1fd83a10178d1bb2105841aa74` | no |
+| staging | 3 | `03_verificacion_staging.sql` | `f2fa211f21aa7b21266f9867358bebbd54879456c8d72601767edc4ea8002195` | no |
+| staging | 4 | `04_visibilidad_v4_staging.sql` | `efe9947f1afa28cfd6e0996bc2d3987d6754980387a1b08cf0e09d660f433478` | **sí** |
+| prod | 0 | `00_precheck_y_respaldo_prod.sql` | `4dcdd7079840641d87509454af43d44e2a7a2d75991893f6bb6c60ad067962ec` | **sí** |
+| prod | 1 | `01_datos_prod.sql` | `762dfe7a7cbb9a19fbee7ada52ab17bfe9d9122ce52d52807251959d59f86090` | **sí** |
+| prod | 2 | `02_embeddings_prod.sql` | `2051f2523f6c7745aac9d66a34eb5637a13c19107f433ccc56cd12def3e2d160` | **sí** |
+| prod | 3 | `03_activacion_v5_prod.sql` | `47b7f4a7712af7e4e09be5d2b621a437483421a267cd86cb96a0db0862a288d7` | **sí** |
+| prod | 99 | `99_reversion_prod.sql` (solo por orden del CLO) | `babd2043d8c13229f91ad53168ff512fb89c18567fe82f0bae2418de99fa89ea` | **sí** |
+| — | — | `manifiesto_paquete.json` | `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf` | — |
+| — | — | `rows.jsonl` | `8cf084714e00e4d55ecb573d5ee007bd07e6215d584e7e3c2378ed61d863ef02` | — |
+| — | — | `ejecutar_staging.ps1` | `96715ff7c765eeea673cf34a6936873aaf66b4bf8791c4e94198221fdb79e7d5` | — |
+| — | — | `ejecutar_prod.ps1` | `fe8dfc6256618a7fda4663d127039bbb399602395de5116aa92e89abeb9b93fd` | — |
+| — | — | texto de trabajo (`texto_sha256`) | `8206d49024844a00b91229f2f1d9535dbc2c4bd8acb16be0744940255afae63a` | — |
+| — | — | `manifiesto_articulos_V5.json` (versionado en esta carpeta) | `88740bb485f29e8c7be988ed9760845cab6a22d5a74ebd9ac8fa77466810a51a` | — |
 
-## 5. Ensayo requerido (PGlite, sin tocar ninguna base)
+Generadas con `npx tsx scripts/olas/ola17-linq.ts --ensayar` (dos corridas dan las mismas huellas). El paquete en sí (`out/ola17-linq/paquete`) no se versiona: es regenerable. El generador no escribe en ninguna base de datos.
+
+## 5. Ensayo requerido (PGlite, sin tocar ninguna base) · **superado: 43 comprobaciones**
+
+Resultado del 2026-12-08 (registro local `out/ola17-linq/paquete/ensayo_pglite.log`): borrador cargado con su SQL real; el paso 0 aborta si una fila del borrador está visible o repetida; pasos 01–04 y prod 00–03 idempotentes y con guardas; barrido 1–91 por `resolver_articulo_exacto` (82 vigentes, 9 derogados); la ruta de `search.ts` devuelve 82; la búsqueda semántica solo-vigentes nunca devuelve históricas ni derogadas (2,000 resultados); art. 91 = 276 caracteres; guardián CLO → CONTEXT mientras R4 siga abierta; filas ajenas intactas; paso 99 ×2 retira el lote. Los puntos 1 y 3 siguientes se leen con la clasificación 82/18 en lugar de «91».
+
 
 El generador no se acepta hasta que el ensayo supere, como mínimo:
 1. **Conteos:** 100 filas = 91 PRIMARY + 9 históricas; 91 números distintos 1–91 resuelven 91 filas vigentes.
@@ -90,11 +104,13 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 ## 6. Decisiones D5–D8 (propuestas)
 
 **D5 · Clasificación y metadatos.**
-- **(a)** Los 9 artículos reformados por el D.866: PRIMARY con la redacción reformada + histórica de 1966 (recomendado), o PRIMARY solo con el texto de 1966 más constancia (no recomendado: deja como «vigente» la redacción superada).
+- **(a)** *(aprobado por el CLO 2026-12-08)* Los 9 artículos reformados por el D.866: PRIMARY con la redacción reformada + histórica de 1966 (recomendado), o PRIMARY solo con el texto de 1966 más constancia (no recomendado: deja como «vigente» la redacción superada).
 - **(b)** Presunción de vigencia: `TRUE_PRESUNTA` en los 91 PRIMARY, sin declararla oficial, **con la reserva R5-INQ**. Alternativa: no cargar a producción hasta tener testigo (la ley quedaría fuera de la búsqueda).
 - **(c)** `fuente_tipo = codigo`, nombre de fuente del instrumento y metadata del esquema OLA 13–16 (H2–H4).
 - **(d)** `revision_pendiente = false` en los 100.
 - **(e)** Art. 26 (párr. 3) y art. 90: texto literal conservado con constancia, sin borrarlo (H8).
+- **(f)** *Nuevo, para confirmar:* arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 derogados expresamente por el CPC 921(5): quedan como CONTEXT derogado con texto íntegro (no se borra), no como PRIMARY vigentes.
+- **(g)** *Nuevo, para confirmar:* corte del art. 91 en «DECRETO NUMERO 866» (H0).
 
 **D6 · Embeddings y SQL.** Recalcular (§3); los SQL de §4 con sus huellas completas; `prod/99_reversion_prod.sql` sin autorizar.
 
@@ -116,13 +132,13 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 | R2-INQ | El número de La Gaceta del D.866 está en blanco en la copia A; el texto del D.131-98 solo se conoce por la cita en la copia A | **Abierta** |
 | R3-INQ | Artefactos de B en el art. 51 (`seren`, `articulo`, `desearen`): conservados y marcados, sin corregir | **Abierta** |
 | R4 | Registro del instrumento en el código | **Abierta**, PR posterior a la carga; mientras tanto las filas salen CONTEXT (falla cerrado) |
-| R5-INQ | **No se ha hecho un barrido de reformas, derogaciones expresas o tácitas posteriores a 1998** (por ejemplo, por normas procesales o de arrendamiento posteriores). La presunción de vigencia de D5(b) descansa en esa reserva. Si el barrido encuentra otra norma, se detiene la carga y se reabre la D4 | **Abierta**. Recomendado cerrarla (o aceptarla expresamente) antes de la firma |
+| R5-INQ | Barrido documental de reformas o derogaciones posteriores a 1998 ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). Encontró la derogación **expresa** de 9 artículos por el CPC 921(5) (ya aplicada en el paquete). **Limitado a las fuentes del equipo y del corpus**: no se vio La Gaceta ni el archivo del Congreso posterior a 1998 | **Parcialmente cerrada.** Se conserva en la metadata de las 100 filas como límite del barrido; el CLO decide si la acepta |
 
 ## 8. Decisiones para firma
 
 | Decisión | Propuesta | Firma |
 |---|---|---|
-| D5 | (a) 91 PRIMARY + 9 históricas; (b) `TRUE_PRESUNTA` con R5-INQ; (c) `codigo`, nombre de fuente y metadata OLA 13–16; (d) `revision_pendiente = false`; (e) art. 26 y art. 90 con constancia | ☐ |
+| D5 | (a) **aprobado por el CLO**, con la clasificación 82 vigentes + 9 derogados CPC + 9 históricas (f); (g) corte del art. 91; (b) `TRUE_PRESUNTA` con R5-INQ; (c) `codigo`, nombre de fuente y metadata OLA 13–16; (d) `revision_pendiente = false`; (e) art. 26 y art. 90 con constancia | ☐ |
 | D6 | Embeddings recalculados y los SQL con las huellas completas de §4 | ☐ |
 | D7 | Ensayo de §5; opción A o B de la carga en staging | ☐ |
 | D8 | Producción 0–3 solo tras la auditoría de staging y con tu autorización expresa; paso 99 sin autorizar; PR de código R4 | ☐ |

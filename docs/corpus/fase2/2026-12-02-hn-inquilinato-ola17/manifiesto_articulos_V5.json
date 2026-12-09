@@ -1,0 +1,928 @@
+{
+  "instrumento": "HN:LEY_INQUILINATO",
+  "ingest_batch": "OLA17_LI_1966_01",
+  "lote_borrador_a_retirar": "OLA17_INQUILINATO_2026_12_02",
+  "paquete_firmado_sha256": "17f03cc0ec4864769e359fe7115ac8057ade48a6d5f8f21b949b22539dd5377f",
+  "copias": {
+    "A": "5044510fee75b6f5622cef47e8ac5e0fe93c4aabc8a8ee2d40311c039b3aabf6",
+    "B": "f70c537b1ba455acc00f65309e64ff61b0dd753868d742b7a1622cef50545c92",
+    "poder_judicial": "e2f30e3c12108c76ae0540321faab2d3924e592d9d597822f7b8a9d5079e2cc4"
+  },
+  "materia": "02_CIVIL",
+  "fuente": "Ley de Inquilinato de Honduras (Decreto Legislativo No. 50, 1966)",
+  "texto_sha256": "8206d49024844a00b91229f2f1d9535dbc2c4bd8acb16be0744940255afae63a",
+  "conteos": {
+    "total": 100,
+    "primary": 82,
+    "contextVigente": 0,
+    "contextDerogado": 18,
+    "contextPendiente": 0
+  },
+  "correcciones_frente_al_borrador": [
+    "H0: art. 91 cortado antes de «DECRETO NUMERO 866»",
+    "H1: 9 artículos con la redacción del Decreto 866 + 9 históricas de 1966",
+    "R5: 9 artículos derogados por el art. 921(5) del CPC (CONTEXT, es_norma_vigente = false)"
+  ],
+  "articulos_detalle": [
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:1",
+      "numero": "1",
+      "num_articulo_norm": "1",
+      "sha256": "48163587ccb6ff15dfd8cc1ad3bfd4325082790eed84a9a419351b572320a22d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 202
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:2",
+      "numero": "2",
+      "num_articulo_norm": "2",
+      "sha256": "7cdaf1340f51dc984b82f150d7ceffb8d11e00f4a358f8ddddab0bc29c8cbb1f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 399
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:3",
+      "numero": "3",
+      "num_articulo_norm": "3",
+      "sha256": "425ee19921e44bb0b2dc57e7d9da3a3abe58a573594d43e30a394ed4fcec26dd",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 217
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:4",
+      "numero": "4",
+      "num_articulo_norm": "4",
+      "sha256": "1b7e308e68cc2452bd55574112c273bc36fcd6536615524659aaaa12b38be117",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1128
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:5",
+      "numero": "5",
+      "num_articulo_norm": "5",
+      "sha256": "93b80ba3b45b7fbccbfaedc48a0daefe391648c3696a46f6c10b3933a1eb0893",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 114
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:6",
+      "numero": "6",
+      "num_articulo_norm": "6",
+      "sha256": "a4bbfe1c1cd69f42e71d7549d6bbac863b985c388a8864e431a75161fb2895c9",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 198
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:7",
+      "numero": "7",
+      "num_articulo_norm": "7",
+      "sha256": "cd41633fec48c4811362c9f102087030b325cee503ff51634f432a3b60437594",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 573
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:8",
+      "numero": "8",
+      "num_articulo_norm": "8",
+      "sha256": "2a13e97616954aa79924a9faf5dc179125fa60e64a505d0c09ad7f3e88f41f88",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 589
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:9",
+      "numero": "9",
+      "num_articulo_norm": "9",
+      "sha256": "a8527e97a0b754e9f8888518ef019347a1d79c0dc78ee533b6e1889a85f03433",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 564
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:10",
+      "numero": "10",
+      "num_articulo_norm": "10",
+      "sha256": "cd0e3961bbf098151806dc2e662fd4e498233a2f0a60c448f018ce778ce86d53",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 194
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:11",
+      "numero": "11",
+      "num_articulo_norm": "11",
+      "sha256": "f7b0db113c9011f7af4bdafb776b0ee509265e30d885b0104c703a2191601aeb",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 225
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:12",
+      "numero": "12",
+      "num_articulo_norm": "12",
+      "sha256": "31100dd1ebc354d5643a5983f9d7bae25850fdfa387d991ce3dab4cf898f38f0",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 463
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:13",
+      "numero": "13",
+      "num_articulo_norm": "13",
+      "sha256": "e9f91ba9a5420797a673aa0b89b7d98504994b3d19bd9bba710e6ab05ed746f7",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 433
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:14",
+      "numero": "14",
+      "num_articulo_norm": "14",
+      "sha256": "fed438f7b4b70cf780a62ea0f6c3d8942984da9964c64d9e0d255bcff14defff",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 258
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:15",
+      "numero": "15",
+      "num_articulo_norm": "15",
+      "sha256": "2845063ca4d1f6cc52b23dacad4c8757bd28afa46f745c6e2ec708a49be10ac5",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 344
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:16",
+      "numero": "16",
+      "num_articulo_norm": "16",
+      "sha256": "72d396da7bbff8601756b78e582207f6e485aea17986392ced37d72bff90a3ad",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 495
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:17",
+      "numero": "17",
+      "num_articulo_norm": "17",
+      "sha256": "03f9e22712fecd02daf213ca491d897ec111ea3ec83f1fb1b6be1f4fdae85357",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 103
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:18",
+      "numero": "18",
+      "num_articulo_norm": "18",
+      "sha256": "d708b4fe3d42fc30f8413c8285460034002af6f75a904c66f216c23d3f0e1759",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 171
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:19",
+      "numero": "19",
+      "num_articulo_norm": "19",
+      "sha256": "eaa073fcbc6722bc61a0b802adec17ff98eea8542b4d1e737c28985c9ac4867c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 208
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:20",
+      "numero": "20",
+      "num_articulo_norm": "20",
+      "sha256": "190d7a2213eb26af6ac802723237f58e3d49656224c9519f6d474489ad99b5df",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 139
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:21",
+      "numero": "21",
+      "num_articulo_norm": "21",
+      "sha256": "6855971ba80eb3f96b008d8189f2b26b20f0419eeee5e19587d08ce5241c3bcd",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 967
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:21-TEXTO-1966",
+      "numero": "21",
+      "num_articulo_norm": null,
+      "sha256": "8df628afc34e4f156942e0ea40f457a33313b227557c76869e6471a5919de113",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 1292
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:22",
+      "numero": "22",
+      "num_articulo_norm": "22",
+      "sha256": "7869e227bb8a331f73361eec2e5775f2b8f177208f70b2dba5feb89c8a71c80f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 380
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:23",
+      "numero": "23",
+      "num_articulo_norm": "23",
+      "sha256": "14a67be397ba9496738d9c640728310c2a10727602c74f95509ac5a8cb3f031f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 326
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:24",
+      "numero": "24",
+      "num_articulo_norm": "24",
+      "sha256": "7f739de01ba491a6d3ead21c86d6797622a722e6f6da0f478d46e79d2890f307",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 246
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:25",
+      "numero": "25",
+      "num_articulo_norm": "25",
+      "sha256": "1fc0b91810685d61be5d4936ccdb9a7ecd1819a9c83f512cac7367902b1a8be9",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 236
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:26",
+      "numero": "26",
+      "num_articulo_norm": "26",
+      "sha256": "f0771fbef721269da83df2557e36d5af4b8a8ce2a1611bf958da5b5b9ba3ac18",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 499
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:27",
+      "numero": "27",
+      "num_articulo_norm": "27",
+      "sha256": "d362eac4004ac5874fe2d0abb9869284277e3490bba11427705706ada65e54ae",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 904
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:27-TEXTO-1966",
+      "numero": "27",
+      "num_articulo_norm": null,
+      "sha256": "a9da1f7faf08336d1688e1e4f2b0e0e0efd8f344c09b2d319665454f36ae190e",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 738
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:28",
+      "numero": "28",
+      "num_articulo_norm": "28",
+      "sha256": "e17b0d53a1b3a0ab0b7ec6c960d947d3341c86b5b94cfefc437c5998524c1925",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 618
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:28-TEXTO-1966",
+      "numero": "28",
+      "num_articulo_norm": null,
+      "sha256": "f021d8e5ed3179e99b2a3cf1ca85066a2d4a612b4ad5a9c523031fb3c00b4e88",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 400
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:29",
+      "numero": "29",
+      "num_articulo_norm": "29",
+      "sha256": "6cf855b08a20d9ce36566c42c6c2b569d11331ec9f7463be9cf5f62a93d92c24",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 323
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:30",
+      "numero": "30",
+      "num_articulo_norm": "30",
+      "sha256": "98d5218343e44ae88d6b80ddf2d3d4af847247e6eed699a5d59b916a3756cf7c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 488
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:31",
+      "numero": "31",
+      "num_articulo_norm": "31",
+      "sha256": "e254b6cf700d9a99db672199a9adae214eba079fae2a82e01d18b12135065899",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 269
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:32",
+      "numero": "32",
+      "num_articulo_norm": "32",
+      "sha256": "7c60685d6db9511d9e04ef9e5baf8b7cc24ccf9d3feacde411ab5ae7e093c258",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 431
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:33",
+      "numero": "33",
+      "num_articulo_norm": "33",
+      "sha256": "abc01141f18c6a81dfda566321aad1596e0e1f7562f5945eb35f2e360e417f55",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 729
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:34",
+      "numero": "34",
+      "num_articulo_norm": "34",
+      "sha256": "9b0a38382f009853b6e75fd1d32828b5494dc169bcd7f920bbdcced1cfce8e26",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 478
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:35",
+      "numero": "35",
+      "num_articulo_norm": "35",
+      "sha256": "d5450f7adf62d02b0b3c0809c1c299c2db4afeab944112ccdba9a8764463dba7",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 160
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:36",
+      "numero": "36",
+      "num_articulo_norm": "36",
+      "sha256": "da35bae866d596bb0dcf0eaa8f272f3ca90b6a3b0795f9131290b037d61dd299",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 193
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:37",
+      "numero": "37",
+      "num_articulo_norm": "37",
+      "sha256": "137983bd485cb50570d53900184c5154463fa3960e4ad0320dd0bc34ee8380ef",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 477
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:38",
+      "numero": "38",
+      "num_articulo_norm": "38",
+      "sha256": "fca2e4a6ce4b400eaa31b5f7e962887007d1f8fe1229f4514d6b5d4c8847a163",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 812
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:39",
+      "numero": "39",
+      "num_articulo_norm": "39",
+      "sha256": "388b3bb2c3d540ccf738ff898efcb8fd2e73d9af8e57c42263c83b824bd53960",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 220
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:40",
+      "numero": "40",
+      "num_articulo_norm": "40",
+      "sha256": "b0f8b402a0633dea775854afc15c332e2e0be599bdd1748646c081eb15c22c9b",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 131
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:41",
+      "numero": "41",
+      "num_articulo_norm": "41",
+      "sha256": "9a0e82f0734275282e23b9402cb811ed97539ff442e06bb6721ea58081959c0e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 304
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:42",
+      "numero": "42",
+      "num_articulo_norm": "42",
+      "sha256": "e4acfb629eb54b435e9864ebced7ff57e05e6a88d4329eb0e29aedd19a1a6ad3",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 352
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:43",
+      "numero": "43",
+      "num_articulo_norm": "43",
+      "sha256": "13f53cfd8a757343cd3bf6723b9c73899f432f846a658c75304d3c8c6f3e77a8",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 662
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:44",
+      "numero": "44",
+      "num_articulo_norm": "44",
+      "sha256": "62eb7d407c07e26f13ea182071701b9b687ebd107504003e7b3dc939783ba149",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1664
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:45",
+      "numero": "45",
+      "num_articulo_norm": "45",
+      "sha256": "eee33bf3ce25804b19ae5e0160dfb0eb5f67503829f27396684153eae191b8fe",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 833
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:46",
+      "numero": "46",
+      "num_articulo_norm": "46",
+      "sha256": "67354029b73eb0a7b6fd7934bdde099647161e48af3e0d8a1109f41d3f57cde7",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 294
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:47",
+      "numero": "47",
+      "num_articulo_norm": "47",
+      "sha256": "d370253f174387c0b67e72f188a67f90178965d65517350be4caf170592ba4f3",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 635
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:48",
+      "numero": "48",
+      "num_articulo_norm": "48",
+      "sha256": "24d2613fcf021f62010a2cbe887e87a23aa214e8133a1ae80e950dac96ede79c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 634
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:49",
+      "numero": "49",
+      "num_articulo_norm": "49",
+      "sha256": "19e1a0cc5e9d50d17ae716a89223a043c3c8c135efbd9ea4cac2a0691b08a797",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 515
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:50",
+      "numero": "50",
+      "num_articulo_norm": "50",
+      "sha256": "b5fa69ad03233d56cc95d3320aaff2fc3f953806b9e8379749cd511e8d7b377f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 181
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:51",
+      "numero": "51",
+      "num_articulo_norm": "51",
+      "sha256": "98a5ef2c1aa007c6607ff97119a046a9d9cba3f24eaec0d2d70b35977fc4b6ad",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 3963
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:52",
+      "numero": "52",
+      "num_articulo_norm": "52",
+      "sha256": "c9aab754e91009182e82c2167cb5d35e67580b17775e83604710a385c19f7af1",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 144
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:53",
+      "numero": "53",
+      "num_articulo_norm": "53",
+      "sha256": "6d441e1f788a616b59c95fde0d9ec95c3f5455874b1b6fdb1298fd431bf953d5",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 162
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:54",
+      "numero": "54",
+      "num_articulo_norm": "54",
+      "sha256": "fc1fdf868230f9e4b4cd3965e434ae2fa3cce1fe4c8a5704629fcbaf92a202be",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 853
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:55",
+      "numero": "55",
+      "num_articulo_norm": "55",
+      "sha256": "cc4fc9ece2d431ed190ee9b6818eec1f50362b9edde8e8fa2eedee0786318e30",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 399
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:56",
+      "numero": "56",
+      "num_articulo_norm": "56",
+      "sha256": "74d5c7fc22897035ca208b353358d2de4d52151cf00fd563ac55b1b992579cac",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 427
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:57",
+      "numero": "57",
+      "num_articulo_norm": "57",
+      "sha256": "d642adbf09518a2296eeaa28edcf6494a0efb4cb37ce413691b2e8059f475ab6",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 763
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:58",
+      "numero": "58",
+      "num_articulo_norm": "58",
+      "sha256": "b501bde67d2e2d49327157241a8b6a2aef9ed459e0260f0e389f0da991801a44",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 763
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:58-TEXTO-1966",
+      "numero": "58",
+      "num_articulo_norm": null,
+      "sha256": "c488dd26a75e66097b4a1748c503add6dfbfec3467204f75554b93ced0408b5e",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 689
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:59",
+      "numero": "59",
+      "num_articulo_norm": "59",
+      "sha256": "d7315c76238cde3d00d864e169d4e54fcee56c4cbd139288fbbc13c3b8e38a5d",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 923
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:59-TEXTO-1966",
+      "numero": "59",
+      "num_articulo_norm": null,
+      "sha256": "45442133d5d188a68aa62d9f7b105a4538e15b8512b134c2e9aad89e63ad0219",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 805
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:60",
+      "numero": "60",
+      "num_articulo_norm": "60",
+      "sha256": "f9e79dbdbc83a592c2db8b7ec4c7ca639d83919f798914df1c43147f2c3f6a8e",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 466
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:60-TEXTO-1966",
+      "numero": "60",
+      "num_articulo_norm": null,
+      "sha256": "624675cabc6627d4c7c00e72d17f1fd4ffad62a48e849e5e6758b543906f2e49",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 659
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:61",
+      "numero": "61",
+      "num_articulo_norm": "61",
+      "sha256": "31f482d6fab5340c0ec50208976eeaf93222915b9e6d52f803ae3b7da662f199",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 170
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:62",
+      "numero": "62",
+      "num_articulo_norm": "62",
+      "sha256": "d9dc21f836900dddbc9b50145ec52b2a96627bdd065f4dac14a923a4727a1b66",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 355
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:63",
+      "numero": "63",
+      "num_articulo_norm": "63",
+      "sha256": "83815db3af66fbf22aacbe02833056b05d7a056e8fdc24c56ce56a8498fffa89",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 229
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:64",
+      "numero": "64",
+      "num_articulo_norm": "64",
+      "sha256": "ee09585d68e0a68ea0496ff849d8cdb4e5ba7a5369649d6641c74793d1299305",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 170
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:65",
+      "numero": "65",
+      "num_articulo_norm": "65",
+      "sha256": "e32f605e8eeb82673927676f07d55e5b628ea4a2af70d25b48cc591480f5925b",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 103
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:66",
+      "numero": "66",
+      "num_articulo_norm": "66",
+      "sha256": "17b4bb1bd9a1d300119d87d4a9829212bbec0e1afef93b093aa2274c585b7227",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 167
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:67",
+      "numero": "67",
+      "num_articulo_norm": "67",
+      "sha256": "28ef3736d6f3072ec1170aa69ac0a8c2a15e00e98b3312aa705f04d2f6571c09",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 236
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:68",
+      "numero": "68",
+      "num_articulo_norm": "68",
+      "sha256": "97b93bddf80a005860aa304f75bacc0a0e292969ab194bdd7d779b62c1bef7b0",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 696
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:68-TEXTO-1966",
+      "numero": "68",
+      "num_articulo_norm": null,
+      "sha256": "4bfdc4ed400a40d0f5c6423c721310e825e8eb7d0cfd40d1c6a3a2b59ebe4b7f",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 790
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:69",
+      "numero": "69",
+      "num_articulo_norm": "69",
+      "sha256": "3d715c270991598b8503e33643e4f7d8e2ed779736b987fcd88a976834e4e9ba",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 269
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:70",
+      "numero": "70",
+      "num_articulo_norm": "70",
+      "sha256": "273f7e132287ca08a764c2013e323877c673e3909386d3e1308ff9cd94949ceb",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 427
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:71",
+      "numero": "71",
+      "num_articulo_norm": "71",
+      "sha256": "310ef4d8db2e1cdcc437b3da4f9e6565b57196e3846a0903363509b3c428e0fc",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1058
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:71-TEXTO-1966",
+      "numero": "71",
+      "num_articulo_norm": null,
+      "sha256": "e1bac80757cd6098cf5e6b0af87e9507a1a4738e1cdf09c51b5963a314d748f0",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 1034
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:72",
+      "numero": "72",
+      "num_articulo_norm": "72",
+      "sha256": "81174521614385b85c621e19a8a1b30e321883807f7292a17cec34c934a3b3a0",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 198
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:73",
+      "numero": "73",
+      "num_articulo_norm": "73",
+      "sha256": "4ba15063def746907c33bda619989d87d7dabc7a800e4783dd2d63e782030173",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 154
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:74",
+      "numero": "74",
+      "num_articulo_norm": "74",
+      "sha256": "173d18321fbdaf636fc925e52125b764cd845f6beeaacdcb5a7e750776c94462",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 363
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:74-TEXTO-1966",
+      "numero": "74",
+      "num_articulo_norm": null,
+      "sha256": "9a30b510187fe2d1dacc252b6b77849e999630c1efb0b4cf72ae8f0ec592d5ba",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 315
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:75",
+      "numero": "75",
+      "num_articulo_norm": "75",
+      "sha256": "496f147726e46e35cea9bc7ffba930163c66f7561ce55c2287609456b30e3ff5",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 595
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:76",
+      "numero": "76",
+      "num_articulo_norm": "76",
+      "sha256": "922e01b72b89ab658264dc3afffa1f29995fe69a31f824ecc086cae816d5d89c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 394
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:77",
+      "numero": "77",
+      "num_articulo_norm": "77",
+      "sha256": "bad67da594dcc60cc8dd19d38c95bbeb2a683ca1f7b995aecedf9956efe801dd",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 120
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:78",
+      "numero": "78",
+      "num_articulo_norm": "78",
+      "sha256": "5b9df99578311682e0e391beb2bb265ad4dc86da9685cdfa9a6d227c0b866d95",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 129
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:79",
+      "numero": "79",
+      "num_articulo_norm": "79",
+      "sha256": "f30ac1ee530c7a9a1d744a40a00dbcea6678d5156c4e8080a7372e71a314f732",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 278
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:80",
+      "numero": "80",
+      "num_articulo_norm": "80",
+      "sha256": "9776bc3c329f3305525776f863113195ca49052cebce36e546ba50635ff7e791",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 361
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:81",
+      "numero": "81",
+      "num_articulo_norm": "81",
+      "sha256": "0a312d25b04e5c3498f67c9e4941b7f11d425afbfd98d6e353e7e29a60ee7e6d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 364
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:82",
+      "numero": "82",
+      "num_articulo_norm": "82",
+      "sha256": "b0e087df684f4570267364ceb6d196f47ca6b7ca30708c68cac9c56580bb3d59",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 369
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:83",
+      "numero": "83",
+      "num_articulo_norm": "83",
+      "sha256": "d303d63729e196bf99339993c955faa03b03a1707f420497ce55f7570dd4c010",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 284
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:84",
+      "numero": "84",
+      "num_articulo_norm": "84",
+      "sha256": "496123701bd53a6f045fc660e9e28a636f71d01dec1366ac3451bb8c68978fc9",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 448
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:85",
+      "numero": "85",
+      "num_articulo_norm": "85",
+      "sha256": "fdd66a890ea63cec0400e632501013e06899d1336695f187b419cc0bfccdb693",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 128
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:86",
+      "numero": "86",
+      "num_articulo_norm": "86",
+      "sha256": "c0641c29361e81199c4a06c06c0a339fba7ca85d0996cb2671f551ebd0429673",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 230
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:87",
+      "numero": "87",
+      "num_articulo_norm": "87",
+      "sha256": "1aac019363623330c7d453fcdb96651ebc29b7bd4b52b988094132a5401f9c15",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 161
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:88",
+      "numero": "88",
+      "num_articulo_norm": "88",
+      "sha256": "5d003dfb4a014c9064d2ef456849da3ae8df929ee95703055c8d5ec2e5dc4412",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 195
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:89",
+      "numero": "89",
+      "num_articulo_norm": "89",
+      "sha256": "e1af35557cb03acb5641c6092cee491e97c5efeb99234fe4580bab7123e8c277",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 247
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:90",
+      "numero": "90",
+      "num_articulo_norm": "90",
+      "sha256": "b8d81c1f69553339bf20ec5a021d8e112abb94c9d5c1a273b74ba1f382946a0e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 215
+    },
+    {
+      "id": "OLA17_LI_1966_01:LEY_INQUILINATO:91",
+      "numero": "91",
+      "num_articulo_norm": "91",
+      "sha256": "1d4a67201635749c38eee2f0606f64f715ade3945084c697e6edf459cea8ab4c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 276
+    }
+  ]
+}
