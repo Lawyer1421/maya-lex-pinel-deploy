@@ -3,7 +3,7 @@
  * OLA 17 · V5 — HN:LEY_INQUILINATO: Ley de Inquilinato (Decreto Legislativo No. 50, 24-ago-1966), con los arts. 21, 27, 28, 58, 59, 60, 68, 71 y 74
  * reformados por el Decreto No. 866 (18-dic-1979).
  *
- * BORRADOR DE PAQUETE, a la espera de la firma D5–D8 del CLO (pliego PLIEGO_D5_D8_INQUILINATO_OLA17_BORRADOR.md). No conecta con ninguna base de
+ * PAQUETE con D5–D8 firmadas por el CLO el 2026-12-08 (pliego PLIEGO_D5_D8_INQUILINATO_OLA17_BORRADOR.md). No conecta con ninguna base de
  * datos y no ejecuta SQL: genera los SQL y sus huellas, y con `--ensayar` los prueba en PGlite EN MEMORIA.
  *
  * Fuente: el paquete firmado del expediente (PAQUETE_OLA17_INQUILINATO.jsonl, sha256 17f03cc0…): una fila por artículo con el texto de trabajo

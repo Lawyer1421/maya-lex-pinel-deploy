@@ -1,13 +1,13 @@
 # Pliego D5–D8 · OLA 17 · Ley de Inquilinato (Decreto Legislativo No. 50, 24-ago-1966) · BORRADOR
 
-**Estado:** BORRADOR · RESOLUCIONES DEL CLO REGISTRADAS (2026-12-08) · FIRMA DE D5–D8 PENDIENTE · no autoriza ninguna escritura
+**Estado:** D1–D8 FIRMADAS (2026-12-08, Abg. y Not. Fredy Omar Pinel Flores, CLO) · D1–D4 firmadas el 2026-12-02 en el expediente; D5–D8 firmadas hoy para el paquete `OLA17_LI_1966_01` (manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf`) · Condiciones de ejecución: ninguna escritura sin orden expresa posterior del CLO; staging por orden del CLO; producción solo tras la auditoría de staging, la auditoría DevOps de C3/C4 y autorización expresa posterior; paso 99 sin autorizar
 
 **Resoluciones del CLO (2026-12-08, sobre el PR #200):** D5(a) aprobado con ajuste expreso (82 vigentes + 9 derogados por CPC 921(5) + 9 históricas `…-TEXTO-1966`); corte del art. 91 aprobado (276 caracteres); arts. 59 y 60 con doble registro no vigente aprobados; **R5-INQ aceptada con su alcance acotado** ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). El paquete V5 se regeneró desde una exportación LF limpia de la rama (`git archive`, sin conversión CRLF) y el ensayo PGlite volvió a superar **43 comprobaciones**: las huellas de §4 son las **definitivas** para esta versión de decisiones (idénticas a las de la primera corrida). La firma formal de D5–D8 sigue pendiente; cualquier cambio de decisión las altera.
 
 **Fecha de corte:** 2026-12-08 · **Instrumento:** `HN:LEY_INQUILINATO` · **Lote en staging (borrador):** `OLA17_INQUILINATO_2026_12_02` (91 filas, ocultas)
 **Documentos hermanos:** [expediente firmado](EXPEDIENTE_OLA17_INQUILINATO.md) · [auditoría de staging](AUDITORIA_STAGING_OLA17.md) · [borrador de solicitud de producción](SOLICITUD_PRODUCCION_OLA17_BORRADOR.md)
 
-> **Advertencia de formato.** Este documento no contiene la fórmula de firma que lee el ejecutor (`scripts/olas/ejecutar-sql.ts`). Hasta que el CLO la escriba en la línea **Estado**, ningún paso con firma puede ejecutarse. Este pliego es una propuesta; no cambia ningún texto ya firmado en el expediente.
+> **Firma.** La línea **Estado** lleva la fórmula de firma que lee el ejecutor (`scripts/olas/ejecutar-sql.ts`), estampada por instrucción expresa del CLO el 2026-12-08. La firma **no ejecuta nada**: abre la posibilidad de que el operador corra los pasos con firma solo cuando el CLO lo ordene (§9). No cambia ningún texto ya firmado en el expediente.
 
 ## 0. Resumen
 
@@ -138,15 +138,15 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 
 | Decisión | Propuesta | Firma |
 |---|---|---|
-| D5 | (a) **aprobado por el CLO**, con la clasificación 82 vigentes + 9 derogados CPC + 9 históricas (f); (g) corte del art. 91; (b) `TRUE_PRESUNTA` con R5-INQ; (c) `codigo`, nombre de fuente y metadata OLA 13–16; (d) `revision_pendiente = false`; (e) art. 26 y art. 90 con constancia | ☐ |
-| D6 | Embeddings recalculados y los SQL con las huellas completas de §4 | ☐ |
-| D7 | Ensayo de §5; opción A o B de la carga en staging | ☐ |
-| D8 | Producción 0–3 solo tras la auditoría de staging y con tu autorización expresa; paso 99 sin autorizar; PR de código R4 | ☐ |
+| D5 | **FIRMADA** · (a) **aprobado por el CLO**, con la clasificación 82 vigentes + 9 derogados CPC + 9 históricas (f); (g) corte del art. 91; (b) `TRUE_PRESUNTA` con R5-INQ; (c) `codigo`, nombre de fuente y metadata OLA 13–16; (d) `revision_pendiente = false`; (e) art. 26 y art. 90 con constancia | ☑ 2026-12-08 |
+| D6 | **FIRMADA** · Embeddings recalculados y los SQL con las huellas completas de §4 | ☑ 2026-12-08 |
+| D7 | **FIRMADA** · Ensayo de §5; carga en staging por la **opción A** (la que implementa el paquete: retiro del borrador por lote y carga limpia; la opción B no está generada) | ☑ 2026-12-08 |
+| D8 | **FIRMADA** · Producción 0–3 solo tras la auditoría de staging y con tu autorización expresa; paso 99 sin autorizar; PR de código R4 | ☑ 2026-12-08 |
 
 ## 9. Condiciones de ejecución
 
-1. Este pliego **no autoriza ninguna escritura**. Staging y producción siguen como están (staging: borrador oculto; producción: sin el lote).
-2. Antes de la firma: generar el paquete (§4), pasar el ensayo (§5) y completar las huellas.
+1. La firma de este pliego **no ejecuta ninguna escritura**. Staging y producción siguen como están (staging: borrador oculto; producción: sin el lote) hasta que el CLO dé una orden expresa.
+2. Cumplido antes de la firma: paquete generado (§4), ensayo superado (§5) y huellas completas.
 3. Staging solo por orden expresa del CLO, y producción solo con la autorización posterior a la auditoría de staging.
 4. El paso 99 queda sin autorizar. Claude Code no ejecuta SQL en ninguna base: el operador corre los `.ps1` en su terminal.
 

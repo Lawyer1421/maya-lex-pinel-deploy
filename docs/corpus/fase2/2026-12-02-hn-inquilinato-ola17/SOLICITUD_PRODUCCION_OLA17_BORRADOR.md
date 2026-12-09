@@ -1,6 +1,6 @@
 # Solicitud de paso a producción · OLA 17 · Ley de Inquilinato · BORRADOR (2026-12-08)
 
-**ESTADO: BORRADOR. NO ES UNA AUTORIZACIÓN. NO SE PUEDE EJECUTAR.** Producción (`thgrhueckkjdutjvcufp`) y paso 99: **sin autorizar**. Este borrador solo queda listo para tu firma cuando se cumplan las condiciones de §3; a 2026-12-08 (tarde) **C3, C4 y C7 están cumplidas**; C2 está **parcial** (resoluciones del CLO registradas; falta la firma formal de D5–D8); C5, C6, C8 y C9 siguen pendientes.
+**ESTADO: BORRADOR. NO ES UNA AUTORIZACIÓN. NO SE PUEDE EJECUTAR.** Producción (`thgrhueckkjdutjvcufp`) y paso 99: **sin autorizar**. Este borrador solo queda listo para tu firma cuando se cumplan las condiciones de §3; a 2026-12-08 (tarde) **C3, C4 y C7 están cumplidas**; C2 está **cumplida** (D5–D8 firmadas por el CLO el 2026-12-08); C5, C6, C8 y C9 siguen pendientes.
 
 ## 1. Objeto
 
@@ -19,7 +19,7 @@ Solicitar la autorización expresa del CLO para cargar en producción, como V5, 
 | # | Condición | Estado a 2026-12-08 |
 |---|---|---|
 | C1 | Expediente firmado y carga de borrador en staging | **Cumplida** (2026-12-02; auditoría de solo lectura) |
-| C2 | Decisión del CLO sobre D5 a D8 del pliego (firma en la línea **Estado**) | **Pendiente** |
+| C2 | Decisión del CLO sobre D5 a D8 del pliego (firma en la línea **Estado**) | **Cumplida** (2026-12-08, fórmula «D1–D8 FIRMADAS» en el pliego) |
 | C3 | Generación del paquete V5 con huellas completas | **Cumplida** (`scripts/olas/ola17-linq.ts`; paquete regenerado desde exportación LF limpia; huellas definitivas en pliego §4; cambian solo si cambia una decisión) |
 | C4 | Ensayo PGlite superado | **Superado: 43 comprobaciones**, repetido sobre la exportación LF (2026-12-08). La no regresión 17/17 de `verificar-firmadas.ts` se verifica tras la carga y el PR R4 |
 | C5 | Staging V4 limpio: reversión por lote del borrador (por orden del CLO) y carga del paquete V5, ejecutada por el operador | **Pendiente** |
