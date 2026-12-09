@@ -29,7 +29,7 @@ Advertencia de reproducibilidad: el SHA-256 de los 30 ids se calculó en el serv
 - **Fijación:** los 30 ids quedan FIJADOS con esta corrida. Tras la carga de OLA 17 la selección dinámica cambiaría (02_CIVIL recibe filas nuevas); la auditoría posterior debe usar exactamente estos ids, no volver a seleccionar.
 - Llamadas: `buscar_biblioteca_v2(emb,'mayalex_normativos',NULL,n,bool)` y `buscar_biblioteca_v3(emb,'mayalex_normativos',NULL,n,bool,'HN')`. Pool vigente: n=20, `solo_vigente=true`. Pool general: n=25, false (se reportan hasta 20).
 - **Definición de PRIMARY (limitación):** `es_norma_vigente IS TRUE AND coalesce(metadata->>'rol','PRIMARY')='PRIMARY'` sobre `biblioteca_vectores`. No replica `clasificarFragmentoClo` completo de la aplicación (que además exige instrumento registrado). Las filas de OLA 17/OLA 18 se contarán PRIMARY en esta batería aunque la aplicación las trate como CONTEXT hasta el PR R4 (condición C8).
-- El orden devuelto por las funciones no se interpreta como ranking: se registra cada lista PRIMARY **ordenada por `id`** (collation del servidor) y su md5 (`md5(string_agg(id, ',' ORDER BY id))`) como huella. Para la auditoría tómese como conjunto.
+- El orden devuelto por las funciones no se interpreta como ranking: se registra cada lista PRIMARY **en el orden de retorno de la función** (`ORDER BY ord` de `WITH ORDINALITY`; es lo que ejecutan los `.sql` archivados) y su md5 (`md5(string_agg(id, ',' ORDER BY ord))`) como huella. Ese orden no es estable entre corridas aun con el mismo conjunto. Para la auditoría tómese como conjunto.
 - Abreviaturas de ids en la sección 3: ver el JSON (ids completos).
 
 ## 3. Resultados por consulta
@@ -71,7 +71,7 @@ Advertencia de reproducibilidad: el SHA-256 de los 30 ids se calculó en el serv
 
 Resumen: v2 devuelve 20 en el pool vigente en 12/30 consultas y 0 en 5/30; v3 devuelve 20 en 30/30 (todas con nG=20).
 
-## 4. Listas PRIMARY ordenadas (por consulta y función)
+## 4. Listas PRIMARY en orden de retorno (por consulta y función)
 
 Se publican completas en `BATERIA_30_ANTES_PROD_OLA17.json` (claves `consultas[].v2.primary_ids` y `consultas[].v3.primary_ids`; 30 consultas × 2 funciones). Transcripción verificada: para cada una de las 60 listas se recalculó `md5(ids unidos con coma)` y coincide con el `md5_primary` entregado por el servidor.
 

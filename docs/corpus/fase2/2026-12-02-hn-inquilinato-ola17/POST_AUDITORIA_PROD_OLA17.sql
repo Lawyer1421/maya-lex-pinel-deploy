@@ -1,0 +1,20 @@
+-- POST-AUDITORIA OLA17 - PRODUCCION (thgrhueckkjdutjvcufp) - SOLO LECTURA (un unico SELECT). Se ejecuta tras los pasos 0-3 (paso 99 excluido).
+-- El ref del proyecto no es consultable desde SQL: lo fija el proyecto al que se envia la consulta.
+SELECT now() AS ts_servidor, current_database() AS base,
+  (SELECT count(*) FROM public.biblioteca_vectores) AS total_filas,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01') AS filas_ola17,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE instrumento_id = 'LEY_INQUILINATO' OR metadata->>'norm_id' = 'HN:LEY_INQUILINATO') AS filas_ley_inquilinato,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND revision_pendiente = false AND metadata->>'estado_v' = 'V5') AS ola17_visibles_v5,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND es_norma_vigente = true AND NOT (metadata ? 'rol') AND revision_pendiente = false) AS ola17_primary_vigentes,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND metadata->>'rol' = 'CONTEXT' AND es_norma_vigente = false) AS ola17_context_derogados,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND metadata->>'rol' = 'CONTEXT' AND metadata->>'motivo_rol' LIKE '%art. 921(5)%') AS ola17_derogadas_cpc_921_5,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND id LIKE '%-TEXTO-1966') AS ola17_historicas_texto_1966,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND embedding IS NOT NULL) AS ola17_con_embedding,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA17_LI_1966_01' AND encode(sha256(convert_to(contenido, 'UTF8')), 'hex') = hash_contenido) AS ola17_sha_ok,
+  (SELECT count(*) FROM public.biblioteca_vectores WHERE ingest_batch = 'OLA18_JCA_1987_01') AS filas_ola18,
+  (SELECT to_regclass('public.biblioteca_vectores_ola17_li_1966_01_backup')::text) AS tabla_respaldo_existente,
+  (SELECT count(*) FROM public.biblioteca_vectores_ola17_li_1966_01_backup) AS filas_respaldo,
+  (SELECT md5(prosrc) FROM pg_proc WHERE proname = 'buscar_biblioteca_v2') AS md5_v2,
+  (SELECT md5(prosrc) FROM pg_proc WHERE proname = 'buscar_biblioteca_v3') AS md5_v3,
+  (SELECT count(*) FROM public.feature_flags) AS feature_flags_filas,
+  (SELECT md5(string_agg(flag_name || '|' || enabled::text || '|' || coalesce(array_to_string(allowed_emails, ';'), '') || '|' || updated_at::text || '|' || coalesce(updated_by, ''), '#' ORDER BY flag_name)) FROM public.feature_flags) AS huella_feature_flags_md5;
