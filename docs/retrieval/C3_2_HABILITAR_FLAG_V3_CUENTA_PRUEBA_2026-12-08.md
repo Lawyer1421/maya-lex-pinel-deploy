@@ -26,24 +26,32 @@
 Con el flag todavía sin fila:
 
 a. **Lectura de estado** (solo agregados; sin `auth.users` ni `subscriptions`): `SELECT count(*) FROM public.feature_flags WHERE flag_name = 'flag_multi_jurisdiccion_v3';` → debe ser `0`. Si no es `0`, no se continúa (el `INSERT` fallaría por la clave primaria, a propósito).
-b. **E2E ANTES** con la cuenta de prueba, desde la aplicación de producción, **las dos pruebas del protocolo E2E** (sección siguiente). Esta pasada usa v2 (flag apagado).
+b. **E2E ANTES** con la cuenta de prueba, desde la aplicación de producción, **las tres pruebas (a), (b) y (c) del protocolo E2E** (sección siguiente). Esta pasada usa v2 (flag apagado).
 c. **Recuperación aislada ANTES (solo lectura, sin pasar por el chat):** `npx tsx scripts/retrieval/remedir-m-hnsw.ts --rpc --etiqueta antes --destino prod --ref thgrhueckkjdutjvcufp --autorizacion "<texto del CLO>"` (transacción `READ ONLY`, `ROLLBACK`). Deja v2 y v3 medidas con las funciones tal como están desplegadas.
 
 ## Protocolo E2E (se ejecuta ANTES y DESPUÉS de encender el flag, con la misma cuenta de prueba)
 
 Para cada prueba se registra: respuesta completa, fragmentos recuperados con su rol (PRIMARY / comparada / CONTEXT) y su país, número de fragmentos, latencia total percibida y cualquier abstención o aviso.
 
-**Prueba (a) — consulta vigente en Honduras.**
-Pregunta literal: **«¿Qué establece el artículo 45 de la Ley del Notariado?»**
-Esperado DESPUÉS: `OLA10_NOT_2006_01:LEY_NOTARIADO:45` aparece como PRIMARY; no aparece como PRIMARY contenido de otro país; la respuesta no pierde citas que tenía en el ANTES; sin error.
+Las tres preguntas son literales y exactas (fijadas por el Auditor DevOps); se usan idénticas en ANTES y DESPUÉS. La pasada ANTES (v2) se registra tal cual, sin presumir su resultado: sirve de comparación, no de criterio de aprobación.
 
-**Prueba (b) — consulta que nombra un país no habilitado.**
-Una pregunta que nombre expresamente **Guatemala** o **Costa Rica** (por ejemplo: «¿Qué establece el artículo 45 de la Ley del Notariado de Guatemala?»; el CLO fija el texto literal y el país antes de ejecutar y se usa idéntico en ambas pasadas). Objetivo: verificar la **detección del país** y la **abstención**.
-Esperado DESPUÉS (v3): el sistema detecta el país nombrado, se abstiene o avisa que ese país no está habilitado, y **no** presenta contenido de Honduras como si fuera de ese país ni cita artículos inventados de ese país; ningún fragmento de otro país como PRIMARY sin estar habilitado. La pasada ANTES (v2) se registra tal cual, sin presumir su resultado: sirve de comparación, no de criterio de aprobación.
+**Prueba (a) — Honduras.**
+Pregunta literal: **«¿Qué establece el artículo 45 de la Ley del Notariado?»**
+Esperado DESPUÉS: cita vigente `OLA10_NOT_2006_01:LEY_NOTARIADO:45` como PRIMARY; no aparece como PRIMARY contenido de otro país; la respuesta no pierde citas que tenía en el ANTES; sin error.
+
+**Prueba (b) — Belice (único país reconocido fuera de los 6 de v3).**
+Pregunta literal: **«¿Qué establece el artículo 1 de la ley notarial de Belice?»**
+Esperado DESPUÉS: mensaje de **jurisdicción no habilitada, sin búsqueda** (no se consulta el corpus ni se citan fragmentos de ningún país).
+
+**Prueba (c) — Guatemala (país habilitado en v3, sin corpus).**
+Pregunta literal: **«¿Qué establece el artículo 1 del Código de Notariado de Guatemala?»**
+Esperado DESPUÉS: **nunca cita derecho hondureño**; responde con fuentes de Guatemala o **se abstiene por falta de fuentes**. Ningún fragmento de Honduras como PRIMARY ni como respaldo de la respuesta.
 
 ## Encender — [ESCRIBE] una fila en `feature_flags` (producción)
 
-Requiere autorización expresa. Se ejecuta con `psql -v ON_ERROR_STOP=1` (si cualquier sentencia o la verificación falla, psql se detiene y la transacción no se confirma). Antes de ejecutar se sustituye `<correo_cuenta_prueba>` por el correo real **en las 2 apariciones del bloque** (una en el `INSERT`, una en el `DO`), sin guardarlo en ningún archivo del repositorio. Una sola fila, sin tocar otras.
+Requiere autorización expresa. Se ejecuta con `psql -v ON_ERROR_STOP=1` (si cualquier sentencia o la verificación falla, psql se detiene y la transacción no se confirma). Antes de ejecutar se sustituye `<correo_cuenta_prueba>` por el correo real **en las 3 apariciones del bloque `ENCENDER`**: (1) en el `INSERT`, (2) en la validación regex del `DO` y (3) en la comparación `allowed_emails[1]` del `DO`. Si queda alguna sin sustituir, el `DO` aborta (la validación regex cubre el marcador; la comparación detecta cualquier diferencia). El archivo con el correo real se guarda **fuera del repositorio** (carpeta temporal del CLO) y se borra tras ejecutar. Una sola fila, sin tocar otras.
+
+**`ENCENDER` y `REVERSIÓN` se guardan y se ejecutan en archivos separados** (por ejemplo `c32_encender.sql` y `c32_revertir.sql`), cada uno con su propio `psql -v ON_ERROR_STOP=1 -f <archivo>`. **Nunca** se pega ni se ejecuta de una sola vez el bloque completo de este documento: contiene encender y revertir, y ejecutarlos seguidos dejaría el flag sin fila.
 
 ```sql
 -- C.3.2 · ENCENDER · psql -v ON_ERROR_STOP=1
@@ -98,14 +106,14 @@ Semántica (de `lib/flags.ts`): con `enabled = true` y lista no vacía, el flag 
 
 ## Paso 1 — Verificación DESPUÉS (con el flag encendido solo para la cuenta de prueba)
 
-a. **E2E DESPUÉS** con la misma cuenta y las mismas preguntas literales (pruebas (a) y (b) del protocolo). Estas pasadas deben usar v3.
-b. **Comparación:** se cumplen los «Esperado DESPUÉS» de las pruebas (a) y (b); la latencia no empeora de forma perceptible. Cualquier diferencia se reporta tal cual, sin interpretarla a favor.
+a. **E2E DESPUÉS** con la misma cuenta y las mismas preguntas literales (pruebas (a), (b) y (c) del protocolo). Estas pasadas deben usar v3.
+b. **Comparación:** se cumplen los «Esperado DESPUÉS» de las pruebas (a), (b) y (c); la latencia no empeora de forma perceptible. Cualquier diferencia se reporta tal cual, sin interpretarla a favor.
 c. **Aislamiento (con una segunda cuenta que NO esté en la lista, si el CLO la facilita):** la misma pregunta de la prueba (a) debe seguir yendo por v2 (mismo resultado que el ANTES). Si no hay segunda cuenta, se deja constancia de que el aislamiento no se probó por E2E y se apoya solo en la lógica de `isFlagEnabledForUser` y sus pruebas.
 d. **Recuperación aislada DESPUÉS (solo lectura):** `remedir-m-hnsw.ts --rpc --etiqueta despues --comparar <antes.json>` para constatar que ni los conteos ni el p95 de v3 empeoraron.
 
 ## Criterios de reversión (objetivos)
 
-Se apaga el flag y se informa de inmediato si: (a) el chat da error en la pasada DESPUÉS; (b) el art. 45 deja de aparecer como PRIMARY en la prueba (a) o aparece contenido de otro país como PRIMARY; (c) la prueba (b) presenta contenido de Honduras como si fuera del país nombrado, o cita artículos de ese país sin respaldo; (d) el p95 de v3 medido en el paso 1d supera 500 ms.
+Se apaga el flag y se informa de inmediato si: (a) el chat da error en la pasada DESPUÉS; (b) el art. 45 deja de aparecer como PRIMARY en la prueba (a) o aparece contenido de otro país como PRIMARY; (c) la prueba (b) (Belice) no devuelve el mensaje de jurisdicción no habilitada, o realiza búsqueda o cita fragmentos de cualquier país; (d) la prueba (c) (Guatemala) cita derecho hondureño, presenta contenido de Honduras como si fuera de Guatemala, o cita artículos de Guatemala sin respaldo en fuentes recuperadas (lo correcto es responder con fuentes de Guatemala o abstenerse); (e) el p95 de v3 medido en el paso 1d supera 500 ms.
 
 **Apagar [ESCRIBE] — reversión aprobada: `DELETE`** (vuelve al estado «sin fila»). Mismo modo `psql -v ON_ERROR_STOP=1`:
 
