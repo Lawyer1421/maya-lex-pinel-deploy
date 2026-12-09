@@ -2,6 +2,8 @@
 
 **Estado:** PROGRAMADA. Sin trabajo de carga. Espera el **texto oficial de La Gaceta** que aportará el CLO (la copia local no trae numeración impresa en 81 de 95 artículos; ver [D1](../2026-12-08-hn-ola18-d1/DIAGNOSTICO_D1_FUENTES_OLA18.md)).
 
+**Resolución del CLO (2026-12-08):** los candidatos colaterales del CPC art. 921 (LOAT 116–119, Ley de Propiedad 91, 92, 110, 111 y Código Civil 511–517, 522, 553) quedan **registrados sin aplicar**, en espera de La Gaceta del D.161-2000 que aportará el CLO.
+
 ## Candidato registrado de corrección de vigencia (no ejecutado)
 
 **LOAT arts. 116–119** (Título IX, «De los jueces y árbitros»), hoy **vigentes** en producción (`OLA12_LOAT_2007_01`, `es_norma_vigente = true`). La derogatoria 3 del D.161-2000 los deroga. Se ejecuta **junto con la OLA 19**, una vez verificada la Gaceta oficial, como corrección separada tipo C3 y con autorización del CLO. Hasta entonces no se corrige nada.

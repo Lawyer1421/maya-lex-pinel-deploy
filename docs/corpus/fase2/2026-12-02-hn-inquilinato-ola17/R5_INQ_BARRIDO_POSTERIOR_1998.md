@@ -11,7 +11,7 @@
 | 59, 60 | Reformados por el D.866 **y** derogados por el CPC | CONTEXT derogado (redacción D.866) + histórica de 1966 |
 | 61, 62, 63, 64, 66, 67, 72 | Procedimiento | CONTEXT derogado, texto íntegro |
 
-Consecuencia: 100 filas = **82 PRIMARY vigentes** + 9 PRIMARY derogados (CONTEXT) + 9 históricas (CONTEXT). Esto se aparta de la literalidad «91 vigentes» de D5(a) y requiere confirmación del CLO (pliego §6, D5(f)).
+Consecuencia: 100 filas = **82 PRIMARY vigentes** + 9 PRIMARY derogados (CONTEXT) + 9 históricas (CONTEXT). Ajuste de la literalidad «91 vigentes» de D5(a), **aprobado por el CLO el 2026-12-08** (pliego §6, D5(f)).
 
 ## 2. Candidatos colaterales (no ejecutados)
 
@@ -33,4 +33,4 @@ El mismo art. 921 del CPC deroga además normas ya cargadas, cuya vigencia en pr
 
 - No se tuvo acceso a La Gaceta ni al archivo del Congreso posterior a 1998: **no se descarta otra reforma o derogación expresa**.
 - No se barrieron leyes que no están en el corpus.
-- Por eso R5-INQ queda **parcialmente cerrada**: el hallazgo del CPC está incorporado; el límite se conserva en la metadata de las 100 filas.
+- El hallazgo del CPC está incorporado. **El CLO aceptó expresamente este alcance acotado el 2026-12-08** (corpus disponible + CPC 921(5), sin archivo completo de La Gaceta posterior a 1998); el límite consta en la metadata de las 100 filas.

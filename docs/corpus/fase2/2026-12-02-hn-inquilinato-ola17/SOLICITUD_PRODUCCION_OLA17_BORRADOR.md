@@ -1,6 +1,6 @@
 # Solicitud de paso a producción · OLA 17 · Ley de Inquilinato · BORRADOR (2026-12-08)
 
-**ESTADO: BORRADOR. NO ES UNA AUTORIZACIÓN. NO SE PUEDE EJECUTAR.** Producción (`thgrhueckkjdutjvcufp`) y paso 99: **sin autorizar**. Este borrador solo queda listo para tu firma cuando se cumplan las condiciones de §3; a 2026-12-08 (tarde) **C3, C4 y C7 están cumplidas o avanzadas provisionalmente**; C2, C5, C6, C8 y C9 siguen pendientes.
+**ESTADO: BORRADOR. NO ES UNA AUTORIZACIÓN. NO SE PUEDE EJECUTAR.** Producción (`thgrhueckkjdutjvcufp`) y paso 99: **sin autorizar**. Este borrador solo queda listo para tu firma cuando se cumplan las condiciones de §3; a 2026-12-08 (tarde) **C3, C4 y C7 están cumplidas**; C2 está **parcial** (resoluciones del CLO registradas; falta la firma formal de D5–D8); C5, C6, C8 y C9 siguen pendientes.
 
 ## 1. Objeto
 
@@ -20,11 +20,11 @@ Solicitar la autorización expresa del CLO para cargar en producción, como V5, 
 |---|---|---|
 | C1 | Expediente firmado y carga de borrador en staging | **Cumplida** (2026-12-02; auditoría de solo lectura) |
 | C2 | Decisión del CLO sobre D5 a D8 del pliego (firma en la línea **Estado**) | **Pendiente** |
-| C3 | Generación del paquete V5 con huellas completas | **Cumplida provisionalmente** (`scripts/olas/ola17-linq.ts`; huellas en pliego §4; cambian si cambia una decisión) |
-| C4 | Ensayo PGlite superado | **Superado: 43 comprobaciones** (2026-12-08). La no regresión 17/17 se verifica al firmar |
+| C3 | Generación del paquete V5 con huellas completas | **Cumplida** (`scripts/olas/ola17-linq.ts`; paquete regenerado desde exportación LF limpia; huellas definitivas en pliego §4; cambian solo si cambia una decisión) |
+| C4 | Ensayo PGlite superado | **Superado: 43 comprobaciones**, repetido sobre la exportación LF (2026-12-08). La no regresión 17/17 de `verificar-firmadas.ts` se verifica tras la carga y el PR R4 |
 | C5 | Staging V4 limpio: reversión por lote del borrador (por orden del CLO) y carga del paquete V5, ejecutada por el operador | **Pendiente** |
 | C6 | Auditoría de solo lectura de staging (§9 del pliego) | **Pendiente** |
-| C7 | Decisión sobre la reserva R5-INQ | Barrido hecho ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)): 9 artículos derogados expresamente por el CPC 921(5). **Falta que el CLO acepte el límite restante** (sin acceso a La Gaceta) |
+| C7 | Decisión sobre la reserva R5-INQ | Barrido hecho ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)): 9 artículos derogados expresamente por el CPC 921(5). **Cumplida:** el CLO aceptó el límite restante (sin archivo completo de La Gaceta posterior a 1998) el 2026-12-08 |
 | C8 | PR de código R4 (registro del instrumento) preparado para desplegar justo después de la carga; mientras tanto las filas salen CONTEXT (falla cerrado) | **Pendiente** |
 | C9 | Respaldo de seguridad en producción antes del paso 1 (paso 0 del paquete) | **Pendiente** (parte del paquete) |
 
@@ -53,7 +53,7 @@ No escribe en ninguna base de datos; no usa `/api/chat` ni `/api/rag`; no toca `
 
 ## 8. Decisión del CLO
 
-☐ Autorizo el paso a producción (pasos 0 a 3) de la OLA 17 **una sola vez**, con el manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf` (provisional: se confirma al firmar), después de la auditoría de staging.
+☐ Autorizo el paso a producción (pasos 0 a 3) de la OLA 17 **una sola vez**, con el manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf` (definitivo; el CLO lo confirma al firmar), después de la auditoría de staging.
 ☐ No autorizo.
 
 Firma: ______________________ · Fecha: ____________

@@ -14,7 +14,7 @@
 | Origen técnico | Word → PostScript → Ghostscript 7.05, 12-may-2003; membrete «Corte Suprema de Justicia» | Título de metadatos: «OEA :: SAJ :: DDI :: Arbitraje Comercial Internacional: Ejecutoriedad de Laudos»; creado con PScript5 y regenerado con iLovePDF el 23-feb-2026 (el «repaired») |
 | Capa de texto | Nativa en las 33 páginas (1,040 a 2,156 caracteres por página); sin imágenes de contenido | Nativa en las 22 páginas; sin imágenes; fuente Courier (transcripción mecanografiada) |
 | Instrumento real | **Decreto No. 189-87**, 20-nov-1987; vigencia el 1-jul-1988 (art. 136) | **«Ley de Conciliación y Arbitraje (Decreto 161-2000)»**; aprobada el 17-oct-2000, sancionada el 29-dic-2000; vigencia 20 días tras su publicación |
-| Testigo oficial | **No.** Sin número de La Gaceta; la llamada «La Gaceta¹» del art. 136 no trae su nota; sin firmas | **No.** Sin número de La Gaceta; transcripción mecanografiada con metadatos de la OEA, no la edición oficial |
+| Testigo oficial | **No.** Copia de la Corte Suprema (2003). **Corregido 2026-12-08:** la nota al pie del art. 136, dibujada sin capa de texto, dice «La Gaceta número 25416 de fecha 31 de diciembre de 1987» (ver [informe de cotejo](REPORTE_COTEJO_D1_JCA_OLA18.md)); sin firmas | **No.** Sin número de La Gaceta; transcripción mecanografiada con metadatos de la OEA, no la edición oficial |
 | Nombre | Coincide con el inventario | El inventario dice «Ley de **Arbitraje y Conciliación**»; el texto se titula «**Conciliación y Arbitraje**» |
 
 ## 2. Integridad estructural y completitud de artículos
@@ -23,7 +23,7 @@
 - **136 artículos** con marcador `Artículo N.`, del 1 al 136, **sin faltantes, sin duplicados y en orden**.
 - Hay 139 coincidencias a inicio de línea; tres (las líneas del art. 56 → «Artículo 17», del art. 58 → «Artículo 46» y la repetición «Artículo 106») son **remisiones internas** que el texto parte en dos líneas, no artículos nuevos. Descartadas.
 - 5 títulos (Primero a Quinto). Caracteres de reemplazo (U+FFFD): 0. Ninguna página vacía.
-- **Falta el cierre oficial**: tras «a los veinte días del mes de Noviembre de mil novecientos ochenta y siete» no hay firmas, ni la nota de La Gaceta (la llamada «¹» queda sin texto).
+- **Falta el cierre oficial**: tras «a los veinte días del mes de Noviembre de mil novecientos ochenta y siete» no hay firmas. *Corrección 2026-12-08:* la nota «¹» sí existe en la imagen de la página 33 («La Gaceta número 25416 de fecha 31 de diciembre de 1987»); no estaba en la capa de texto.
 - **Sin anotaciones de reforma**, aunque la copia es de 2003. El art. 4(a) de la copia es el original; el art. 95 de la ley de arbitraje (§2.2) lo **reforma** en 2000 («…o las cuestiones arbitrales a la que se haya sometido el estado»). Es decir, **la copia de 2003 no incorpora una reforma conocida de 2000**. Se necesita un barrido de reformas posteriores (análogo a la reserva R2-RRGM de la OLA 16) antes de clasificar vigencia.
 - El art. 134 declara supletorios el **Código de Procedimientos Civiles** y la Ley de Organización y Atribuciones de los Tribunales; la relación con el vigente CPC (D.211-2006, ya en producción) y la LPA (OLA 13) requiere dictamen del CLO.
 

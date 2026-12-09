@@ -12,7 +12,7 @@
 |---|---|
 | Archivo | `LEY DE JURISDICCIÓN DE LO CONTENCIOSO Y ADMINISTRATIVO.pdf` |
 | SHA-256 del PDF | `10ab9ac8310b8db9a4e71cdf488071ac297d155f13c981515dd76ba13cfd1379` |
-| Testigo | **Único**, copia de la Corte Suprema de Justicia (2003), **sin número de La Gaceta ni firmas** |
+| Testigo | **Único**, copia de la Corte Suprema de Justicia (2003), sin firmas; su nota al pie del art. 136 cita La Gaceta **25416, 31-dic-1987** (dato de la copia, no edición oficial) |
 | Texto preliminar | [`JCA_D189-87_articulado_preliminar.txt`](JCA_D189-87_articulado_preliminar.txt) · SHA-256 `01670c68ec00c0a6c5ec563036428ca029e2554912c7c2db9e4b8d91122c7d57` · 61,005 bytes |
 | Huella por artículo | [`JCA_D189-87_articulos_sha256.csv`](JCA_D189-87_articulos_sha256.csv) (136 filas) |
 | Método | Capa de texto nativa; marcador `Artículo N.` consecutivo 1–136; se descartaron 65 líneas de encabezado de Título/Capítulo/Sección (solo encabezados; verificado) |
@@ -20,8 +20,8 @@
 ## 2. D1 · Cotejo (estado)
 
 - **Estructura:** 136 artículos, consecutivos, sin faltantes ni duplicados; 5 títulos; 0 caracteres de reemplazo.
-- **Cotejo línea por línea contra las páginas renderizadas: PENDIENTE.** La capa de texto es nativa (no OCR), lo que reduce el riesgo, pero con testigo único la lección de la OLA 16 exige proofreading completo antes de firmar D2. No se declara cotejado.
-- **Incidencias abiertas (a reportar al CLO tras el cotejo):** ninguna detectada hasta ahora fuera de las ya conocidas del D1: sin cierre oficial (la llamada «¹» del art. 136 no trae nota), sin firmas.
+- **Cotejo ejecutado 2026-12-08:** [informe](REPORTE_COTEJO_D1_JCA_OLA18.md). 0 diferencias de palabras entre dos extractores del PDF y el texto preliminar, sin cortes ni anexos, comprobación visual de dos páginas. **Limitación:** no se comparó cada una de las 33 páginas contra su imagen.
+- **Incidencias:** (1) el D1 erró al decir que no había número de Gaceta: la nota del art. 136 existe en la imagen (corregido); (2) art. 101 remite al art. 349 del Código Penal de la época; (3) erratas del original conservadas («lo daños», «defensa previas»); (4) art. 134, supletoriedad, para dictamen.
 
 ## 3. Reserva del art. 4(a), acotada
 
@@ -48,10 +48,19 @@ El art. 95 del D.161-2000 (Ley de Conciliación y Arbitraje) lo reforma con el a
 
 | Decisión | Propuesta | Firma |
 |---|---|---|
-| D1 | Aceptar el D1 de fuentes y el texto preliminar (sujeto al cotejo línea por línea del §2) | ☐ |
+| D1 | Aceptar el D1 de fuentes (corregido) y el texto preliminar cotejado en el informe | ☐ |
 | D2 | Texto de trabajo = texto preliminar tras cotejo; art. 4(a) con redacción original y R1-JCA | ☐ |
 | D3 | Clasificación: 136 PRIMARY, `TRUE_PRESUNTA`, `fuente_tipo = codigo`, `materia` por confirmar (propuesta `04_ADMINISTRATIVO` o la vigente en el catálogo), `revision_pendiente = false`; vigencia no oficial; `vigente_desde = 1988-07-01` solo si el CLO acepta el art. 136 como fuente (no consta fecha de Gaceta) | ☐ |
 | D4 | Reservas R1-JCA, R2-JCA, R3-JCA, R4, R5-JCA; barrido de reformas posteriores antes de generar huellas finales | ☐ |
+
+**Fórmula de firma (para que el CLO la copie en la línea Estado cuando decida; Claude no la escribe):**
+
+```
+**Estado D1:** FIRMADA (<fecha>, Abg. y Not. Fredy Omar Pinel Flores, CLO)
+**Estado D2:** FIRMADA (<fecha>, …, CLO) · con la reserva R1-JCA (art. 4(a))
+**Estado D3:** FIRMADA (<fecha>, …, CLO)
+**Estado D4:** FIRMADA (<fecha>, …, CLO) · con las reservas R1-JCA, R2-JCA, R3-JCA, R4 y R5-JCA
+```
 
 D5–D8 (generador V5, ensayo PGlite, staging, producción) se redactan después de la firma de D1–D4, con el mismo flujo de la OLA 17. Ninguna escritura sin autorización expresa.
 

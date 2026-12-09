@@ -1,8 +1,8 @@
 # Pliego D5–D8 · OLA 17 · Ley de Inquilinato (Decreto Legislativo No. 50, 24-ago-1966) · BORRADOR
 
-**Estado:** BORRADOR · PENDIENTE DE REVISIÓN Y FIRMA DEL CLO · no autoriza ninguna escritura
+**Estado:** BORRADOR · RESOLUCIONES DEL CLO REGISTRADAS (2026-12-08) · FIRMA DE D5–D8 PENDIENTE · no autoriza ninguna escritura
 
-**Actualización 2026-12-08 (tarde):** D5(a) aprobado por el CLO; R5-INQ barrida ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)); paquete V5 generado y ensayado (`scripts/olas/ola17-linq.ts`, 43 comprobaciones). Las huellas de §4 son **provisionales hasta la firma**: cualquier cambio de decisión las altera.
+**Resoluciones del CLO (2026-12-08, sobre el PR #200):** D5(a) aprobado con ajuste expreso (82 vigentes + 9 derogados por CPC 921(5) + 9 históricas `…-TEXTO-1966`); corte del art. 91 aprobado (276 caracteres); arts. 59 y 60 con doble registro no vigente aprobados; **R5-INQ aceptada con su alcance acotado** ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). El paquete V5 se regeneró desde una exportación LF limpia de la rama (`git archive`, sin conversión CRLF) y el ensayo PGlite volvió a superar **43 comprobaciones**: las huellas de §4 son las **definitivas** para esta versión de decisiones (idénticas a las de la primera corrida). La firma formal de D5–D8 sigue pendiente; cualquier cambio de decisión las altera.
 
 **Fecha de corte:** 2026-12-08 · **Instrumento:** `HN:LEY_INQUILINATO` · **Lote en staging (borrador):** `OLA17_INQUILINATO_2026_12_02` (91 filas, ocultas)
 **Documentos hermanos:** [expediente firmado](EXPEDIENTE_OLA17_INQUILINATO.md) · [auditoría de staging](AUDITORIA_STAGING_OLA17.md) · [borrador de solicitud de producción](SOLICITUD_PRODUCCION_OLA17_BORRADOR.md)
@@ -14,8 +14,8 @@
 - La OLA 17 firmada el 2026-12-02 cargó en staging un **borrador de una sola pasada** (`01_staging_carga.sql`, `9e8c0d6b…`): 91 filas ocultas, sin vigencia declarada. **No es un lote V5/V4**: no sigue el esquema de las OLA 1 a 16 (ver §2).
 - Para que en producción las búsquedas recuperen los artículos vigentes, las filas deben cargarse como V5 (visibles y vigentes) y el instrumento debe registrarse en el código (D8). Hoy no existe ese paquete; **este pliego lo define y propone**, y su generación y ensayo son trabajo previo a la firma (§4, §5).
 - La auditoría de este borrador encontró **un punto que impide pasar el lote tal cual**: en los 9 artículos reformados por el Decreto 866 (21, 27, 28, 58, 59, 60, 68, 71 y 74), el texto cargado es la **redacción original de 1966**, no la reformada. Cargarlos como «vigentes» con la redacción superada sería un error jurídico (§2, H1).
-- **Resultado del barrido R5-INQ:** el art. 921(5) del CPC (D.211-2006) **deroga expresamente** los arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 de esta ley. Por tanto el paquete es de **100 filas = 82 PRIMARY vigentes + 9 PRIMARY derogados (CONTEXT) + 9 históricas CONTEXT**, no «91 vigentes». Es una desviación de la literalidad de D5(a) que el CLO debe confirmar (§6, D5(f)).
-- **H0 (nuevo):** la fila del art. 91 del borrador contiene 17,786 caracteres porque arrastra el texto del D.866 completo; el generador la corta en «DECRETO NUMERO 866» (art. 91 = 276 caracteres). El CLO debe confirmar el corte (§6, D5(g)).
+- **Resultado del barrido R5-INQ:** el art. 921(5) del CPC (D.211-2006) **deroga expresamente** los arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 de esta ley. Por tanto el paquete es de **100 filas = 82 PRIMARY vigentes + 9 PRIMARY derogados (CONTEXT) + 9 históricas CONTEXT**, no «91 vigentes». Es un ajuste de la literalidad de D5(a), **aprobado por el CLO el 2026-12-08** (§6, D5(f)).
+- **H0 (nuevo):** la fila del art. 91 del borrador contiene 17,786 caracteres porque arrastra el texto del D.866 completo; el generador la corta en «DECRETO NUMERO 866» (art. 91 = 276 caracteres). Corte **aprobado por el CLO el 2026-12-08** (§6, D5(g)).
 - Reservas que **se conservan íntegras**: copias locales A y B sin testigo oficial; artefactos literales del art. 51 (`seren`, `articulo`, `desearen`); ningún artículo declara vigencia oficial (§7).
 
 ## 1. Antecedentes firmados (no se reabren)
@@ -67,7 +67,7 @@ El **embedding** debe recalcularse: cambia el texto de 9 filas y se añaden 9; e
 
 Las del borrador están en §1. Las del paquete V5 **no existen todavía**: hay que generarlas con un generador nuevo sobre `scripts/olas/paquete-ola.ts` (sin cambios en este), por ejemplo `scripts/olas/ola17-linq.ts`, en un PR de código **sin escrituras en bases de datos**. Se completarán en esta tabla, con el SHA-256 completo que el ejecutor exige citar:
 
-| Destino | Paso | Archivo | SHA-256 completo (provisional) | Firma |
+| Destino | Paso | Archivo | SHA-256 completo (definitivo) | Firma |
 |---|---|---|---|---|
 | staging | 0 | `00_retiro_borrador_staging.sql` (opción A de D7; guardas: lote nuevo ausente, 91 filas ocultas del borrador, ROW_COUNT=91) | `fa87a1052c38d3975cd1748c129fc8f67eebf9cf9a524f36ef6824c6c9da9396` | por orden del CLO |
 | staging | 1 | `01_insert_staging.sql` | `10773bfa8304ed4efa6ad381d1add090ec0f231e93056d513db07e50334b5a7c` | no |
@@ -86,7 +86,7 @@ Las del borrador están en §1. Las del paquete V5 **no existen todavía**: hay 
 | — | — | texto de trabajo (`texto_sha256`) | `8206d49024844a00b91229f2f1d9535dbc2c4bd8acb16be0744940255afae63a` | — |
 | — | — | `manifiesto_articulos_V5.json` (versionado en esta carpeta) | `88740bb485f29e8c7be988ed9760845cab6a22d5a74ebd9ac8fa77466810a51a` | — |
 
-Generadas con `npx tsx scripts/olas/ola17-linq.ts --ensayar` (dos corridas dan las mismas huellas). El paquete en sí (`out/ola17-linq/paquete`) no se versiona: es regenerable. El generador no escribe en ninguna base de datos.
+Generadas con `npx tsx scripts/olas/ola17-linq.ts --ensayar`; verificadas también sobre una exportación LF limpia de la rama (`git archive`), con huellas idénticas. El paquete en sí (`out/ola17-linq/paquete`) no se versiona: es regenerable. El generador no escribe en ninguna base de datos.
 
 ## 5. Ensayo requerido (PGlite, sin tocar ninguna base) · **superado: 43 comprobaciones**
 
@@ -109,8 +109,8 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 - **(c)** `fuente_tipo = codigo`, nombre de fuente del instrumento y metadata del esquema OLA 13–16 (H2–H4).
 - **(d)** `revision_pendiente = false` en los 100.
 - **(e)** Art. 26 (párr. 3) y art. 90: texto literal conservado con constancia, sin borrarlo (H8).
-- **(f)** *Nuevo, para confirmar:* arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 derogados expresamente por el CPC 921(5): quedan como CONTEXT derogado con texto íntegro (no se borra), no como PRIMARY vigentes.
-- **(g)** *Nuevo, para confirmar:* corte del art. 91 en «DECRETO NUMERO 866» (H0).
+- **(f)** *Aprobado por el CLO 2026-12-08:* arts. 59, 60, 61, 62, 63, 64, 66, 67 y 72 derogados expresamente por el CPC 921(5): quedan como CONTEXT derogado con texto íntegro (no se borra), no como PRIMARY vigentes.
+- **(g)** *Aprobado por el CLO 2026-12-08:* corte del art. 91 en «DECRETO NUMERO 866» (H0).
 
 **D6 · Embeddings y SQL.** Recalcular (§3); los SQL de §4 con sus huellas completas; `prod/99_reversion_prod.sql` sin autorizar.
 
@@ -132,7 +132,7 @@ El generador no se acepta hasta que el ensayo supere, como mínimo:
 | R2-INQ | El número de La Gaceta del D.866 está en blanco en la copia A; el texto del D.131-98 solo se conoce por la cita en la copia A | **Abierta** |
 | R3-INQ | Artefactos de B en el art. 51 (`seren`, `articulo`, `desearen`): conservados y marcados, sin corregir | **Abierta** |
 | R4 | Registro del instrumento en el código | **Abierta**, PR posterior a la carga; mientras tanto las filas salen CONTEXT (falla cerrado) |
-| R5-INQ | Barrido documental de reformas o derogaciones posteriores a 1998 ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). Encontró la derogación **expresa** de 9 artículos por el CPC 921(5) (ya aplicada en el paquete). **Limitado a las fuentes del equipo y del corpus**: no se vio La Gaceta ni el archivo del Congreso posterior a 1998 | **Parcialmente cerrada.** Se conserva en la metadata de las 100 filas como límite del barrido; el CLO decide si la acepta |
+| R5-INQ | Barrido documental de reformas o derogaciones posteriores a 1998 ([informe](R5_INQ_BARRIDO_POSTERIOR_1998.md)). Encontró la derogación **expresa** de 9 artículos por el CPC 921(5) (ya aplicada en el paquete). **Limitado a las fuentes del equipo y del corpus**: no se vio La Gaceta ni el archivo del Congreso posterior a 1998 | **Aceptada por el CLO (2026-12-08)** con su alcance acotado; consta en la metadata de las 100 filas |
 
 ## 8. Decisiones para firma
 
