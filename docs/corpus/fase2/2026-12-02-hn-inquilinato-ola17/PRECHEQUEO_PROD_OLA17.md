@@ -2,9 +2,17 @@
 
 **Naturaleza:** un único `SELECT` sobre producción; ninguna escritura, `feature_flags` intacto. Se ejecutó **antes** de cualquier orden de carga, como línea base inmediata previa al despliegue de los pasos 0–3 (el CLO decide el momento; si pasa tiempo o cambia algo, se repite).
 **SQL exacto:** [PRECHEQUEO_PROD_OLA17.sql](PRECHEQUEO_PROD_OLA17.sql) · SHA-256 del archivo (LF, 0 CR): `ecc1a020f357cdf3743a64e69fd6e9d1dacae38ed594cd30de13ed9b6260097c` (la consulta se envió con el texto íntegro del archivo, comentarios incluidos).
-**Proyecto:** `thgrhueckkjdutjvcufp` (producción, `mayalex-ia-pinel-hn`). El ref **no se puede leer desde SQL**: es el proyecto al que se dirigió la llamada; `current_database()` devuelve el nombre de la base (`postgres`), igual en todos los proyectos de Supabase. La identidad del destino se corrobora además por el contenido (92,413 filas y los hashes propios de producción, distintos de staging: 1,449 filas y v2 `d03fce83…`).
+**Proyecto:** `thgrhueckkjdutjvcufp` (producción, `maya-lex-ia-pinel-hn`). El ref **no se puede leer desde SQL**: es el proyecto al que se dirigió la llamada; `current_database()` devuelve el nombre de la base (`postgres`), igual en todos los proyectos de Supabase. La identidad del destino se corrobora además por el contenido (92,413 filas y los hashes propios de producción, distintos de staging: 1,449 filas y v2 `d03fce83…`).
 
 ## Salida cruda
+
+**Corrida vigente (repetición, `2026-12-09 23:03:54.466639+00`)**, previa a la batería «ANTES» ([BATERIA_30_ANTES_PROD_OLA17.md](BATERIA_30_ANTES_PROD_OLA17.md)):
+
+```json
+[{"ts_servidor":"2026-12-09 23:03:54.466639+00","base":"postgres","total_filas":92413,"filas_ola17":0,"filas_ola18":0,"filas_ley_inquilinato":0,"tabla_respaldo_existente":null,"md5_v2":"ad99a36b16681b09dc5a4a9f054422d6","md5_v3":"014170b079719e734134dee986f7b28b","feature_flags_filas":9,"huella_feature_flags_md5":"d3ac8ca216813840e9ef9ed7f440a806"}]
+```
+
+Corrida anterior (`2026-12-09 22:50:29.90433+00`), mismos valores:
 
 ```json
 [{"ts_servidor":"2026-12-09 22:50:29.90433+00","base":"postgres","total_filas":92413,"filas_ola17":0,"filas_ola18":0,"filas_ley_inquilinato":0,"tabla_respaldo_existente":null,"md5_v2":"ad99a36b16681b09dc5a4a9f054422d6","md5_v3":"014170b079719e734134dee986f7b28b","feature_flags_filas":9,"huella_feature_flags_md5":"d3ac8ca216813840e9ef9ed7f440a806"}]
