@@ -46,9 +46,9 @@ describe('PLANES_V2 — qué planes invocan PayPal y con qué tier (Pruebas 1, 2
 
   it('nombres y precios no fueron alterados por esta conexión de checkout', () => {
     expect(PLANES_V2.map((p) => [p.nombre, p.precio, p.periodo])).toEqual([
-      ['Explorar', 'Gratis', ''],
-      ['Académico', 'USD 9', '/mes'],
-      ['Premium', 'USD 15', '/mes'],
+      ['Explorar', 'USD $0', '/ mes'],
+      ['Académico', 'USD $9', '/ mes'],
+      ['Premium', 'USD $15', '/ mes'],
       ['Bufete', 'Personalizado', ''],
       ['Universidad', 'Personalizado', ''],
     ]);

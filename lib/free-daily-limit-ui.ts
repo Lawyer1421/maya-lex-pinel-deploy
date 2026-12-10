@@ -7,13 +7,13 @@ export const FREE_DAILY_LIMIT_COPY = {
     {
       id: 'academico' as const,
       label: 'Académico',
-      precio: 'USD 9/mes',
+      precio: 'USD $9 / mes',
       paypalTier: 'academico' as const,
     },
     {
       id: 'premium' as const,
       label: 'Premium',
-      precio: 'USD 15/mes',
+      precio: 'USD $15 / mes',
       paypalTier: 'pro' as const,
     },
   ],

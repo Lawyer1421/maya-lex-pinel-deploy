@@ -58,7 +58,7 @@ export default async function DiagnosticoDemoPage({
                 href="/pricing?plan=pro"
                 className="rounded-xl bg-jade-deep px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-jade/20 transition hover:bg-jade-dark"
               >
-                Suscribirme al Plan Notarial — $15/mes
+                Suscribirme al Plan Notarial — USD $15 / mes
               </Link>
               <Link
                 href="/exequatur/diagnostico-demo"

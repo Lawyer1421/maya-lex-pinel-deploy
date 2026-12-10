@@ -53,8 +53,8 @@ export default function OfertaExequatur({ eligibleTier = false }: { eligibleTier
             <p className="mt-1 text-sm text-ivory-muted">Facturado como Plan Premium — {LIMITES_PREMIUM.diario} consultas/día (hasta {formatoEntero(LIMITES_PREMIUM.mensual)} al mes) incluidas en toda la plataforma.</p>
           </div>
           <p className="flex items-baseline gap-1">
-            <span className="font-serif text-4xl font-bold text-ivory">USD 15</span>
-            <span className="text-sm text-ivory-muted">/mes</span>
+            <span className="font-serif text-4xl font-bold text-ivory">USD $15</span>
+            <span className="text-sm text-ivory-muted">/ mes</span>
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export default function OfertaExequatur({ eligibleTier = false }: { eligibleTier
             href="/pricing?plan=pro"
             className="w-full rounded-xl bg-jade-deep px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-jade/20 transition hover:bg-jade-dark focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian sm:w-auto"
           >
-            Suscribirme al Plan Notarial — $15/mes
+            Suscribirme al Plan Notarial — USD $15 / mes
           </Link>
           <Link
             href="/exequatur/diagnostico-demo"

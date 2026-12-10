@@ -7,6 +7,7 @@ import EstadoPagoBanner from '@/components/EstadoPagoBanner';
 import VerificarSuscripcionButton from '@/components/VerificarSuscripcionButton';
 import CancelarSuscripcionButton from '@/components/CancelarSuscripcionButton';
 import { resolveCurrentAccess } from '@/lib/paypal/access';
+import { EMPRESA } from '@/lib/config/company';
 import { proveedorDeFila, puedeCancelar } from '@/lib/billing/proveedor';
 import { buildUserIdentifierFromEmail, fechaDiaHn } from '@/lib/rate-limit';
 
@@ -210,7 +211,7 @@ export default async function CuentaPage({
         </div>
 
         <p className="text-center text-white/20 text-xs mt-8">
-          ¿Preguntas? <a href="mailto:contacto@abogadofredypinelfirmalegal.com" className="text-jade/50 hover:text-jade transition-colors">contacto@abogadofredypinelfirmalegal.com</a>
+          ¿Preguntas? <a href={`mailto:${EMPRESA.correo}`} className="text-jade/50 hover:text-jade transition-colors">{EMPRESA.correo}</a>
         </p>
       </div>
     </main>

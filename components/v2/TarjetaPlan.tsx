@@ -1,6 +1,7 @@
 import type { PlanV2 } from './planes-data';
 import PayPalSubscribeButton from '@/app/components/PayPalSubscribeButton';
 import StripeCheckoutButton from '@/app/components/StripeCheckoutButton';
+import InsigniasTarjetas from './InsigniasTarjetas';
 
 export default function TarjetaPlan({
   plan,
@@ -44,7 +45,7 @@ export default function TarjetaPlan({
           {plan.precio}
         </span>
         {plan.periodo && <span className="text-sm text-ivory-muted">{plan.periodo}</span>}
-        {plan.precioLempiras && <span className="w-full text-sm text-ivory-muted">≈ {plan.precioLempiras}{plan.periodo}</span>}
+        {plan.precioLempiras && <span className="w-full text-sm text-ivory-muted">≈ {plan.precioLempiras} {plan.periodo}</span>}
       </p>
 
       {!compacta && (
@@ -78,6 +79,7 @@ export default function TarjetaPlan({
               className="mt-2 border border-obsidian-medium bg-obsidian text-ivory hover:border-jade/40 focus-visible:ring-2 focus-visible:ring-jade"
             />
           )}
+          <InsigniasTarjetas />
         </>
       ) : (
         <a

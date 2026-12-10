@@ -11,6 +11,10 @@ export const ALIAS_REDIRECTS: ReadonlyArray<{
   { source: '/precios', destination: '/pricing', permanent: true },
   { source: '/planes', destination: '/pricing', permanent: true },
   { source: '/cobertura', destination: '/cobertura-juridica', permanent: true },
+  // Aliases de la política de reembolsos y cancelación (URL pública estable de la política de reembolsos).
+  { source: '/refund', destination: '/reembolsos', permanent: true },
+  { source: '/reembolsos-y-cancelacion', destination: '/reembolsos', permanent: true },
+  { source: '/cancelacion', destination: '/reembolsos', permanent: true },
 ];
 
 /** URLs reales que deben anunciarse en sitemap.xml (200). */
@@ -25,6 +29,7 @@ export const RUTAS_MARKETING_PUBLICAS: readonly string[] = [
   '/recursos',
   '/privacidad',
   '/terminos',
+  '/reembolsos',
   '/login',
   '/soluciones/abogados',
   '/soluciones/notarios',
