@@ -5,7 +5,7 @@ import { EMPRESA } from '@/lib/config/company';
 export const metadata: Metadata = {
   title: 'Política de Privacidad — MAYA LEX IA',
   description:
-    'Cómo Maya Lex (Maya Lex Global LLC) recopila, usa y protege los datos personales y documentos de sus usuarios en Honduras.',
+    'Cómo Maya Lex (MAYA LEX GLOBAL LLC) recopila, usa y protege los datos personales y documentos de sus usuarios en Honduras.',
 };
 
 const VIGENCIA = '10 de diciembre de 2026';

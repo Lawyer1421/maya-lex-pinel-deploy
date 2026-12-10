@@ -2,11 +2,10 @@
  * Datos corporativos y de contacto de Maya Lex: ÚNICA fuente para el pie de página, /terminos, /privacidad, /reembolsos,
  * /pricing y los enlaces de contacto. No duplicar estos valores en componentes.
  *
- * PENDIENTE DE CONFIRMAR POR EL TITULAR antes de publicar:
- *  - `telefonoE164`: número principal de soporte y WhatsApp. Se lee primero de NEXT_PUBLIC_WHATSAPP_NUMBER; si no está
- *    definida (o no es un número E.164 válido) se usa +50433626207. El secundario (+50495553064) es fijo.
- *  - `correo`: es el correo corporativo que ya usaban /cuenta y los planes Bufete/Universidad. Si se prefiere
- *    contacto@mayalexhn.com, es un único cambio aquí.
+ * Notas:
+ *  - `telefonoE164`: número principal de soporte y WhatsApp (+50433626207); puede sobrescribirse con NEXT_PUBLIC_WHATSAPP_NUMBER
+ *    (si es un número E.164 válido). El secundario (+50495553064) es fijo.
+ *  - `correo`: correo corporativo único del sitio.
  */
 
 const TELEFONO_PRINCIPAL = '+50433626207';
@@ -30,7 +29,7 @@ export const EMPRESA = Object.freeze({
   razonSocial: 'MAYA LEX GLOBAL LLC',
   dominio: 'mayalexhn.com',
   constitucion: 'Wyoming, EE. UU.',
-  atribucion: 'Maya Lex es una plataforma SaaS operada por Maya Lex Global LLC (Wyoming, EE. UU.).',
+  atribucion: 'Maya Lex es una plataforma SaaS operada por MAYA LEX GLOBAL LLC (Wyoming, EE. UU.).',
   correo: 'contacto@abogadofredypinelfirmalegal.com',
   telefonoE164,
   telefonoVisible: telefonoLegible(telefonoE164),

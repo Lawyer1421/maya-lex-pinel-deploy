@@ -119,10 +119,12 @@ export default function Page() {
       <section>
         <h2>10. Entidad contratante, ley aplicable y jurisdicción</h2>
         <p>
-          El contrato de suscripción SaaS se celebra con <strong>Maya Lex Global LLC</strong>, sociedad de responsabilidad
+          El contrato de suscripción SaaS se celebra con <strong>{EMPRESA.razonSocial}</strong>, sociedad de responsabilidad
           limitada constituida bajo las leyes del Estado de Wyoming, Estados Unidos de América, y se rige por las leyes del
-          Estado de Wyoming, EE. UU., sin perjuicio de los derechos irrenunciables que correspondan al usuario conforme a
-          las normas imperativas de protección al consumidor de su país de residencia.
+          Estado de Wyoming, EE. UU. Cualquier controversia que no pueda resolverse de forma amistosa se someterá a los
+          tribunales estatales o federales competentes del Estado de Wyoming, Estados Unidos de América, sin perjuicio de los
+          derechos irrenunciables que correspondan al usuario conforme a las normas imperativas de protección al consumidor de
+          su país de residencia.
         </p>
       </section>
 

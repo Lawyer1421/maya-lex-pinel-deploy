@@ -17,7 +17,7 @@ const html = (el: React.ReactElement) => renderToStaticMarkup(el);
 
 describe('datos corporativos centralizados', () => {
   it('atribución, dirección y correo corporativo', () => {
-    expect(EMPRESA.atribucion).toBe('Maya Lex es una plataforma SaaS operada por Maya Lex Global LLC (Wyoming, EE. UU.).');
+    expect(EMPRESA.atribucion).toBe('Maya Lex es una plataforma SaaS operada por MAYA LEX GLOBAL LLC (Wyoming, EE. UU.).');
     expect(DIRECCION_COMPLETA).toBe('30 N Gould St Ste N, Sheridan, WY 82801, EE. UU. · Operación comercial: 6ta Ave., Zona Colonial, Choluteca, Honduras');
     expect(EMPRESA.correo).toMatch(/^contacto@[a-z.]+$/);
     expect(EMPRESA.correo).not.toMatch(/gmail/);
@@ -94,7 +94,8 @@ describe('/terminos y /privacidad', () => {
   for (const [nombre, Page] of [['terminos', TerminosPage], ['privacidad', PrivacidadPage]] as const) {
     const h = html(React.createElement(Page));
     it(`${nombre}: identifica a Maya Lex Global LLC y no deja PayPal como único procesador ni correos @gmail.com`, () => {
-      expect(h).toContain('Maya Lex Global LLC');
+      expect(h).toContain('MAYA LEX GLOBAL LLC');
+      expect(h).not.toContain('Maya Lex Global LLC');
       expect(h).toContain('Wyoming');
       expect(h).toContain('no presta asesoría ni representación legal');
       expect(h).toContain('Stripe y/o PayPal (procesadores de pago autorizados)');
@@ -110,11 +111,23 @@ describe('/terminos y /privacidad', () => {
   it('terminos: contrato con Maya Lex Global LLC (Wyoming) regido por las leyes de Wyoming, sin perjuicio de normas imperativas de consumo', () => {
     const h = html(React.createElement(TerminosPage));
     expect(h).toContain('Entidad contratante, ley aplicable y jurisdicción');
-    expect(h).toContain('El contrato de suscripción SaaS se celebra con <strong>Maya Lex Global LLC</strong>');
+    expect(h).toContain('El contrato de suscripción SaaS se celebra con <strong>MAYA LEX GLOBAL LLC</strong>');
+    expect(h).toContain('tribunales estatales o federales competentes del Estado de Wyoming, Estados Unidos de América');
     expect(h).toContain('constituida bajo las leyes del Estado de Wyoming, Estados Unidos de América');
     expect(h).toContain('se rige por las leyes del Estado de Wyoming, EE. UU.');
     expect(h).toContain('normas imperativas de protección al consumidor de su país de residencia');
     expect(h).not.toContain('tribunales competentes de Choluteca');
+  });
+});
+
+describe('/exequatur: precio con moneda', () => {
+  it('las etiquetas del Plan Notarial muestran USD $15 / mes', () => {
+    const { readFileSync } = require('fs') as typeof import('fs');
+    for (const f of ['components/v2/exequatur/OfertaExequatur.tsx', 'app/exequatur/diagnostico-demo/page.tsx']) {
+      const src = readFileSync(f, 'utf8');
+      expect(src).toContain('USD $15 / mes');
+      expect(src).not.toMatch(/[^D] \$15\/mes/);
+    }
   });
 });
 
@@ -150,6 +163,13 @@ describe('redirección canónica http/www → https://mayalexhn.com (308)', () =
     const r = pedir('https://www.mayalexhn.com/terminos', 'https');
     expect(r.status).toBe(308);
     expect(r.headers.get('location')).toBe('https://mayalexhn.com/terminos');
+  });
+  it('las rutas /api/* no se redirigen (webhooks externos), ni por http ni por www', () => {
+    for (const [u, p] of [['http://mayalexhn.com/api/stripe/webhook', 'http'], ['http://www.mayalexhn.com/api/paypal/webhook', 'http'], ['https://www.mayalexhn.com/api/chat', 'https'], ['http://mayalexhn.com/api', 'http']] as const) {
+      const r = pedir(u, p);
+      expect(r.status).toBe(200);
+      expect(r.headers.get('location')).toBeNull();
+    }
   });
   it('https://mayalexhn.com, localhost y previews pasan sin redirección', () => {
     for (const [u, p] of [['https://mayalexhn.com/', 'https'], ['http://localhost:3000/', 'http'], ['http://maya-preview.vercel.app/', 'http']] as const) {
