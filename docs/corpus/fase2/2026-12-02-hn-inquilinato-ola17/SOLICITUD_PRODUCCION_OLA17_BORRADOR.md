@@ -69,4 +69,6 @@ Manifiesto `d6cd6dd651cca65106684bc7706466ea344f966b451346edb88750cf7b533daf` ·
 
 Esta firma **no autoriza ejecución inmediata en producción**. La ejecución exige, además: (i) el dictamen favorable del Auditor DevOps sobre los 6 entregables de evidencia; (ii) el respaldo previo C9 (paso 0 del paquete); y (iii) una **orden literal separada por ola** del CLO, limitada a los pasos 0–3 y con exclusión expresa del paso 99. Hasta entonces: producción sin escrituras y `feature_flags` sin cambios.
 
+**Referencia cruzada (2026-12-09):** la desviación del criterio (c) observada tras la carga de OLA 17 en producción (pasos 0–3, paso 99 excluido) fue aceptada y el criterio redefinido en [ENMIENDA_CRITERIO_C_OLA17.md](ENMIENDA_CRITERIO_C_OLA17.md), instrumento de aceptación de esa desviación (evidencia: commit `b107272`, `EVIDENCIA_OPCION3_OLA17_PROD.md`).
+
 *Preparada por Claude Code el 2026-12-09; firmada por el CLO el mismo día. No contiene la fórmula de firma del ejecutor.*
