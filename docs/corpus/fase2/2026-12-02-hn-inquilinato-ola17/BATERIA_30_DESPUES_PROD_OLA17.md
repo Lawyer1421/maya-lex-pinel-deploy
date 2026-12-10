@@ -2,6 +2,8 @@
 
 **Proyecto:** `maya-lex-ia-pinel-hn` (ref `thgrhueckkjdutjvcufp`). Solo `SELECT` y un bloque DO que no escribe. Cero escrituras, `feature_flags` intacto, `ejecutar_prod.ps1` no ejecutado por esta sesión.
 
+> **ERRATA (2026-12-10):** igual que en la línea base, el alias `r(id, similarity, ord)` quedó desfasado: las listas y los `md5` de este documento están ordenados por `num_articulo` (texto) y no por rango de retorno; los símbolos «=» / «≈» (misma huella / mismo conjunto en distinto orden) no describen el orden real de retorno. Los conjuntos y el resultado por conjuntos del criterio (c) no se afectan. Medición corregida con rango y similitud reales: [EVIDENCIA_OPCION3_OLA17_PROD.md](EVIDENCIA_OPCION3_OLA17_PROD.md).
+
 **Se ejecutaron exactamente los mismos scripts** de la línea base ([BATERIA_30_ANTES_PROD_OLA17.md](BATERIA_30_ANTES_PROD_OLA17.md)): `BATERIA_30_ANTES_PROD_Q2_v2.sql`, `…_Q2_v3.sql`, `…_Q3_latencia.sql` (SHA-256 sin cambios, ids fijados). Comparación consulta por consulta contra `BATERIA_30_ANTES_PROD_OLA17.json`.
 
 ## 1. Sellos

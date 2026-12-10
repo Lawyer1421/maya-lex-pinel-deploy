@@ -1,0 +1,5916 @@
+{
+ "generado_por": "script de evidencia Opcion 3",
+ "sha256_sql": {
+  "BATERIA_30_OPCION3_TOP20_SIMILITUD.sql": "be57b84008c9fcfc14702a8deffddab1dfd5c91f242b90204342409050a8b2b0",
+  "BATERIA_30_OPCION3_CASO_1_CON14.sql": "f1d7b442e74db7c1636f263bca404ba9467e03a8eb28be4ca7b9aa68d96ca2bf",
+  "BATERIA_30_OPCION3_CASO_2_CC1879.sql": "199295a08dcc13f195842b83de3f4e3b438dd2ad0d9037babcce30699d94227e",
+  "BATERIA_30_OPCION3_CASO_3_CT780.sql": "fa37e4ee11c6f7f6f00fa37cd34be63dfef5dc13541be46d0458e84b72075018",
+  "BATERIA_30_OPCION3_CASO_4_LOAT38.sql": "0c4e4d82b17503bcf1cbb171acb151806608da28074da86e24755507815a7d43"
+ },
+ "resumen_5_pasadas": {
+  "modo": "RESUMEN",
+  "filas": [
+   [
+    1,
+    "v2",
+    14,
+    14,
+    true,
+    true,
+    0,
+    "106008e6",
+    "106008e6"
+   ],
+   [
+    1,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "397a60ab",
+    "397a60ab"
+   ],
+   [
+    2,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "535bfe9c",
+    "535bfe9c"
+   ],
+   [
+    2,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "535bfe9c",
+    "535bfe9c"
+   ],
+   [
+    3,
+    "v2",
+    20,
+    19,
+    true,
+    true,
+    2,
+    "d09efafd",
+    "4db5bc64"
+   ],
+   [
+    3,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "d2905c7c",
+    "d2905c7c"
+   ],
+   [
+    4,
+    "v2",
+    0,
+    0,
+    true,
+    true,
+    0,
+    null,
+    null
+   ],
+   [
+    4,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "b76f7202",
+    "b76f7202"
+   ],
+   [
+    5,
+    "v2",
+    1,
+    1,
+    true,
+    true,
+    0,
+    "5f48fcfd",
+    "5f48fcfd"
+   ],
+   [
+    5,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "9190fd34",
+    "9190fd34"
+   ],
+   [
+    6,
+    "v2",
+    0,
+    0,
+    true,
+    true,
+    0,
+    null,
+    null
+   ],
+   [
+    6,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "672633ae",
+    "672633ae"
+   ],
+   [
+    7,
+    "v2",
+    1,
+    1,
+    true,
+    true,
+    0,
+    "e83b9ba9",
+    "e83b9ba9"
+   ],
+   [
+    7,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "7e1670cf",
+    "7e1670cf"
+   ],
+   [
+    8,
+    "v2",
+    1,
+    1,
+    true,
+    true,
+    0,
+    "c833917e",
+    "c833917e"
+   ],
+   [
+    8,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "3c5cea09",
+    "3c5cea09"
+   ],
+   [
+    9,
+    "v2",
+    9,
+    9,
+    true,
+    true,
+    0,
+    "b7a82bca",
+    "b7a82bca"
+   ],
+   [
+    9,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "90b1c671",
+    "90b1c671"
+   ],
+   [
+    10,
+    "v2",
+    0,
+    0,
+    true,
+    true,
+    0,
+    null,
+    null
+   ],
+   [
+    10,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "1490b8bc",
+    "1490b8bc"
+   ],
+   [
+    11,
+    "v2",
+    0,
+    0,
+    true,
+    true,
+    0,
+    null,
+    null
+   ],
+   [
+    11,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "1490b8bc",
+    "1490b8bc"
+   ],
+   [
+    12,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "202dd0f4",
+    "202dd0f4"
+   ],
+   [
+    12,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "16b6879b",
+    "16b6879b"
+   ],
+   [
+    13,
+    "v2",
+    14,
+    14,
+    true,
+    true,
+    0,
+    "bf4784aa",
+    "bf4784aa"
+   ],
+   [
+    13,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "1d97fa0f",
+    "1d97fa0f"
+   ],
+   [
+    14,
+    "v2",
+    16,
+    16,
+    true,
+    true,
+    0,
+    "ed0bc786",
+    "ed0bc786"
+   ],
+   [
+    14,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "1ec5fcde",
+    "1ec5fcde"
+   ],
+   [
+    15,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "a1e8eb6a",
+    "a1e8eb6a"
+   ],
+   [
+    15,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "a1e8eb6a",
+    "a1e8eb6a"
+   ],
+   [
+    16,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "87df0444",
+    "87df0444"
+   ],
+   [
+    16,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "87df0444",
+    "87df0444"
+   ],
+   [
+    17,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "56000200",
+    "56000200"
+   ],
+   [
+    17,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "56000200",
+    "56000200"
+   ],
+   [
+    18,
+    "v2",
+    19,
+    18,
+    true,
+    true,
+    1,
+    "1e9be7fd",
+    "be922692"
+   ],
+   [
+    18,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    1,
+    "02c0321c",
+    "7ece7fa0"
+   ],
+   [
+    19,
+    "v2",
+    19,
+    19,
+    true,
+    true,
+    0,
+    "5f94bccb",
+    "5f94bccb"
+   ],
+   [
+    19,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "92d25617",
+    "92d25617"
+   ],
+   [
+    20,
+    "v2",
+    9,
+    9,
+    true,
+    true,
+    0,
+    "3dc13da6",
+    "3dc13da6"
+   ],
+   [
+    20,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "a124181e",
+    "a124181e"
+   ],
+   [
+    21,
+    "v2",
+    14,
+    14,
+    true,
+    true,
+    0,
+    "1b157e94",
+    "1b157e94"
+   ],
+   [
+    21,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "26ab3d83",
+    "26ab3d83"
+   ],
+   [
+    22,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "830f52cb",
+    "830f52cb"
+   ],
+   [
+    22,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "830f52cb",
+    "830f52cb"
+   ],
+   [
+    23,
+    "v2",
+    6,
+    6,
+    true,
+    true,
+    0,
+    "17c0b1ff",
+    "17c0b1ff"
+   ],
+   [
+    23,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "fa989590",
+    "fa989590"
+   ],
+   [
+    24,
+    "v2",
+    8,
+    8,
+    true,
+    true,
+    0,
+    "8715f632",
+    "8715f632"
+   ],
+   [
+    24,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "59c5cd10",
+    "59c5cd10"
+   ],
+   [
+    25,
+    "v2",
+    0,
+    0,
+    true,
+    true,
+    0,
+    null,
+    null
+   ],
+   [
+    25,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "44cd7e9f",
+    "44cd7e9f"
+   ],
+   [
+    26,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    1,
+    "a0718f70",
+    "6e2d93c9"
+   ],
+   [
+    26,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    1,
+    "a0718f70",
+    "6e2d93c9"
+   ],
+   [
+    27,
+    "v2",
+    15,
+    15,
+    true,
+    true,
+    0,
+    "2191cb3e",
+    "2191cb3e"
+   ],
+   [
+    27,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "02cc542c",
+    "02cc542c"
+   ],
+   [
+    28,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "2d61240c",
+    "2d61240c"
+   ],
+   [
+    28,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "2d61240c",
+    "2d61240c"
+   ],
+   [
+    29,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "bb6e2bcf",
+    "bb6e2bcf"
+   ],
+   [
+    29,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "bb6e2bcf",
+    "bb6e2bcf"
+   ],
+   [
+    30,
+    "v2",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "d52c86df",
+    "d52c86df"
+   ],
+   [
+    30,
+    "v3",
+    20,
+    20,
+    true,
+    true,
+    0,
+    "d52c86df",
+    "d52c86df"
+   ]
+  ],
+  "estado": {
+   "md5_v2": "ad99a36b16681b09dc5a4a9f054422d6",
+   "md5_v3": "014170b079719e734134dee986f7b28b",
+   "filas_ola17": 100,
+   "filas_ola18": 0,
+   "total_filas": 92513,
+   "ts_servidor": "2026-12-09T23:58:35.570101+00:00",
+   "feature_flags_filas": 9,
+   "huella_feature_flags_md5": "d3ac8ca216813840e9ef9ed7f440a806",
+   "hnsw_iterative_scan_sesion": "off",
+   "hnsw_max_scan_tuples_sesion": "20000"
+  },
+  "cambios": [
+   {
+    "q": "OLA3_CON_2021_01:CONSTITUCION_REPUBLICA:14",
+    "fn": "v2",
+    "estable_A": true,
+    "estable_B": true,
+    "replica_igual_A": true,
+    "sale_al_incluir_lote_[rangoB,id,simB]": [
+     [
+      19,
+      "OLA4_CC_2014_01:CODIGO_CIVIL:76",
+      0.87307
+     ]
+    ],
+    "entra_al_incluir_lote_[rangoA,id,simA]": [
+     [
+      19,
+      "OLA17_LI_1966_01:LEY_INQUILINATO:52",
+      0.87393
+     ],
+     [
+      20,
+      "OLA17_LI_1966_01:LEY_INQUILINATO:5",
+      0.87309
+     ]
+    ]
+   },
+   {
+    "q": "OLA7_CT_2023_01:CODIGO_TRABAJO:780",
+    "fn": "v2",
+    "estable_A": true,
+    "estable_B": true,
+    "replica_igual_A": true,
+    "sale_al_incluir_lote_[rangoB,id,simB]": [],
+    "entra_al_incluir_lote_[rangoA,id,simA]": [
+     [
+      19,
+      "OLA17_LI_1966_01:LEY_INQUILINATO:80",
+      0.89291
+     ]
+    ]
+   },
+   {
+    "q": "OLA7_CT_2023_01:CODIGO_TRABAJO:780",
+    "fn": "v3",
+    "estable_A": true,
+    "estable_B": true,
+    "replica_igual_A": true,
+    "sale_al_incluir_lote_[rangoB,id,simB]": [
+     [
+      20,
+      "OLA6_CPC_2024_01:CODIGO_PROCESAL_CIVIL:821",
+      0.89242
+     ]
+    ],
+    "entra_al_incluir_lote_[rangoA,id,simA]": [
+     [
+      20,
+      "OLA17_LI_1966_01:LEY_INQUILINATO:80",
+      0.89291
+     ]
+    ]
+   },
+   {
+    "q": "OLA12_LOAT_2007_01:LEY_ORGANIZACION_TRIBUNALES:38",
+    "fn": "v2",
+    "estable_A": true,
+    "estable_B": true,
+    "replica_igual_A": true,
+    "sale_al_incluir_lote_[rangoB,id,simB]": [
+     [
+      20,
+      "OLA12_LOAT_2007_01:LEY_ORGANIZACION_TRIBUNALES:78",
+      0.88843
+     ]
+    ],
+    "entra_al_incluir_lote_[rangoA,id,simA]": [
+     [
+      20,
+      "OLA17_LI_1966_01:LEY_INQUILINATO:58",
+      0.88845
+     ]
+    ]
+   },
+   {
+    "q": "OLA12_LOAT_2007_01:LEY_ORGANIZACION_TRIBUNALES:38",
+    "fn": "v3",
+    "estable_A": true,
+    "estable_B": true,
+    "replica_igual_A": true,
+    "sale_al_incluir_lote_[rangoB,id,simB]": [
+     [
+      20,
+      "OLA12_LOAT_2007_01:LEY_ORGANIZACION_TRIBUNALES:78",
+      0.88843
+     ]
+    ],
+    "entra_al_incluir_lote_[rangoA,id,simA]": [
+     [
+      20,
+      "OLA17_LI_1966_01:LEY_INQUILINATO:58",
+      0.88845
+     ]
+    ]
+   }
+  ]
+ },
+ "casos": {
+  "14": {
+   "q": "OLA3_CON_2021_01:CONSTITUCION_REPUBLICA:14",
+   "ts_servidor": "2026-12-10T00:00:50.90584+00:00",
+   "listas": {
+    "v2": {
+     "A": [
+      [
+       1,
+       "CONSTITUCION_REPUBLICA:14",
+       1.0
+      ],
+      [
+       2,
+       "CONSTITUCION_REPUBLICA:32",
+       0.89275
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:618",
+       0.88956
+      ],
+      [
+       4,
+       "CODIGO_CIVIL:2167",
+       0.88602
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:737",
+       0.8858
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:660",
+       0.88529
+      ],
+      [
+       7,
+       "CONSTITUCION_REPUBLICA:354",
+       0.8832
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:627",
+       0.87912
+      ],
+      [
+       9,
+       "CODIGO_FAMILIA:280",
+       0.87911
+      ],
+      [
+       10,
+       "CONSTITUCION_REPUBLICA:30",
+       0.87859
+      ],
+      [
+       11,
+       "CONSTITUCION_REPUBLICA:341",
+       0.87795
+      ],
+      [
+       12,
+       "CONSTITUCION_REPUBLICA:21",
+       0.87737
+      ],
+      [
+       13,
+       "CONSTITUCION_REPUBLICA:336",
+       0.87582
+      ],
+      [
+       14,
+       "CONSTITUCION_REPUBLICA:335",
+       0.87505
+      ],
+      [
+       15,
+       "CONSTITUCION_REPUBLICA:34",
+       0.87453
+      ],
+      [
+       16,
+       "CODIGO_CIVIL:2264",
+       0.87438
+      ],
+      [
+       17,
+       "CONSTITUCION_REPUBLICA:19",
+       0.87431
+      ],
+      [
+       18,
+       "CONSTITUCION_REPUBLICA:16",
+       0.8742
+      ],
+      [
+       19,
+       "LEY_INQUILINATO:52",
+       0.87393
+      ],
+      [
+       20,
+       "LEY_INQUILINATO:5",
+       0.87309
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "CONSTITUCION_REPUBLICA:14",
+       1.0
+      ],
+      [
+       2,
+       "CONSTITUCION_REPUBLICA:32",
+       0.89275
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:618",
+       0.88956
+      ],
+      [
+       4,
+       "CODIGO_CIVIL:2167",
+       0.88602
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:737",
+       0.8858
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:660",
+       0.88529
+      ],
+      [
+       7,
+       "CONSTITUCION_REPUBLICA:354",
+       0.8832
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:627",
+       0.87912
+      ],
+      [
+       9,
+       "CODIGO_FAMILIA:280",
+       0.87911
+      ],
+      [
+       10,
+       "CONSTITUCION_REPUBLICA:30",
+       0.87859
+      ],
+      [
+       11,
+       "CONSTITUCION_REPUBLICA:341",
+       0.87795
+      ],
+      [
+       12,
+       "CONSTITUCION_REPUBLICA:21",
+       0.87737
+      ],
+      [
+       13,
+       "CONSTITUCION_REPUBLICA:336",
+       0.87582
+      ],
+      [
+       14,
+       "CONSTITUCION_REPUBLICA:335",
+       0.87505
+      ],
+      [
+       15,
+       "CONSTITUCION_REPUBLICA:34",
+       0.87453
+      ],
+      [
+       16,
+       "CODIGO_CIVIL:2264",
+       0.87438
+      ],
+      [
+       17,
+       "CONSTITUCION_REPUBLICA:19",
+       0.87431
+      ],
+      [
+       18,
+       "CONSTITUCION_REPUBLICA:16",
+       0.8742
+      ],
+      [
+       19,
+       "CODIGO_CIVIL:76",
+       0.87307
+      ]
+     ]
+    },
+    "v3": {
+     "A": [
+      [
+       1,
+       "CONSTITUCION_REPUBLICA:14",
+       1.0
+      ],
+      [
+       2,
+       "CONSTITUCION_REPUBLICA:32",
+       0.89275
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:618",
+       0.88956
+      ],
+      [
+       4,
+       "LEY_ORGANIZACION_TRIBUNALES:5",
+       0.88913
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:2167",
+       0.88602
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:737",
+       0.8858
+      ],
+      [
+       7,
+       "CODIGO_CIVIL:660",
+       0.88529
+      ],
+      [
+       8,
+       "CONSTITUCION_REPUBLICA:354",
+       0.8832
+      ],
+      [
+       9,
+       "LEY_PROPIEDAD:81",
+       0.88077
+      ],
+      [
+       10,
+       "CODIGO_CIVIL:627",
+       0.87912
+      ],
+      [
+       11,
+       "CODIGO_FAMILIA:280",
+       0.87911
+      ],
+      [
+       12,
+       "CONSTITUCION_REPUBLICA:30",
+       0.87859
+      ],
+      [
+       13,
+       "CONSTITUCION_REPUBLICA:341",
+       0.87795
+      ],
+      [
+       14,
+       "CONSTITUCION_REPUBLICA:21",
+       0.87737
+      ],
+      [
+       15,
+       "CONSTITUCION_REPUBLICA:336",
+       0.87582
+      ],
+      [
+       16,
+       "CONSTITUCION_REPUBLICA:335",
+       0.87505
+      ],
+      [
+       17,
+       "CONSTITUCION_REPUBLICA:34",
+       0.87453
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:2264",
+       0.87438
+      ],
+      [
+       19,
+       "CONSTITUCION_REPUBLICA:19",
+       0.87431
+      ],
+      [
+       20,
+       "CODIGO_CIVIL:1637",
+       0.87424
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "CONSTITUCION_REPUBLICA:14",
+       1.0
+      ],
+      [
+       2,
+       "CONSTITUCION_REPUBLICA:32",
+       0.89275
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:618",
+       0.88956
+      ],
+      [
+       4,
+       "LEY_ORGANIZACION_TRIBUNALES:5",
+       0.88913
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:2167",
+       0.88602
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:737",
+       0.8858
+      ],
+      [
+       7,
+       "CODIGO_CIVIL:660",
+       0.88529
+      ],
+      [
+       8,
+       "CONSTITUCION_REPUBLICA:354",
+       0.8832
+      ],
+      [
+       9,
+       "LEY_PROPIEDAD:81",
+       0.88077
+      ],
+      [
+       10,
+       "CODIGO_CIVIL:627",
+       0.87912
+      ],
+      [
+       11,
+       "CODIGO_FAMILIA:280",
+       0.87911
+      ],
+      [
+       12,
+       "CONSTITUCION_REPUBLICA:30",
+       0.87859
+      ],
+      [
+       13,
+       "CONSTITUCION_REPUBLICA:341",
+       0.87795
+      ],
+      [
+       14,
+       "CONSTITUCION_REPUBLICA:21",
+       0.87737
+      ],
+      [
+       15,
+       "CONSTITUCION_REPUBLICA:336",
+       0.87582
+      ],
+      [
+       16,
+       "CONSTITUCION_REPUBLICA:335",
+       0.87505
+      ],
+      [
+       17,
+       "CONSTITUCION_REPUBLICA:34",
+       0.87453
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:2264",
+       0.87438
+      ],
+      [
+       19,
+       "CONSTITUCION_REPUBLICA:19",
+       0.87431
+      ],
+      [
+       20,
+       "CODIGO_CIVIL:1637",
+       0.87424
+      ]
+     ]
+    },
+    "E_con_lote": [
+     [
+      1,
+      "CONSTITUCION_REPUBLICA:14",
+      1.0
+     ],
+     [
+      2,
+      "CONSTITUCION_REPUBLICA:32",
+      0.89275
+     ],
+     [
+      3,
+      "CODIGO_CIVIL:618",
+      0.88956
+     ],
+     [
+      4,
+      "LEY_ORGANIZACION_TRIBUNALES:5",
+      0.88913
+     ],
+     [
+      5,
+      "CODIGO_CIVIL:2167",
+      0.88602
+     ],
+     [
+      6,
+      "CODIGO_CIVIL:737",
+      0.8858
+     ],
+     [
+      7,
+      "CODIGO_CIVIL:660",
+      0.88529
+     ],
+     [
+      8,
+      "CONSTITUCION_REPUBLICA:354",
+      0.8832
+     ],
+     [
+      9,
+      "LEY_PROPIEDAD:81",
+      0.88077
+     ],
+     [
+      10,
+      "CODIGO_CIVIL:627",
+      0.87912
+     ],
+     [
+      11,
+      "CODIGO_FAMILIA:280",
+      0.87911
+     ],
+     [
+      12,
+      "CONSTITUCION_REPUBLICA:30",
+      0.87859
+     ],
+     [
+      13,
+      "CONSTITUCION_REPUBLICA:341",
+      0.87795
+     ],
+     [
+      14,
+      "CONSTITUCION_REPUBLICA:21",
+      0.87737
+     ],
+     [
+      15,
+      "CONSTITUCION_REPUBLICA:336",
+      0.87582
+     ],
+     [
+      16,
+      "CONSTITUCION_REPUBLICA:335",
+      0.87505
+     ],
+     [
+      17,
+      "CONSTITUCION_REPUBLICA:34",
+      0.87453
+     ],
+     [
+      18,
+      "CODIGO_CIVIL:2264",
+      0.87438
+     ],
+     [
+      19,
+      "CONSTITUCION_REPUBLICA:19",
+      0.87431
+     ],
+     [
+      20,
+      "CODIGO_CIVIL:1637",
+      0.87424
+     ],
+     [
+      21,
+      "CONSTITUCION_REPUBLICA:16",
+      0.8742
+     ],
+     [
+      22,
+      "LEY_INQUILINATO:52",
+      0.87393
+     ],
+     [
+      23,
+      "LEY_ORGANIZACION_TRIBUNALES:183",
+      0.8732
+     ],
+     [
+      24,
+      "LEY_INQUILINATO:5",
+      0.87309
+     ],
+     [
+      25,
+      "CODIGO_CIVIL:76",
+      0.87307
+     ]
+    ],
+    "E_sin_lote": [
+     [
+      1,
+      "CONSTITUCION_REPUBLICA:14",
+      1.0
+     ],
+     [
+      2,
+      "CONSTITUCION_REPUBLICA:32",
+      0.89275
+     ],
+     [
+      3,
+      "CODIGO_CIVIL:618",
+      0.88956
+     ],
+     [
+      4,
+      "LEY_ORGANIZACION_TRIBUNALES:5",
+      0.88913
+     ],
+     [
+      5,
+      "CODIGO_CIVIL:2167",
+      0.88602
+     ],
+     [
+      6,
+      "CODIGO_CIVIL:737",
+      0.8858
+     ],
+     [
+      7,
+      "CODIGO_CIVIL:660",
+      0.88529
+     ],
+     [
+      8,
+      "CONSTITUCION_REPUBLICA:354",
+      0.8832
+     ],
+     [
+      9,
+      "LEY_PROPIEDAD:81",
+      0.88077
+     ],
+     [
+      10,
+      "CODIGO_CIVIL:627",
+      0.87912
+     ],
+     [
+      11,
+      "CODIGO_FAMILIA:280",
+      0.87911
+     ],
+     [
+      12,
+      "CONSTITUCION_REPUBLICA:30",
+      0.87859
+     ],
+     [
+      13,
+      "CONSTITUCION_REPUBLICA:341",
+      0.87795
+     ],
+     [
+      14,
+      "CONSTITUCION_REPUBLICA:21",
+      0.87737
+     ],
+     [
+      15,
+      "CONSTITUCION_REPUBLICA:336",
+      0.87582
+     ],
+     [
+      16,
+      "CONSTITUCION_REPUBLICA:335",
+      0.87505
+     ],
+     [
+      17,
+      "CONSTITUCION_REPUBLICA:34",
+      0.87453
+     ],
+     [
+      18,
+      "CODIGO_CIVIL:2264",
+      0.87438
+     ],
+     [
+      19,
+      "CONSTITUCION_REPUBLICA:19",
+      0.87431
+     ],
+     [
+      20,
+      "CODIGO_CIVIL:1637",
+      0.87424
+     ],
+     [
+      21,
+      "CONSTITUCION_REPUBLICA:16",
+      0.8742
+     ],
+     [
+      22,
+      "LEY_ORGANIZACION_TRIBUNALES:183",
+      0.8732
+     ],
+     [
+      23,
+      "CODIGO_CIVIL:76",
+      0.87307
+     ],
+     [
+      24,
+      "CONSTITUCION_REPUBLICA:204",
+      0.87274
+     ],
+     [
+      25,
+      "LEY_PROPIEDAD:55",
+      0.87243
+     ]
+    ]
+   },
+   "clasificador": {
+    "v2_A": {
+     "n": 20,
+     "primary_rpc": 18,
+     "primary_meta": 7,
+     "li_rows": [
+      {
+       "rk": 19,
+       "id": "LEY_INQUILINATO:52",
+       "sm": 0.87393,
+       "rpc": "CONTEXT",
+       "meta": "CONTEXT",
+       "bl": [
+        "SIN_INSTRUMENT_ID"
+       ]
+      },
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:5",
+       "sm": 0.87309,
+       "rpc": "CONTEXT",
+       "meta": "CONTEXT",
+       "bl": [
+        "SIN_INSTRUMENT_ID"
+       ]
+      }
+     ],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CONSTITUCION_REPUBLICA:14",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 2,
+       "id": "CONSTITUCION_REPUBLICA:32",
+       "sim": 0.89275,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:618",
+       "sim": 0.88956,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CODIGO_CIVIL:2167",
+       "sim": 0.88602,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:737",
+       "sim": 0.8858,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:660",
+       "sim": 0.88529,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CONSTITUCION_REPUBLICA:354",
+       "sim": 0.8832,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:627",
+       "sim": 0.87912,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_FAMILIA:280",
+       "sim": 0.87911,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CONSTITUCION_REPUBLICA:30",
+       "sim": 0.87859,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 11,
+       "id": "CONSTITUCION_REPUBLICA:341",
+       "sim": 0.87795,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 12,
+       "id": "CONSTITUCION_REPUBLICA:21",
+       "sim": 0.87737,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "CONSTITUCION_REPUBLICA:336",
+       "sim": 0.87582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 14,
+       "id": "CONSTITUCION_REPUBLICA:335",
+       "sim": 0.87505,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 15,
+       "id": "CONSTITUCION_REPUBLICA:34",
+       "sim": 0.87453,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_CIVIL:2264",
+       "sim": 0.87438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CONSTITUCION_REPUBLICA:19",
+       "sim": 0.87431,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 18,
+       "id": "CONSTITUCION_REPUBLICA:16",
+       "sim": 0.8742,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 19,
+       "id": "LEY_INQUILINATO:52",
+       "sim": 0.87393,
+       "rol_rpc": "CONTEXT",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:5",
+       "sim": 0.87309,
+       "rol_rpc": "CONTEXT",
+       "rol_con_metadata": "CONTEXT"
+      }
+     ]
+    },
+    "v2_B": {
+     "n": 19,
+     "primary_rpc": 19,
+     "primary_meta": 8,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CONSTITUCION_REPUBLICA:14",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 2,
+       "id": "CONSTITUCION_REPUBLICA:32",
+       "sim": 0.89275,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:618",
+       "sim": 0.88956,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CODIGO_CIVIL:2167",
+       "sim": 0.88602,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:737",
+       "sim": 0.8858,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:660",
+       "sim": 0.88529,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CONSTITUCION_REPUBLICA:354",
+       "sim": 0.8832,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:627",
+       "sim": 0.87912,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_FAMILIA:280",
+       "sim": 0.87911,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CONSTITUCION_REPUBLICA:30",
+       "sim": 0.87859,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 11,
+       "id": "CONSTITUCION_REPUBLICA:341",
+       "sim": 0.87795,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 12,
+       "id": "CONSTITUCION_REPUBLICA:21",
+       "sim": 0.87737,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "CONSTITUCION_REPUBLICA:336",
+       "sim": 0.87582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 14,
+       "id": "CONSTITUCION_REPUBLICA:335",
+       "sim": 0.87505,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 15,
+       "id": "CONSTITUCION_REPUBLICA:34",
+       "sim": 0.87453,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_CIVIL:2264",
+       "sim": 0.87438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CONSTITUCION_REPUBLICA:19",
+       "sim": 0.87431,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 18,
+       "id": "CONSTITUCION_REPUBLICA:16",
+       "sim": 0.8742,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 19,
+       "id": "CODIGO_CIVIL:76",
+       "sim": 0.87307,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v3_A": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 10,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CONSTITUCION_REPUBLICA:14",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 2,
+       "id": "CONSTITUCION_REPUBLICA:32",
+       "sim": 0.89275,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:618",
+       "sim": 0.88956,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:5",
+       "sim": 0.88913,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:2167",
+       "sim": 0.88602,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:737",
+       "sim": 0.8858,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_CIVIL:660",
+       "sim": 0.88529,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CONSTITUCION_REPUBLICA:354",
+       "sim": 0.8832,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 9,
+       "id": "LEY_PROPIEDAD:81",
+       "sim": 0.88077,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_CIVIL:627",
+       "sim": 0.87912,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_FAMILIA:280",
+       "sim": 0.87911,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CONSTITUCION_REPUBLICA:30",
+       "sim": 0.87859,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "CONSTITUCION_REPUBLICA:341",
+       "sim": 0.87795,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 14,
+       "id": "CONSTITUCION_REPUBLICA:21",
+       "sim": 0.87737,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 15,
+       "id": "CONSTITUCION_REPUBLICA:336",
+       "sim": 0.87582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 16,
+       "id": "CONSTITUCION_REPUBLICA:335",
+       "sim": 0.87505,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 17,
+       "id": "CONSTITUCION_REPUBLICA:34",
+       "sim": 0.87453,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:2264",
+       "sim": 0.87438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "CONSTITUCION_REPUBLICA:19",
+       "sim": 0.87431,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 20,
+       "id": "CODIGO_CIVIL:1637",
+       "sim": 0.87424,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v3_B": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 10,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CONSTITUCION_REPUBLICA:14",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 2,
+       "id": "CONSTITUCION_REPUBLICA:32",
+       "sim": 0.89275,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:618",
+       "sim": 0.88956,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:5",
+       "sim": 0.88913,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:2167",
+       "sim": 0.88602,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:737",
+       "sim": 0.8858,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_CIVIL:660",
+       "sim": 0.88529,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CONSTITUCION_REPUBLICA:354",
+       "sim": 0.8832,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 9,
+       "id": "LEY_PROPIEDAD:81",
+       "sim": 0.88077,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_CIVIL:627",
+       "sim": 0.87912,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_FAMILIA:280",
+       "sim": 0.87911,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CONSTITUCION_REPUBLICA:30",
+       "sim": 0.87859,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "CONSTITUCION_REPUBLICA:341",
+       "sim": 0.87795,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 14,
+       "id": "CONSTITUCION_REPUBLICA:21",
+       "sim": 0.87737,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 15,
+       "id": "CONSTITUCION_REPUBLICA:336",
+       "sim": 0.87582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 16,
+       "id": "CONSTITUCION_REPUBLICA:335",
+       "sim": 0.87505,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 17,
+       "id": "CONSTITUCION_REPUBLICA:34",
+       "sim": 0.87453,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:2264",
+       "sim": 0.87438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "CONSTITUCION_REPUBLICA:19",
+       "sim": 0.87431,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 20,
+       "id": "CODIGO_CIVIL:1637",
+       "sim": 0.87424,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    }
+   },
+   "v2_resumen": {
+    "caso": "CON:14",
+    "fn": "v2",
+    "nA": 20,
+    "nB": 19,
+    "perdidos": {
+     "CON:204": {
+      "en_B_sin_lote": null,
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       24,
+       "CONSTITUCION_REPUBLICA:204",
+       0.87274
+      ],
+      "exacto_con_lote": null
+     },
+     "CC:76": {
+      "en_B_sin_lote": [
+       19,
+       "CODIGO_CIVIL:76",
+       0.87307
+      ],
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       23,
+       "CODIGO_CIVIL:76",
+       0.87307
+      ],
+      "exacto_con_lote": [
+       25,
+       "CODIGO_CIVIL:76",
+       0.87307
+      ]
+     }
+    },
+    "li_en_A": [
+     [
+      19,
+      "LI:52",
+      0.87393
+     ],
+     [
+      20,
+      "LI:5",
+      0.87309
+     ]
+    ],
+    "li_en_E_con_lote": [
+     [
+      22,
+      "LI:52",
+      0.87393
+     ],
+     [
+      24,
+      "LI:5",
+      0.87309
+     ]
+    ],
+    "primary_efectivas_sin_lote_B": 19,
+    "primary_efectivas_con_lote_A": 18,
+    "primary_que_salen": [
+     "CC:76"
+    ],
+    "primary_que_entran": [],
+    "filas_LI_con_rol_primary_efectivo": 0,
+    "dif_B_vs_ANTES_ids": [
+     "CON:204"
+    ]
+   }
+  },
+  "1879": {
+   "q": "OLA4_CC_2014_01:CODIGO_CIVIL:1879",
+   "ts_servidor": "2026-12-10T00:01:34.302729+00:00",
+   "listas": {
+    "v2": {
+     "A": [
+      [
+       1,
+       "CODIGO_CIVIL:1879",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_CIVIL:864",
+       0.88958
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1831",
+       0.8867
+      ],
+      [
+       4,
+       "CODIGO_CIVIL:1865",
+       0.8848
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:786",
+       0.88437
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:2097",
+       0.87964
+      ],
+      [
+       7,
+       "CODIGO_CIVIL:1786",
+       0.87893
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:1882",
+       0.87871
+      ],
+      [
+       9,
+       "CODIGO_CIVIL:1884",
+       0.87823
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "CODIGO_CIVIL:1879",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_CIVIL:864",
+       0.88958
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1831",
+       0.8867
+      ],
+      [
+       4,
+       "CODIGO_CIVIL:1865",
+       0.8848
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:786",
+       0.88437
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:2097",
+       0.87964
+      ],
+      [
+       7,
+       "CODIGO_CIVIL:1786",
+       0.87893
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:1882",
+       0.87871
+      ],
+      [
+       9,
+       "CODIGO_CIVIL:1884",
+       0.87823
+      ]
+     ]
+    },
+    "v3": {
+     "A": [
+      [
+       1,
+       "CODIGO_CIVIL:1879",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_CIVIL:864",
+       0.88958
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1831",
+       0.8867
+      ],
+      [
+       4,
+       "CODIGO_CIVIL:1865",
+       0.8848
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:786",
+       0.88437
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:2097",
+       0.87964
+      ],
+      [
+       7,
+       "CODIGO_CIVIL:1786",
+       0.87893
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:1882",
+       0.87871
+      ],
+      [
+       9,
+       "CODIGO_CIVIL:1884",
+       0.87823
+      ],
+      [
+       10,
+       "CODIGO_CIVIL:1421",
+       0.87819
+      ],
+      [
+       11,
+       "CODIGO_CIVIL:1803",
+       0.87733
+      ],
+      [
+       12,
+       "CODIGO_CIVIL:90",
+       0.8771
+      ],
+      [
+       13,
+       "CODIGO_CIVIL:1853",
+       0.87593
+      ],
+      [
+       14,
+       "CODIGO_CIVIL:1200",
+       0.87577
+      ],
+      [
+       15,
+       "CODIGO_CIVIL:2234",
+       0.87551
+      ],
+      [
+       16,
+       "CODIGO_CIVIL:787",
+       0.87405
+      ],
+      [
+       17,
+       "CODIGO_CIVIL:1796",
+       0.87399
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:1676",
+       0.87359
+      ],
+      [
+       19,
+       "CODIGO_FAMILIA:93",
+       0.87336
+      ],
+      [
+       20,
+       "CODIGO_CIVIL:1464",
+       0.87261
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "CODIGO_CIVIL:1879",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_CIVIL:864",
+       0.88958
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1831",
+       0.8867
+      ],
+      [
+       4,
+       "CODIGO_CIVIL:1865",
+       0.8848
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:786",
+       0.88437
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:2097",
+       0.87964
+      ],
+      [
+       7,
+       "CODIGO_CIVIL:1786",
+       0.87893
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:1882",
+       0.87871
+      ],
+      [
+       9,
+       "CODIGO_CIVIL:1884",
+       0.87823
+      ],
+      [
+       10,
+       "CODIGO_CIVIL:1421",
+       0.87819
+      ],
+      [
+       11,
+       "CODIGO_CIVIL:1803",
+       0.87733
+      ],
+      [
+       12,
+       "CODIGO_CIVIL:90",
+       0.8771
+      ],
+      [
+       13,
+       "CODIGO_CIVIL:1853",
+       0.87593
+      ],
+      [
+       14,
+       "CODIGO_CIVIL:1200",
+       0.87577
+      ],
+      [
+       15,
+       "CODIGO_CIVIL:2234",
+       0.87551
+      ],
+      [
+       16,
+       "CODIGO_CIVIL:787",
+       0.87405
+      ],
+      [
+       17,
+       "CODIGO_CIVIL:1796",
+       0.87399
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:1676",
+       0.87359
+      ],
+      [
+       19,
+       "CODIGO_FAMILIA:93",
+       0.87336
+      ],
+      [
+       20,
+       "CODIGO_CIVIL:1464",
+       0.87261
+      ]
+     ]
+    },
+    "E_con_lote": [
+     [
+      1,
+      "CODIGO_CIVIL:1879",
+      1.0
+     ],
+     [
+      2,
+      "CODIGO_CIVIL:864",
+      0.88958
+     ],
+     [
+      3,
+      "CODIGO_CIVIL:1831",
+      0.8867
+     ],
+     [
+      4,
+      "CODIGO_CIVIL:1865",
+      0.8848
+     ],
+     [
+      5,
+      "CODIGO_CIVIL:786",
+      0.88437
+     ],
+     [
+      6,
+      "CODIGO_CIVIL:2097",
+      0.87964
+     ],
+     [
+      7,
+      "CODIGO_CIVIL:1786",
+      0.87893
+     ],
+     [
+      8,
+      "CODIGO_CIVIL:1882",
+      0.87871
+     ],
+     [
+      9,
+      "CODIGO_CIVIL:1884",
+      0.87823
+     ],
+     [
+      10,
+      "CODIGO_CIVIL:1421",
+      0.87819
+     ],
+     [
+      11,
+      "CODIGO_CIVIL:1803",
+      0.87733
+     ],
+     [
+      12,
+      "CODIGO_CIVIL:90",
+      0.8771
+     ],
+     [
+      13,
+      "CODIGO_CIVIL:1853",
+      0.87593
+     ],
+     [
+      14,
+      "CODIGO_CIVIL:1200",
+      0.87577
+     ],
+     [
+      15,
+      "CODIGO_CIVIL:2234",
+      0.87551
+     ],
+     [
+      16,
+      "CODIGO_CIVIL:787",
+      0.87405
+     ],
+     [
+      17,
+      "CODIGO_CIVIL:1796",
+      0.87399
+     ],
+     [
+      18,
+      "CODIGO_CIVIL:1676",
+      0.87359
+     ],
+     [
+      19,
+      "CODIGO_FAMILIA:93",
+      0.87336
+     ],
+     [
+      20,
+      "CODIGO_CIVIL:1464",
+      0.87261
+     ],
+     [
+      21,
+      "CODIGO_CIVIL:1460",
+      0.8721
+     ],
+     [
+      22,
+      "CODIGO_CIVIL:1878",
+      0.87146
+     ],
+     [
+      23,
+      "CODIGO_CIVIL:1804",
+      0.87006
+     ],
+     [
+      24,
+      "CODIGO_CIVIL:1883",
+      0.86998
+     ],
+     [
+      25,
+      "CODIGO_CIVIL:1847",
+      0.8697
+     ]
+    ],
+    "E_sin_lote": [
+     [
+      1,
+      "CODIGO_CIVIL:1879",
+      1.0
+     ],
+     [
+      2,
+      "CODIGO_CIVIL:864",
+      0.88958
+     ],
+     [
+      3,
+      "CODIGO_CIVIL:1831",
+      0.8867
+     ],
+     [
+      4,
+      "CODIGO_CIVIL:1865",
+      0.8848
+     ],
+     [
+      5,
+      "CODIGO_CIVIL:786",
+      0.88437
+     ],
+     [
+      6,
+      "CODIGO_CIVIL:2097",
+      0.87964
+     ],
+     [
+      7,
+      "CODIGO_CIVIL:1786",
+      0.87893
+     ],
+     [
+      8,
+      "CODIGO_CIVIL:1882",
+      0.87871
+     ],
+     [
+      9,
+      "CODIGO_CIVIL:1884",
+      0.87823
+     ],
+     [
+      10,
+      "CODIGO_CIVIL:1421",
+      0.87819
+     ],
+     [
+      11,
+      "CODIGO_CIVIL:1803",
+      0.87733
+     ],
+     [
+      12,
+      "CODIGO_CIVIL:90",
+      0.8771
+     ],
+     [
+      13,
+      "CODIGO_CIVIL:1853",
+      0.87593
+     ],
+     [
+      14,
+      "CODIGO_CIVIL:1200",
+      0.87577
+     ],
+     [
+      15,
+      "CODIGO_CIVIL:2234",
+      0.87551
+     ],
+     [
+      16,
+      "CODIGO_CIVIL:787",
+      0.87405
+     ],
+     [
+      17,
+      "CODIGO_CIVIL:1796",
+      0.87399
+     ],
+     [
+      18,
+      "CODIGO_CIVIL:1676",
+      0.87359
+     ],
+     [
+      19,
+      "CODIGO_FAMILIA:93",
+      0.87336
+     ],
+     [
+      20,
+      "CODIGO_CIVIL:1464",
+      0.87261
+     ],
+     [
+      21,
+      "CODIGO_CIVIL:1460",
+      0.8721
+     ],
+     [
+      22,
+      "CODIGO_CIVIL:1878",
+      0.87146
+     ],
+     [
+      23,
+      "CODIGO_CIVIL:1804",
+      0.87006
+     ],
+     [
+      24,
+      "CODIGO_CIVIL:1883",
+      0.86998
+     ],
+     [
+      25,
+      "CODIGO_CIVIL:1847",
+      0.8697
+     ]
+    ]
+   },
+   "clasificador": {
+    "v2_A": {
+     "n": 9,
+     "primary_rpc": 9,
+     "primary_meta": 9,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_CIVIL:1879",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_CIVIL:864",
+       "sim": 0.88958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1831",
+       "sim": 0.8867,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CODIGO_CIVIL:1865",
+       "sim": 0.8848,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:786",
+       "sim": 0.88437,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:2097",
+       "sim": 0.87964,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_CIVIL:1786",
+       "sim": 0.87893,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:1882",
+       "sim": 0.87871,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_CIVIL:1884",
+       "sim": 0.87823,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v2_B": {
+     "n": 9,
+     "primary_rpc": 9,
+     "primary_meta": 9,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_CIVIL:1879",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_CIVIL:864",
+       "sim": 0.88958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1831",
+       "sim": 0.8867,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CODIGO_CIVIL:1865",
+       "sim": 0.8848,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:786",
+       "sim": 0.88437,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:2097",
+       "sim": 0.87964,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_CIVIL:1786",
+       "sim": 0.87893,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:1882",
+       "sim": 0.87871,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_CIVIL:1884",
+       "sim": 0.87823,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v3_A": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 20,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_CIVIL:1879",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_CIVIL:864",
+       "sim": 0.88958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1831",
+       "sim": 0.8867,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CODIGO_CIVIL:1865",
+       "sim": 0.8848,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:786",
+       "sim": 0.88437,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:2097",
+       "sim": 0.87964,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_CIVIL:1786",
+       "sim": 0.87893,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:1882",
+       "sim": 0.87871,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_CIVIL:1884",
+       "sim": 0.87823,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_CIVIL:1421",
+       "sim": 0.87819,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_CIVIL:1803",
+       "sim": 0.87733,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_CIVIL:90",
+       "sim": 0.8771,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 13,
+       "id": "CODIGO_CIVIL:1853",
+       "sim": 0.87593,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_CIVIL:1200",
+       "sim": 0.87577,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_CIVIL:2234",
+       "sim": 0.87551,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_CIVIL:787",
+       "sim": 0.87405,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CODIGO_CIVIL:1796",
+       "sim": 0.87399,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:1676",
+       "sim": 0.87359,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "CODIGO_FAMILIA:93",
+       "sim": 0.87336,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "CODIGO_CIVIL:1464",
+       "sim": 0.87261,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v3_B": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 20,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_CIVIL:1879",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_CIVIL:864",
+       "sim": 0.88958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1831",
+       "sim": 0.8867,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CODIGO_CIVIL:1865",
+       "sim": 0.8848,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:786",
+       "sim": 0.88437,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:2097",
+       "sim": 0.87964,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_CIVIL:1786",
+       "sim": 0.87893,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:1882",
+       "sim": 0.87871,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_CIVIL:1884",
+       "sim": 0.87823,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_CIVIL:1421",
+       "sim": 0.87819,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_CIVIL:1803",
+       "sim": 0.87733,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_CIVIL:90",
+       "sim": 0.8771,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 13,
+       "id": "CODIGO_CIVIL:1853",
+       "sim": 0.87593,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_CIVIL:1200",
+       "sim": 0.87577,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_CIVIL:2234",
+       "sim": 0.87551,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_CIVIL:787",
+       "sim": 0.87405,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CODIGO_CIVIL:1796",
+       "sim": 0.87399,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:1676",
+       "sim": 0.87359,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "CODIGO_FAMILIA:93",
+       "sim": 0.87336,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "CODIGO_CIVIL:1464",
+       "sim": 0.87261,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    }
+   },
+   "v2_resumen": {
+    "caso": "CC:1879",
+    "fn": "v2",
+    "nA": 9,
+    "nB": 9,
+    "perdidos": {
+     "CC:1421": {
+      "en_B_sin_lote": null,
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       10,
+       "CODIGO_CIVIL:1421",
+       0.87819
+      ],
+      "exacto_con_lote": [
+       10,
+       "CODIGO_CIVIL:1421",
+       0.87819
+      ]
+     }
+    },
+    "li_en_A": [],
+    "li_en_E_con_lote": [],
+    "primary_efectivas_sin_lote_B": 9,
+    "primary_efectivas_con_lote_A": 9,
+    "primary_que_salen": [],
+    "primary_que_entran": [],
+    "filas_LI_con_rol_primary_efectivo": 0,
+    "dif_B_vs_ANTES_ids": [
+     "CC:1421"
+    ]
+   }
+  },
+  "780": {
+   "q": "OLA7_CT_2023_01:CODIGO_TRABAJO:780",
+   "ts_servidor": "2026-12-10T00:21:00.264659+00:00",
+   "listas": {
+    "v2": {
+     "A": [
+      [
+       1,
+       "CODIGO_TRABAJO:780",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:783",
+       0.90512
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1441",
+       0.90265
+      ],
+      [
+       4,
+       "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       0.9012
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:1967",
+       0.90076
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:1447",
+       0.89916
+      ],
+      [
+       7,
+       "CODIGO_TRABAJO:781",
+       0.89906
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:681",
+       0.89897
+      ],
+      [
+       9,
+       "CODIGO_PROCESAL_CIVIL:822",
+       0.89892
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_CIVIL:366",
+       0.89821
+      ],
+      [
+       11,
+       "CODIGO_PROCESAL_CIVIL:810",
+       0.89776
+      ],
+      [
+       12,
+       "CODIGO_CIVIL:491",
+       0.89672
+      ],
+      [
+       13,
+       "CODIGO_PROCESAL_CIVIL:825",
+       0.89667
+      ],
+      [
+       14,
+       "CODIGO_PROCESAL_CIVIL:806",
+       0.89621
+      ],
+      [
+       15,
+       "CODIGO_CIVIL:2350",
+       0.8958
+      ],
+      [
+       16,
+       "CODIGO_PROCESAL_CIVIL:823",
+       0.89488
+      ],
+      [
+       17,
+       "CODIGO_PROCESAL_CIVIL:805",
+       0.89464
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:1968",
+       0.89413
+      ],
+      [
+       19,
+       "LEY_INQUILINATO:80",
+       0.89291
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "CODIGO_TRABAJO:780",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:783",
+       0.90512
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1441",
+       0.90265
+      ],
+      [
+       4,
+       "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       0.9012
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:1967",
+       0.90076
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:1447",
+       0.89916
+      ],
+      [
+       7,
+       "CODIGO_TRABAJO:781",
+       0.89906
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:681",
+       0.89897
+      ],
+      [
+       9,
+       "CODIGO_PROCESAL_CIVIL:822",
+       0.89892
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_CIVIL:366",
+       0.89821
+      ],
+      [
+       11,
+       "CODIGO_PROCESAL_CIVIL:810",
+       0.89776
+      ],
+      [
+       12,
+       "CODIGO_CIVIL:491",
+       0.89672
+      ],
+      [
+       13,
+       "CODIGO_PROCESAL_CIVIL:825",
+       0.89667
+      ],
+      [
+       14,
+       "CODIGO_PROCESAL_CIVIL:806",
+       0.89621
+      ],
+      [
+       15,
+       "CODIGO_CIVIL:2350",
+       0.8958
+      ],
+      [
+       16,
+       "CODIGO_PROCESAL_CIVIL:823",
+       0.89488
+      ],
+      [
+       17,
+       "CODIGO_PROCESAL_CIVIL:805",
+       0.89464
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:1968",
+       0.89413
+      ]
+     ]
+    },
+    "v3": {
+     "A": [
+      [
+       1,
+       "CODIGO_TRABAJO:780",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:783",
+       0.90512
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1441",
+       0.90265
+      ],
+      [
+       4,
+       "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       0.9012
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:1967",
+       0.90076
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:1447",
+       0.89916
+      ],
+      [
+       7,
+       "CODIGO_TRABAJO:781",
+       0.89906
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:681",
+       0.89897
+      ],
+      [
+       9,
+       "CODIGO_PROCESAL_CIVIL:822",
+       0.89892
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_CIVIL:366",
+       0.89821
+      ],
+      [
+       11,
+       "CODIGO_PROCESAL_CIVIL:810",
+       0.89776
+      ],
+      [
+       12,
+       "CODIGO_CIVIL:491",
+       0.89672
+      ],
+      [
+       13,
+       "CODIGO_PROCESAL_CIVIL:825",
+       0.89667
+      ],
+      [
+       14,
+       "CODIGO_PROCESAL_CIVIL:806",
+       0.89621
+      ],
+      [
+       15,
+       "CODIGO_CIVIL:2350",
+       0.8958
+      ],
+      [
+       16,
+       "CODIGO_PROCESAL_CIVIL:823",
+       0.89488
+      ],
+      [
+       17,
+       "CODIGO_PROCESAL_CIVIL:805",
+       0.89464
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:1968",
+       0.89413
+      ],
+      [
+       19,
+       "CODIGO_PROCESAL_CIVIL:616",
+       0.89377
+      ],
+      [
+       20,
+       "LEY_INQUILINATO:80",
+       0.89291
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "CODIGO_TRABAJO:780",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:783",
+       0.90512
+      ],
+      [
+       3,
+       "CODIGO_CIVIL:1441",
+       0.90265
+      ],
+      [
+       4,
+       "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       0.9012
+      ],
+      [
+       5,
+       "CODIGO_CIVIL:1967",
+       0.90076
+      ],
+      [
+       6,
+       "CODIGO_CIVIL:1447",
+       0.89916
+      ],
+      [
+       7,
+       "CODIGO_TRABAJO:781",
+       0.89906
+      ],
+      [
+       8,
+       "CODIGO_CIVIL:681",
+       0.89897
+      ],
+      [
+       9,
+       "CODIGO_PROCESAL_CIVIL:822",
+       0.89892
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_CIVIL:366",
+       0.89821
+      ],
+      [
+       11,
+       "CODIGO_PROCESAL_CIVIL:810",
+       0.89776
+      ],
+      [
+       12,
+       "CODIGO_CIVIL:491",
+       0.89672
+      ],
+      [
+       13,
+       "CODIGO_PROCESAL_CIVIL:825",
+       0.89667
+      ],
+      [
+       14,
+       "CODIGO_PROCESAL_CIVIL:806",
+       0.89621
+      ],
+      [
+       15,
+       "CODIGO_CIVIL:2350",
+       0.8958
+      ],
+      [
+       16,
+       "CODIGO_PROCESAL_CIVIL:823",
+       0.89488
+      ],
+      [
+       17,
+       "CODIGO_PROCESAL_CIVIL:805",
+       0.89464
+      ],
+      [
+       18,
+       "CODIGO_CIVIL:1968",
+       0.89413
+      ],
+      [
+       19,
+       "CODIGO_PROCESAL_CIVIL:616",
+       0.89377
+      ],
+      [
+       20,
+       "CODIGO_PROCESAL_CIVIL:821",
+       0.89242
+      ]
+     ]
+    },
+    "E_con_lote": [
+     [
+      1,
+      "CODIGO_TRABAJO:780",
+      1.0
+     ],
+     [
+      2,
+      "CODIGO_TRABAJO:783",
+      0.90512
+     ],
+     [
+      3,
+      "CODIGO_CIVIL:1441",
+      0.90265
+     ],
+     [
+      4,
+      "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+      0.9012
+     ],
+     [
+      5,
+      "CODIGO_CIVIL:1967",
+      0.90076
+     ],
+     [
+      6,
+      "CODIGO_CIVIL:1447",
+      0.89916
+     ],
+     [
+      7,
+      "CODIGO_TRABAJO:781",
+      0.89906
+     ],
+     [
+      8,
+      "CODIGO_CIVIL:681",
+      0.89897
+     ],
+     [
+      9,
+      "CODIGO_PROCESAL_CIVIL:822",
+      0.89892
+     ],
+     [
+      10,
+      "CODIGO_PROCESAL_CIVIL:366",
+      0.89821
+     ],
+     [
+      11,
+      "CODIGO_PROCESAL_CIVIL:810",
+      0.89776
+     ],
+     [
+      12,
+      "CODIGO_CIVIL:491",
+      0.89672
+     ],
+     [
+      13,
+      "CODIGO_PROCESAL_CIVIL:825",
+      0.89667
+     ],
+     [
+      14,
+      "CODIGO_PROCESAL_CIVIL:806",
+      0.89621
+     ],
+     [
+      15,
+      "CODIGO_CIVIL:2350",
+      0.8958
+     ],
+     [
+      16,
+      "CODIGO_PROCESAL_CIVIL:823",
+      0.89488
+     ],
+     [
+      17,
+      "CODIGO_PROCESAL_CIVIL:805",
+      0.89464
+     ],
+     [
+      18,
+      "CODIGO_CIVIL:1968",
+      0.89413
+     ],
+     [
+      19,
+      "CODIGO_PROCESAL_CIVIL:616",
+      0.89377
+     ],
+     [
+      20,
+      "LEY_INQUILINATO:80",
+      0.89291
+     ],
+     [
+      21,
+      "CODIGO_PROCESAL_CIVIL:821",
+      0.89242
+     ],
+     [
+      22,
+      "CODIGO_PROCESAL_CIVIL:882",
+      0.89241
+     ],
+     [
+      23,
+      "LEY_MUNICIPALIDADES:113",
+      0.89142
+     ],
+     [
+      24,
+      "CODIGO_CIVIL:547",
+      0.89129
+     ],
+     [
+      25,
+      "CODIGO_CIVIL:1993",
+      0.89116
+     ]
+    ],
+    "E_sin_lote": [
+     [
+      1,
+      "CODIGO_TRABAJO:780",
+      1.0
+     ],
+     [
+      2,
+      "CODIGO_TRABAJO:783",
+      0.90512
+     ],
+     [
+      3,
+      "CODIGO_CIVIL:1441",
+      0.90265
+     ],
+     [
+      4,
+      "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+      0.9012
+     ],
+     [
+      5,
+      "CODIGO_CIVIL:1967",
+      0.90076
+     ],
+     [
+      6,
+      "CODIGO_CIVIL:1447",
+      0.89916
+     ],
+     [
+      7,
+      "CODIGO_TRABAJO:781",
+      0.89906
+     ],
+     [
+      8,
+      "CODIGO_CIVIL:681",
+      0.89897
+     ],
+     [
+      9,
+      "CODIGO_PROCESAL_CIVIL:822",
+      0.89892
+     ],
+     [
+      10,
+      "CODIGO_PROCESAL_CIVIL:366",
+      0.89821
+     ],
+     [
+      11,
+      "CODIGO_PROCESAL_CIVIL:810",
+      0.89776
+     ],
+     [
+      12,
+      "CODIGO_CIVIL:491",
+      0.89672
+     ],
+     [
+      13,
+      "CODIGO_PROCESAL_CIVIL:825",
+      0.89667
+     ],
+     [
+      14,
+      "CODIGO_PROCESAL_CIVIL:806",
+      0.89621
+     ],
+     [
+      15,
+      "CODIGO_CIVIL:2350",
+      0.8958
+     ],
+     [
+      16,
+      "CODIGO_PROCESAL_CIVIL:823",
+      0.89488
+     ],
+     [
+      17,
+      "CODIGO_PROCESAL_CIVIL:805",
+      0.89464
+     ],
+     [
+      18,
+      "CODIGO_CIVIL:1968",
+      0.89413
+     ],
+     [
+      19,
+      "CODIGO_PROCESAL_CIVIL:616",
+      0.89377
+     ],
+     [
+      20,
+      "CODIGO_PROCESAL_CIVIL:821",
+      0.89242
+     ],
+     [
+      21,
+      "CODIGO_PROCESAL_CIVIL:882",
+      0.89241
+     ],
+     [
+      22,
+      "LEY_MUNICIPALIDADES:113",
+      0.89142
+     ],
+     [
+      23,
+      "CODIGO_CIVIL:547",
+      0.89129
+     ],
+     [
+      24,
+      "CODIGO_CIVIL:1993",
+      0.89116
+     ],
+     [
+      25,
+      "CODIGO_PROCESAL_CIVIL:865",
+      0.89017
+     ]
+    ]
+   },
+   "clasificador": {
+    "v2_A": {
+     "n": 19,
+     "primary_rpc": 18,
+     "primary_meta": 18,
+     "li_rows": [
+      {
+       "rk": 19,
+       "id": "LEY_INQUILINATO:80",
+       "sm": 0.89291,
+       "rpc": "CONTEXT",
+       "meta": "CONTEXT",
+       "bl": [
+        "SIN_INSTRUMENT_ID"
+       ]
+      }
+     ],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_TRABAJO:780",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:783",
+       "sim": 0.90512,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1441",
+       "sim": 0.90265,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       "sim": 0.9012,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:1967",
+       "sim": 0.90076,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:1447",
+       "sim": 0.89916,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_TRABAJO:781",
+       "sim": 0.89906,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:681",
+       "sim": 0.89897,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_PROCESAL_CIVIL:822",
+       "sim": 0.89892,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_CIVIL:366",
+       "sim": 0.89821,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_PROCESAL_CIVIL:810",
+       "sim": 0.89776,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_CIVIL:491",
+       "sim": 0.89672,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 13,
+       "id": "CODIGO_PROCESAL_CIVIL:825",
+       "sim": 0.89667,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_PROCESAL_CIVIL:806",
+       "sim": 0.89621,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_CIVIL:2350",
+       "sim": 0.8958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_PROCESAL_CIVIL:823",
+       "sim": 0.89488,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CODIGO_PROCESAL_CIVIL:805",
+       "sim": 0.89464,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:1968",
+       "sim": 0.89413,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "LEY_INQUILINATO:80",
+       "sim": 0.89291,
+       "rol_rpc": "CONTEXT",
+       "rol_con_metadata": "CONTEXT"
+      }
+     ]
+    },
+    "v2_B": {
+     "n": 18,
+     "primary_rpc": 18,
+     "primary_meta": 18,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_TRABAJO:780",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:783",
+       "sim": 0.90512,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1441",
+       "sim": 0.90265,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       "sim": 0.9012,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:1967",
+       "sim": 0.90076,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:1447",
+       "sim": 0.89916,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_TRABAJO:781",
+       "sim": 0.89906,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:681",
+       "sim": 0.89897,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_PROCESAL_CIVIL:822",
+       "sim": 0.89892,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_CIVIL:366",
+       "sim": 0.89821,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_PROCESAL_CIVIL:810",
+       "sim": 0.89776,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_CIVIL:491",
+       "sim": 0.89672,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 13,
+       "id": "CODIGO_PROCESAL_CIVIL:825",
+       "sim": 0.89667,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_PROCESAL_CIVIL:806",
+       "sim": 0.89621,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_CIVIL:2350",
+       "sim": 0.8958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_PROCESAL_CIVIL:823",
+       "sim": 0.89488,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CODIGO_PROCESAL_CIVIL:805",
+       "sim": 0.89464,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:1968",
+       "sim": 0.89413,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v3_A": {
+     "n": 20,
+     "primary_rpc": 19,
+     "primary_meta": 19,
+     "li_rows": [
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:80",
+       "sm": 0.89291,
+       "rpc": "CONTEXT",
+       "meta": "CONTEXT",
+       "bl": [
+        "SIN_INSTRUMENT_ID"
+       ]
+      }
+     ],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_TRABAJO:780",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:783",
+       "sim": 0.90512,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1441",
+       "sim": 0.90265,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       "sim": 0.9012,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:1967",
+       "sim": 0.90076,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:1447",
+       "sim": 0.89916,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_TRABAJO:781",
+       "sim": 0.89906,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:681",
+       "sim": 0.89897,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_PROCESAL_CIVIL:822",
+       "sim": 0.89892,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_CIVIL:366",
+       "sim": 0.89821,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_PROCESAL_CIVIL:810",
+       "sim": 0.89776,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_CIVIL:491",
+       "sim": 0.89672,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 13,
+       "id": "CODIGO_PROCESAL_CIVIL:825",
+       "sim": 0.89667,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_PROCESAL_CIVIL:806",
+       "sim": 0.89621,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_CIVIL:2350",
+       "sim": 0.8958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_PROCESAL_CIVIL:823",
+       "sim": 0.89488,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CODIGO_PROCESAL_CIVIL:805",
+       "sim": 0.89464,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:1968",
+       "sim": 0.89413,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "CODIGO_PROCESAL_CIVIL:616",
+       "sim": 0.89377,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:80",
+       "sim": 0.89291,
+       "rol_rpc": "CONTEXT",
+       "rol_con_metadata": "CONTEXT"
+      }
+     ]
+    },
+    "v3_B": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 20,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "CODIGO_TRABAJO:780",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:783",
+       "sim": 0.90512,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_CIVIL:1441",
+       "sim": 0.90265,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "LEY_PROCEDIMIENTO_ADMINISTRATIVO:104",
+       "sim": 0.9012,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_CIVIL:1967",
+       "sim": 0.90076,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "CODIGO_CIVIL:1447",
+       "sim": 0.89916,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "CODIGO_TRABAJO:781",
+       "sim": 0.89906,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_CIVIL:681",
+       "sim": 0.89897,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "CODIGO_PROCESAL_CIVIL:822",
+       "sim": 0.89892,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_CIVIL:366",
+       "sim": 0.89821,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "CODIGO_PROCESAL_CIVIL:810",
+       "sim": 0.89776,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_CIVIL:491",
+       "sim": 0.89672,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 13,
+       "id": "CODIGO_PROCESAL_CIVIL:825",
+       "sim": 0.89667,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_PROCESAL_CIVIL:806",
+       "sim": 0.89621,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_CIVIL:2350",
+       "sim": 0.8958,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_PROCESAL_CIVIL:823",
+       "sim": 0.89488,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "CODIGO_PROCESAL_CIVIL:805",
+       "sim": 0.89464,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "CODIGO_CIVIL:1968",
+       "sim": 0.89413,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "CODIGO_PROCESAL_CIVIL:616",
+       "sim": 0.89377,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "CODIGO_PROCESAL_CIVIL:821",
+       "sim": 0.89242,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    }
+   },
+   "v2_resumen": {
+    "caso": "CT:780",
+    "fn": "v2",
+    "nA": 19,
+    "nB": 18,
+    "perdidos": {
+     "CPC:821": {
+      "en_B_sin_lote": null,
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       20,
+       "CODIGO_PROCESAL_CIVIL:821",
+       0.89242
+      ],
+      "exacto_con_lote": [
+       21,
+       "CODIGO_PROCESAL_CIVIL:821",
+       0.89242
+      ]
+     },
+     "CPC:882": {
+      "en_B_sin_lote": null,
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       21,
+       "CODIGO_PROCESAL_CIVIL:882",
+       0.89241
+      ],
+      "exacto_con_lote": [
+       22,
+       "CODIGO_PROCESAL_CIVIL:882",
+       0.89241
+      ]
+     }
+    },
+    "li_en_A": [
+     [
+      19,
+      "LI:80",
+      0.89291
+     ]
+    ],
+    "li_en_E_con_lote": [
+     [
+      20,
+      "LI:80",
+      0.89291
+     ]
+    ],
+    "primary_efectivas_sin_lote_B": 18,
+    "primary_efectivas_con_lote_A": 18,
+    "primary_que_salen": [],
+    "primary_que_entran": [],
+    "filas_LI_con_rol_primary_efectivo": 0,
+    "dif_B_vs_ANTES_ids": [
+     "CPC:821",
+     "CPC:882"
+    ]
+   },
+   "v3_resumen": {
+    "caso": "CT:780",
+    "fn": "v3",
+    "nA": 20,
+    "nB": 20,
+    "perdidos": {
+     "CPC:821": {
+      "en_B_sin_lote": [
+       20,
+       "CODIGO_PROCESAL_CIVIL:821",
+       0.89242
+      ],
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       20,
+       "CODIGO_PROCESAL_CIVIL:821",
+       0.89242
+      ],
+      "exacto_con_lote": [
+       21,
+       "CODIGO_PROCESAL_CIVIL:821",
+       0.89242
+      ]
+     }
+    },
+    "li_en_A": [
+     [
+      20,
+      "LI:80",
+      0.89291
+     ]
+    ],
+    "li_en_E_con_lote": [
+     [
+      20,
+      "LI:80",
+      0.89291
+     ]
+    ],
+    "primary_efectivas_sin_lote_B": 20,
+    "primary_efectivas_con_lote_A": 19,
+    "primary_que_salen": [
+     "CPC:821"
+    ],
+    "primary_que_entran": [],
+    "filas_LI_con_rol_primary_efectivo": 0,
+    "dif_B_vs_ANTES_ids": []
+   }
+  },
+  "38": {
+   "q": "OLA12_LOAT_2007_01:LEY_ORGANIZACION_TRIBUNALES:38",
+   "ts_servidor": "2026-12-10T00:23:27.089255+00:00",
+   "listas": {
+    "v2": {
+     "A": [
+      [
+       1,
+       "LEY_ORGANIZACION_TRIBUNALES:38",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:872",
+       0.90438
+      ],
+      [
+       3,
+       "CODIGO_TRABAJO:674",
+       0.90256
+      ],
+      [
+       4,
+       "CONSTITUCION_REPUBLICA:313",
+       0.90064
+      ],
+      [
+       5,
+       "CODIGO_PROCESAL_PENAL:440-N",
+       0.89975
+      ],
+      [
+       6,
+       "LEY_ORGANIZACION_TRIBUNALES:59",
+       0.89603
+      ],
+      [
+       7,
+       "LEY_ORGANIZACION_TRIBUNALES:86",
+       0.89582
+      ],
+      [
+       8,
+       "CODIGO_TRABAJO:632",
+       0.89469
+      ],
+      [
+       9,
+       "LEY_ORGANIZACION_TRIBUNALES:113",
+       0.89429
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_PENAL:58",
+       0.89397
+      ],
+      [
+       11,
+       "LEY_ORGANIZACION_TRIBUNALES:184",
+       0.89333
+      ],
+      [
+       12,
+       "CODIGO_NINEZ:278",
+       0.89331
+      ],
+      [
+       13,
+       "LEY_ORGANIZACION_TRIBUNALES:219",
+       0.89325
+      ],
+      [
+       14,
+       "CODIGO_NINEZ:210",
+       0.89105
+      ],
+      [
+       15,
+       "CODIGO_TRABAJO:675",
+       0.89023
+      ],
+      [
+       16,
+       "CODIGO_TRABAJO:687",
+       0.89018
+      ],
+      [
+       17,
+       "LEY_ORGANIZACION_TRIBUNALES:85",
+       0.89004
+      ],
+      [
+       18,
+       "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       0.8894
+      ],
+      [
+       19,
+       "LEY_ORGANIZACION_TRIBUNALES:46",
+       0.88898
+      ],
+      [
+       20,
+       "LEY_INQUILINATO:58",
+       0.88845
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "LEY_ORGANIZACION_TRIBUNALES:38",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:872",
+       0.90438
+      ],
+      [
+       3,
+       "CODIGO_TRABAJO:674",
+       0.90256
+      ],
+      [
+       4,
+       "CONSTITUCION_REPUBLICA:313",
+       0.90064
+      ],
+      [
+       5,
+       "CODIGO_PROCESAL_PENAL:440-N",
+       0.89975
+      ],
+      [
+       6,
+       "LEY_ORGANIZACION_TRIBUNALES:59",
+       0.89603
+      ],
+      [
+       7,
+       "LEY_ORGANIZACION_TRIBUNALES:86",
+       0.89582
+      ],
+      [
+       8,
+       "CODIGO_TRABAJO:632",
+       0.89469
+      ],
+      [
+       9,
+       "LEY_ORGANIZACION_TRIBUNALES:113",
+       0.89429
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_PENAL:58",
+       0.89397
+      ],
+      [
+       11,
+       "LEY_ORGANIZACION_TRIBUNALES:184",
+       0.89333
+      ],
+      [
+       12,
+       "CODIGO_NINEZ:278",
+       0.89331
+      ],
+      [
+       13,
+       "LEY_ORGANIZACION_TRIBUNALES:219",
+       0.89325
+      ],
+      [
+       14,
+       "CODIGO_NINEZ:210",
+       0.89105
+      ],
+      [
+       15,
+       "CODIGO_TRABAJO:675",
+       0.89023
+      ],
+      [
+       16,
+       "CODIGO_TRABAJO:687",
+       0.89018
+      ],
+      [
+       17,
+       "LEY_ORGANIZACION_TRIBUNALES:85",
+       0.89004
+      ],
+      [
+       18,
+       "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       0.8894
+      ],
+      [
+       19,
+       "LEY_ORGANIZACION_TRIBUNALES:46",
+       0.88898
+      ],
+      [
+       20,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ]
+     ]
+    },
+    "v3": {
+     "A": [
+      [
+       1,
+       "LEY_ORGANIZACION_TRIBUNALES:38",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:872",
+       0.90438
+      ],
+      [
+       3,
+       "CODIGO_TRABAJO:674",
+       0.90256
+      ],
+      [
+       4,
+       "CONSTITUCION_REPUBLICA:313",
+       0.90064
+      ],
+      [
+       5,
+       "CODIGO_PROCESAL_PENAL:440-N",
+       0.89975
+      ],
+      [
+       6,
+       "LEY_ORGANIZACION_TRIBUNALES:59",
+       0.89603
+      ],
+      [
+       7,
+       "LEY_ORGANIZACION_TRIBUNALES:86",
+       0.89582
+      ],
+      [
+       8,
+       "CODIGO_TRABAJO:632",
+       0.89469
+      ],
+      [
+       9,
+       "LEY_ORGANIZACION_TRIBUNALES:113",
+       0.89429
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_PENAL:58",
+       0.89397
+      ],
+      [
+       11,
+       "LEY_ORGANIZACION_TRIBUNALES:184",
+       0.89333
+      ],
+      [
+       12,
+       "CODIGO_NINEZ:278",
+       0.89331
+      ],
+      [
+       13,
+       "LEY_ORGANIZACION_TRIBUNALES:219",
+       0.89325
+      ],
+      [
+       14,
+       "CODIGO_NINEZ:210",
+       0.89105
+      ],
+      [
+       15,
+       "CODIGO_TRABAJO:675",
+       0.89023
+      ],
+      [
+       16,
+       "CODIGO_TRABAJO:687",
+       0.89018
+      ],
+      [
+       17,
+       "LEY_ORGANIZACION_TRIBUNALES:85",
+       0.89004
+      ],
+      [
+       18,
+       "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       0.8894
+      ],
+      [
+       19,
+       "LEY_ORGANIZACION_TRIBUNALES:46",
+       0.88898
+      ],
+      [
+       20,
+       "LEY_INQUILINATO:58",
+       0.88845
+      ]
+     ],
+     "B": [
+      [
+       1,
+       "LEY_ORGANIZACION_TRIBUNALES:38",
+       1.0
+      ],
+      [
+       2,
+       "CODIGO_TRABAJO:872",
+       0.90438
+      ],
+      [
+       3,
+       "CODIGO_TRABAJO:674",
+       0.90256
+      ],
+      [
+       4,
+       "CONSTITUCION_REPUBLICA:313",
+       0.90064
+      ],
+      [
+       5,
+       "CODIGO_PROCESAL_PENAL:440-N",
+       0.89975
+      ],
+      [
+       6,
+       "LEY_ORGANIZACION_TRIBUNALES:59",
+       0.89603
+      ],
+      [
+       7,
+       "LEY_ORGANIZACION_TRIBUNALES:86",
+       0.89582
+      ],
+      [
+       8,
+       "CODIGO_TRABAJO:632",
+       0.89469
+      ],
+      [
+       9,
+       "LEY_ORGANIZACION_TRIBUNALES:113",
+       0.89429
+      ],
+      [
+       10,
+       "CODIGO_PROCESAL_PENAL:58",
+       0.89397
+      ],
+      [
+       11,
+       "LEY_ORGANIZACION_TRIBUNALES:184",
+       0.89333
+      ],
+      [
+       12,
+       "CODIGO_NINEZ:278",
+       0.89331
+      ],
+      [
+       13,
+       "LEY_ORGANIZACION_TRIBUNALES:219",
+       0.89325
+      ],
+      [
+       14,
+       "CODIGO_NINEZ:210",
+       0.89105
+      ],
+      [
+       15,
+       "CODIGO_TRABAJO:675",
+       0.89023
+      ],
+      [
+       16,
+       "CODIGO_TRABAJO:687",
+       0.89018
+      ],
+      [
+       17,
+       "LEY_ORGANIZACION_TRIBUNALES:85",
+       0.89004
+      ],
+      [
+       18,
+       "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       0.8894
+      ],
+      [
+       19,
+       "LEY_ORGANIZACION_TRIBUNALES:46",
+       0.88898
+      ],
+      [
+       20,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ]
+     ]
+    },
+    "E_con_lote": [
+     [
+      1,
+      "LEY_ORGANIZACION_TRIBUNALES:38",
+      1.0
+     ],
+     [
+      2,
+      "CODIGO_TRABAJO:872",
+      0.90438
+     ],
+     [
+      3,
+      "CODIGO_TRABAJO:674",
+      0.90256
+     ],
+     [
+      4,
+      "CONSTITUCION_REPUBLICA:313",
+      0.90064
+     ],
+     [
+      5,
+      "CODIGO_PROCESAL_PENAL:440-N",
+      0.89975
+     ],
+     [
+      6,
+      "LEY_ORGANIZACION_TRIBUNALES:59",
+      0.89603
+     ],
+     [
+      7,
+      "LEY_ORGANIZACION_TRIBUNALES:86",
+      0.89582
+     ],
+     [
+      8,
+      "CODIGO_TRABAJO:632",
+      0.89469
+     ],
+     [
+      9,
+      "LEY_ORGANIZACION_TRIBUNALES:113",
+      0.89429
+     ],
+     [
+      10,
+      "CODIGO_PROCESAL_PENAL:58",
+      0.89397
+     ],
+     [
+      11,
+      "LEY_ORGANIZACION_TRIBUNALES:184",
+      0.89333
+     ],
+     [
+      12,
+      "CODIGO_NINEZ:278",
+      0.89331
+     ],
+     [
+      13,
+      "LEY_ORGANIZACION_TRIBUNALES:219",
+      0.89325
+     ],
+     [
+      14,
+      "CODIGO_NINEZ:210",
+      0.89105
+     ],
+     [
+      15,
+      "CODIGO_TRABAJO:675",
+      0.89023
+     ],
+     [
+      16,
+      "CODIGO_TRABAJO:687",
+      0.89018
+     ],
+     [
+      17,
+      "LEY_ORGANIZACION_TRIBUNALES:85",
+      0.89004
+     ],
+     [
+      18,
+      "LEY_JUSTICIA_CONSTITUCIONAL:11",
+      0.8894
+     ],
+     [
+      19,
+      "LEY_ORGANIZACION_TRIBUNALES:46",
+      0.88898
+     ],
+     [
+      20,
+      "LEY_INQUILINATO:58",
+      0.88845
+     ],
+     [
+      21,
+      "LEY_ORGANIZACION_TRIBUNALES:78",
+      0.88843
+     ],
+     [
+      22,
+      "LEY_ORGANIZACION_TRIBUNALES:222",
+      0.88827
+     ],
+     [
+      23,
+      "LEY_INQUILINATO:84",
+      0.88763
+     ],
+     [
+      24,
+      "LEY_ORGANIZACION_TRIBUNALES:228",
+      0.88713
+     ]
+    ],
+    "E_sin_lote": [
+     [
+      1,
+      "LEY_ORGANIZACION_TRIBUNALES:38",
+      1.0
+     ],
+     [
+      2,
+      "CODIGO_TRABAJO:872",
+      0.90438
+     ],
+     [
+      3,
+      "CODIGO_TRABAJO:674",
+      0.90256
+     ],
+     [
+      4,
+      "CONSTITUCION_REPUBLICA:313",
+      0.90064
+     ],
+     [
+      5,
+      "CODIGO_PROCESAL_PENAL:440-N",
+      0.89975
+     ],
+     [
+      6,
+      "LEY_ORGANIZACION_TRIBUNALES:59",
+      0.89603
+     ],
+     [
+      7,
+      "LEY_ORGANIZACION_TRIBUNALES:86",
+      0.89582
+     ],
+     [
+      8,
+      "CODIGO_TRABAJO:632",
+      0.89469
+     ],
+     [
+      9,
+      "LEY_ORGANIZACION_TRIBUNALES:113",
+      0.89429
+     ],
+     [
+      10,
+      "CODIGO_PROCESAL_PENAL:58",
+      0.89397
+     ],
+     [
+      11,
+      "LEY_ORGANIZACION_TRIBUNALES:184",
+      0.89333
+     ],
+     [
+      12,
+      "CODIGO_NINEZ:278",
+      0.89331
+     ],
+     [
+      13,
+      "LEY_ORGANIZACION_TRIBUNALES:219",
+      0.89325
+     ],
+     [
+      14,
+      "CODIGO_NINEZ:210",
+      0.89105
+     ],
+     [
+      15,
+      "CODIGO_TRABAJO:675",
+      0.89023
+     ],
+     [
+      16,
+      "CODIGO_TRABAJO:687",
+      0.89018
+     ],
+     [
+      17,
+      "LEY_ORGANIZACION_TRIBUNALES:85",
+      0.89004
+     ],
+     [
+      18,
+      "LEY_JUSTICIA_CONSTITUCIONAL:11",
+      0.8894
+     ],
+     [
+      19,
+      "LEY_ORGANIZACION_TRIBUNALES:46",
+      0.88898
+     ],
+     [
+      20,
+      "LEY_ORGANIZACION_TRIBUNALES:78",
+      0.88843
+     ],
+     [
+      21,
+      "LEY_ORGANIZACION_TRIBUNALES:222",
+      0.88827
+     ],
+     [
+      22,
+      "LEY_ORGANIZACION_TRIBUNALES:228",
+      0.88713
+     ],
+     [
+      23,
+      "LEY_ORGANIZACION_TRIBUNALES:169",
+      0.88704
+     ]
+    ]
+   },
+   "clasificador": {
+    "v2_A": {
+     "n": 20,
+     "primary_rpc": 19,
+     "primary_meta": 17,
+     "li_rows": [
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:58",
+       "sm": 0.88845,
+       "rpc": "CONTEXT",
+       "meta": "CONTEXT",
+       "bl": [
+        "SIN_INSTRUMENT_ID"
+       ]
+      }
+     ],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:38",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:872",
+       "sim": 0.90438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_TRABAJO:674",
+       "sim": 0.90256,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CONSTITUCION_REPUBLICA:313",
+       "sim": 0.90064,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_PROCESAL_PENAL:440-N",
+       "sim": 0.89975,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:59",
+       "sim": 0.89603,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:86",
+       "sim": 0.89582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_TRABAJO:632",
+       "sim": 0.89469,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:113",
+       "sim": 0.89429,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_PENAL:58",
+       "sim": 0.89397,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:184",
+       "sim": 0.89333,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_NINEZ:278",
+       "sim": 0.89331,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:219",
+       "sim": 0.89325,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_NINEZ:210",
+       "sim": 0.89105,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_TRABAJO:675",
+       "sim": 0.89023,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_TRABAJO:687",
+       "sim": 0.89018,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:85",
+       "sim": 0.89004,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       "sim": 0.8894,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:46",
+       "sim": 0.88898,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:58",
+       "sim": 0.88845,
+       "rol_rpc": "CONTEXT",
+       "rol_con_metadata": "CONTEXT"
+      }
+     ]
+    },
+    "v2_B": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 18,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:38",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:872",
+       "sim": 0.90438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_TRABAJO:674",
+       "sim": 0.90256,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CONSTITUCION_REPUBLICA:313",
+       "sim": 0.90064,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_PROCESAL_PENAL:440-N",
+       "sim": 0.89975,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:59",
+       "sim": 0.89603,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:86",
+       "sim": 0.89582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_TRABAJO:632",
+       "sim": 0.89469,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:113",
+       "sim": 0.89429,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_PENAL:58",
+       "sim": 0.89397,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:184",
+       "sim": 0.89333,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_NINEZ:278",
+       "sim": 0.89331,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:219",
+       "sim": 0.89325,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_NINEZ:210",
+       "sim": 0.89105,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_TRABAJO:675",
+       "sim": 0.89023,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_TRABAJO:687",
+       "sim": 0.89018,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:85",
+       "sim": 0.89004,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       "sim": 0.8894,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:46",
+       "sim": 0.88898,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:78",
+       "sim": 0.88843,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    },
+    "v3_A": {
+     "n": 20,
+     "primary_rpc": 19,
+     "primary_meta": 17,
+     "li_rows": [
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:58",
+       "sm": 0.88845,
+       "rpc": "CONTEXT",
+       "meta": "CONTEXT",
+       "bl": [
+        "SIN_INSTRUMENT_ID"
+       ]
+      }
+     ],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:38",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:872",
+       "sim": 0.90438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_TRABAJO:674",
+       "sim": 0.90256,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CONSTITUCION_REPUBLICA:313",
+       "sim": 0.90064,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_PROCESAL_PENAL:440-N",
+       "sim": 0.89975,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:59",
+       "sim": 0.89603,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:86",
+       "sim": 0.89582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_TRABAJO:632",
+       "sim": 0.89469,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:113",
+       "sim": 0.89429,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_PENAL:58",
+       "sim": 0.89397,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:184",
+       "sim": 0.89333,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_NINEZ:278",
+       "sim": 0.89331,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:219",
+       "sim": 0.89325,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_NINEZ:210",
+       "sim": 0.89105,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_TRABAJO:675",
+       "sim": 0.89023,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_TRABAJO:687",
+       "sim": 0.89018,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:85",
+       "sim": 0.89004,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       "sim": 0.8894,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:46",
+       "sim": 0.88898,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "LEY_INQUILINATO:58",
+       "sim": 0.88845,
+       "rol_rpc": "CONTEXT",
+       "rol_con_metadata": "CONTEXT"
+      }
+     ]
+    },
+    "v3_B": {
+     "n": 20,
+     "primary_rpc": 20,
+     "primary_meta": 18,
+     "li_rows": [],
+     "rows": [
+      {
+       "rk": 1,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:38",
+       "sim": 1,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 2,
+       "id": "CODIGO_TRABAJO:872",
+       "sim": 0.90438,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 3,
+       "id": "CODIGO_TRABAJO:674",
+       "sim": 0.90256,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 4,
+       "id": "CONSTITUCION_REPUBLICA:313",
+       "sim": 0.90064,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 5,
+       "id": "CODIGO_PROCESAL_PENAL:440-N",
+       "sim": 0.89975,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 6,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:59",
+       "sim": 0.89603,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 7,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:86",
+       "sim": 0.89582,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 8,
+       "id": "CODIGO_TRABAJO:632",
+       "sim": 0.89469,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 9,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:113",
+       "sim": 0.89429,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 10,
+       "id": "CODIGO_PROCESAL_PENAL:58",
+       "sim": 0.89397,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 11,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:184",
+       "sim": 0.89333,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 12,
+       "id": "CODIGO_NINEZ:278",
+       "sim": 0.89331,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "CONTEXT"
+      },
+      {
+       "rk": 13,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:219",
+       "sim": 0.89325,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 14,
+       "id": "CODIGO_NINEZ:210",
+       "sim": 0.89105,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 15,
+       "id": "CODIGO_TRABAJO:675",
+       "sim": 0.89023,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 16,
+       "id": "CODIGO_TRABAJO:687",
+       "sim": 0.89018,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 17,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:85",
+       "sim": 0.89004,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 18,
+       "id": "LEY_JUSTICIA_CONSTITUCIONAL:11",
+       "sim": 0.8894,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 19,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:46",
+       "sim": 0.88898,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      },
+      {
+       "rk": 20,
+       "id": "LEY_ORGANIZACION_TRIBUNALES:78",
+       "sim": 0.88843,
+       "rol_rpc": "PRIMARY",
+       "rol_con_metadata": "PRIMARY"
+      }
+     ]
+    }
+   },
+   "v2_resumen": {
+    "caso": "LOAT:38",
+    "fn": "v2",
+    "nA": 20,
+    "nB": 20,
+    "perdidos": {
+     "LOAT:78": {
+      "en_B_sin_lote": [
+       20,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ],
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       20,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ],
+      "exacto_con_lote": [
+       21,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ]
+     }
+    },
+    "li_en_A": [
+     [
+      20,
+      "LI:58",
+      0.88845
+     ]
+    ],
+    "li_en_E_con_lote": [
+     [
+      20,
+      "LI:58",
+      0.88845
+     ],
+     [
+      23,
+      "LI:84",
+      0.88763
+     ]
+    ],
+    "primary_efectivas_sin_lote_B": 20,
+    "primary_efectivas_con_lote_A": 19,
+    "primary_que_salen": [
+     "LOAT:78"
+    ],
+    "primary_que_entran": [],
+    "filas_LI_con_rol_primary_efectivo": 0,
+    "dif_B_vs_ANTES_ids": [
+     "CODIGO_NINEZ:278"
+    ]
+   },
+   "v3_resumen": {
+    "caso": "LOAT:38",
+    "fn": "v3",
+    "nA": 20,
+    "nB": 20,
+    "perdidos": {
+     "LOAT:78": {
+      "en_B_sin_lote": [
+       20,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ],
+      "en_A_con_lote": null,
+      "exacto_sin_lote": [
+       20,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ],
+      "exacto_con_lote": [
+       21,
+       "LEY_ORGANIZACION_TRIBUNALES:78",
+       0.88843
+      ]
+     }
+    },
+    "li_en_A": [
+     [
+      20,
+      "LI:58",
+      0.88845
+     ]
+    ],
+    "li_en_E_con_lote": [
+     [
+      20,
+      "LI:58",
+      0.88845
+     ],
+     [
+      23,
+      "LI:84",
+      0.88763
+     ]
+    ],
+    "primary_efectivas_sin_lote_B": 20,
+    "primary_efectivas_con_lote_A": 19,
+    "primary_que_salen": [
+     "LOAT:78"
+    ],
+    "primary_que_entran": [],
+    "filas_LI_con_rol_primary_efectivo": 0,
+    "dif_B_vs_ANTES_ids": [
+     "CODIGO_NINEZ:278"
+    ]
+   }
+  }
+ }
+}

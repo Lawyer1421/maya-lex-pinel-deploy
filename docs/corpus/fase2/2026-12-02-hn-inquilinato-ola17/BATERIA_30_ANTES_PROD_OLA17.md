@@ -2,6 +2,8 @@
 
 **Proyecto:** `maya-lex-ia-pinel-hn` (ref `thgrhueckkjdutjvcufp`), PG 17.6. **Operación:** SOLO LECTURA (SELECT y un bloque DO que no escribe). Cero escrituras, cero cambios en `feature_flags`, `ejecutar_prod.ps1` NO ejecutado.
 
+> **ERRATA (2026-12-10):** los scripts `…_Q2_v2.sql` / `…_Q2_v3.sql` declaran `WITH ORDINALITY AS r(id, similarity, ord)` sobre una función de 8 columnas; por eso `ord` era en realidad `num_articulo`. Las listas `primary_ids` y su `md5_primary` están ordenadas por texto de `num_articulo`, **no** por rango de retorno, y las frases de este documento que hablan de «orden de retorno» son inexactas. Los CONJUNTOS de ids, `nV/nG/nP` y el criterio (c) por conjuntos no se afectan. Rango real y similitud: [EVIDENCIA_OPCION3_OLA17_PROD.md](EVIDENCIA_OPCION3_OLA17_PROD.md).
+
 **Propósito:** línea base previa al paso 0 de OLA 17 para el criterio (c) del Auditor DevOps: ninguna consulta testigo pierde una norma PRIMARY que antes devolvía dentro de sus 20 resultados.
 
 ## 1. Sellos
