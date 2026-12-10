@@ -1,5 +1,7 @@
 'use client';
 
+import { EMPRESA } from '@/lib/config/company';
+
 interface BankTransferModalProps {
   open: boolean;
   onClose: () => void;
@@ -10,7 +12,7 @@ export default function BankTransferModal({ open, onClose }: BankTransferModalPr
     return null;
   }
 
-  const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '+50499999999';
+  const phone = EMPRESA.telefonoE164;
   const message = encodeURIComponent('Hola, deseo enviar comprobante de transferencia bancaria para Maya Lex IA.');
 
   return (

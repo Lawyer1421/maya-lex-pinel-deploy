@@ -22,7 +22,8 @@ export default function Page() {
           de investigación y productividad jurídica y no presta asesoría ni representación legal. Para cualquier consulta
           sobre esta política o sobre sus datos personales, puede escribir a{' '}
           <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a> o al teléfono y WhatsApp{' '}
-          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>.
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a> (WhatsApp) o al{' '}
+          <a href={`tel:${EMPRESA.telefonoSecundarioE164}`}>{EMPRESA.telefonoSecundarioVisible}</a>.
         </p>
       </section>
 
@@ -130,7 +131,8 @@ export default function Page() {
         <p>
           Para cualquier duda sobre esta Política de Privacidad, escriba a{' '}
           <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a> o al teléfono y WhatsApp{' '}
-          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>.
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a> (WhatsApp) o al{' '}
+          <a href={`tel:${EMPRESA.telefonoSecundarioE164}`}>{EMPRESA.telefonoSecundarioVisible}</a>.
         </p>
       </section>
     </PaginaLegal>

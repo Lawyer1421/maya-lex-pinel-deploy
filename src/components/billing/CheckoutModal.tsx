@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { createSupabaseBrowserClient } from '@/lib/supabase-browser';
 import PayPalSubscribeButton from '@/app/components/PayPalSubscribeButton';
+import { EMPRESA } from '@/lib/config/company';
 
 interface CheckoutModalProps {
   open: boolean;
@@ -176,7 +177,7 @@ export default function CheckoutModal({ open, onClose, plan }: CheckoutModalProp
                 <button onClick={handleTransferSubmit} disabled={submittingTransfer} className="rounded-xl bg-gold px-4 py-3 text-sm font-semibold text-navy transition hover:bg-gold/90 disabled:opacity-60">
                   {submittingTransfer ? 'Registrando…' : 'Notificar por transferencia'}
                 </button>
-                <a href={`https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '+50499999999').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola, deseo notificar un pago por transferencia para Maya Lex IA.')}`} target="_blank" rel="noreferrer" className="rounded-xl border border-green-500/30 bg-green-600/10 px-4 py-3 text-center text-sm font-semibold text-green-200 transition hover:bg-green-600/20">
+                <a href={`https://wa.me/${EMPRESA.telefonoE164.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola, deseo notificar un pago por transferencia para Maya Lex IA.')}`} target="_blank" rel="noreferrer" className="rounded-xl border border-green-500/30 bg-green-600/10 px-4 py-3 text-center text-sm font-semibold text-green-200 transition hover:bg-green-600/20">
                   Notificar por WhatsApp
                 </a>
               </div>

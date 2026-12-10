@@ -62,6 +62,10 @@ export default function FooterV2() {
               Escribir por WhatsApp
             </a>
           </li>
+          <li>
+            Atención al cliente:{' '}
+            <a href={`tel:${EMPRESA.telefonoSecundarioE164}`} className="text-jade-light underline underline-offset-2">{EMPRESA.telefonoSecundarioVisible}</a>
+          </li>
           <li>Dirección: {DIRECCION_COMPLETA}</li>
         </ul>
         <p className="mt-3">

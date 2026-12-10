@@ -22,10 +22,27 @@ describe('datos corporativos centralizados', () => {
     expect(EMPRESA.correo).toMatch(/^contacto@[a-z.]+$/);
     expect(EMPRESA.correo).not.toMatch(/gmail/);
   });
+  it('razón social y dominio del producto', () => {
+    expect(EMPRESA.razonSocial).toBe('MAYA LEX GLOBAL LLC');
+    expect(EMPRESA.constitucion).toBe('Wyoming, EE. UU.');
+    expect(EMPRESA.dominio).toBe('mayalexhn.com');
+  });
   it('teléfono legible y enlace de WhatsApp coherentes con el número E.164', () => {
     expect(telefonoLegible('+50412345678')).toBe('+504 1234-5678');
     expect(EMPRESA.telefonoE164).toMatch(/^\+[0-9]{8,15}$/);
     expect(EMPRESA.whatsappUrl).toBe(`https://wa.me/${EMPRESA.telefonoE164.replace('+', '')}`);
+  });
+  it('teléfonos reales de atención: principal (WhatsApp) y secundario', () => {
+    // Sin NEXT_PUBLIC_WHATSAPP_NUMBER en el entorno de pruebas, rige el número principal por defecto.
+    expect(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).toBeUndefined();
+    expect(EMPRESA.telefonoE164).toBe('+50433626207');
+    expect(EMPRESA.telefonoVisible).toBe('+504 3362-6207');
+    expect(EMPRESA.whatsappUrl).toBe('https://wa.me/50433626207');
+    expect(EMPRESA.telefonoSecundarioE164).toBe('+50495553064');
+    expect(EMPRESA.telefonoSecundarioVisible).toBe('+504 9555-3064');
+  });
+  it('ningún texto de la configuración contiene el número ficticio', () => {
+    expect(JSON.stringify(EMPRESA)).not.toContain('99999999');
   });
 });
 
@@ -38,6 +55,10 @@ describe('pie de página global', () => {
     expect(f).toContain(`href="mailto:${EMPRESA.correo}"`);
     expect(f).toContain(`href="tel:${EMPRESA.telefonoE164}"`);
     expect(f).toContain(`href="${EMPRESA.whatsappUrl}"`);
+    expect(f).toContain(`href="tel:${EMPRESA.telefonoSecundarioE164}"`);
+    expect(f).toContain('+504 3362-6207');
+    expect(f).toContain('+504 9555-3064');
+    expect(f).not.toContain('99999999');
   });
   it('enlaza a /terminos, /privacidad y /reembolsos', () => {
     for (const ruta of ['/terminos', '/privacidad', '/reembolsos']) expect(f).toContain(`href="${ruta}"`);
@@ -55,6 +76,9 @@ describe('/reembolsos y alias', () => {
     expect(h).toContain('Stripe');
     expect(h).toContain('PayPal');
     expect(h).toContain('48 horas hábiles');
+    expect(h).toContain(`href="tel:${EMPRESA.telefonoSecundarioE164}"`);
+    expect(h).toContain(EMPRESA.whatsappUrl);
+    expect(h).not.toContain('99999999');
     expect(h).toContain('cobros duplicados');
     expect(h).toContain('al concluir el período mensual ya pagado');
   });
@@ -77,8 +101,21 @@ describe('/terminos y /privacidad', () => {
       expect(h).not.toMatch(/@gmail\.com/);
       expect(h).toContain(`mailto:${EMPRESA.correo}`);
       expect(h).toContain(EMPRESA.whatsappUrl);
+      expect(h).toContain(`href="tel:${EMPRESA.telefonoSecundarioE164}"`);
+      expect(h).toContain('+504 3362-6207');
+      expect(h).toContain('+504 9555-3064');
+      expect(h).not.toContain('99999999');
     });
   }
+  it('terminos: contrato con Maya Lex Global LLC (Wyoming) regido por las leyes de Wyoming, sin perjuicio de normas imperativas de consumo', () => {
+    const h = html(React.createElement(TerminosPage));
+    expect(h).toContain('Entidad contratante, ley aplicable y jurisdicción');
+    expect(h).toContain('El contrato de suscripción SaaS se celebra con <strong>Maya Lex Global LLC</strong>');
+    expect(h).toContain('constituida bajo las leyes del Estado de Wyoming, Estados Unidos de América');
+    expect(h).toContain('se rige por las leyes del Estado de Wyoming, EE. UU.');
+    expect(h).toContain('normas imperativas de protección al consumidor de su país de residencia');
+    expect(h).not.toContain('tribunales competentes de Choluteca');
+  });
 });
 
 describe('/pricing: precios en USD, insignias y enlace a reembolsos', () => {

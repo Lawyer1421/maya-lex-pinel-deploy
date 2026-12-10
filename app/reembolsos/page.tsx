@@ -83,7 +83,8 @@ export default function Page() {
         <p>
           Para cancelaciones, reembolsos o cualquier incidencia de cobro escriba a{' '}
           <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a> o por WhatsApp al{' '}
-          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>. Indique el correo de su cuenta y,
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a> (WhatsApp) o al{' '}
+          <a href={`tel:${EMPRESA.telefonoSecundarioE164}`}>{EMPRESA.telefonoSecundarioVisible}</a>. Indique el correo de su cuenta y,
           si es posible, la fecha y el importe del cargo. Respondemos en un plazo máximo de {EMPRESA.plazoRespuestaCobros}{' '}
           para resolver la incidencia.
         </p>

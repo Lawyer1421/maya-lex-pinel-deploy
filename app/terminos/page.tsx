@@ -117,11 +117,12 @@ export default function Page() {
       </section>
 
       <section>
-        <h2>10. Ley aplicable y jurisdicción</h2>
+        <h2>10. Entidad contratante, ley aplicable y jurisdicción</h2>
         <p>
-          Estos Términos se rigen por las leyes de la República de Honduras. Cualquier controversia derivada de
-          su uso de la plataforma se someterá a los tribunales competentes de Choluteca, Honduras, salvo que la
-          ley aplicable disponga otra cosa.
+          El contrato de suscripción SaaS se celebra con <strong>Maya Lex Global LLC</strong>, sociedad de responsabilidad
+          limitada constituida bajo las leyes del Estado de Wyoming, Estados Unidos de América, y se rige por las leyes del
+          Estado de Wyoming, EE. UU., sin perjuicio de los derechos irrenunciables que correspondan al usuario conforme a
+          las normas imperativas de protección al consumidor de su país de residencia.
         </p>
       </section>
 
@@ -139,7 +140,8 @@ export default function Page() {
         <p>
           Para cualquier duda sobre estos Términos y Condiciones, escriba a{' '}
           <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a>, al teléfono o WhatsApp{' '}
-          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>.
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a> (WhatsApp) o al{' '}
+          <a href={`tel:${EMPRESA.telefonoSecundarioE164}`}>{EMPRESA.telefonoSecundarioVisible}</a>.
         </p>
       </section>
     </PaginaLegal>
