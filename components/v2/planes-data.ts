@@ -1,3 +1,4 @@
+import { MAILTO_CONTACTO } from '@/lib/config/company';
 import { LIMITES_ACADEMICO, LIMITES_PREMIUM, PRECIOS_PLAN, formatoEntero, formatoLempiras, formatoUsd } from '@/lib/plan-limits';
 
 export interface PlanV2 {
@@ -42,8 +43,8 @@ export const PLANES_V2: PlanV2[] = [
   {
     id: 'explorar',
     nombre: 'Explorar',
-    precio: 'Gratis',
-    periodo: '',
+    precio: formatoUsd(0),
+    periodo: '/ mes',
     descripcion: 'Conozca Maya Lex antes de decidir.',
     caracteristicas: [
       '1 consulta/día',
@@ -60,7 +61,7 @@ export const PLANES_V2: PlanV2[] = [
     nombre: 'Académico',
     precio: formatoUsd(PRECIOS_PLAN.academico.usd),
     precioLempiras: formatoLempiras(PRECIOS_PLAN.academico.lempiras),
-    periodo: '/mes',
+    periodo: '/ mes',
     descripcion: 'Para estudiantes y docentes de derecho.',
     caracteristicas: [
       `${LIMITES_ACADEMICO.diario} consultas/día (hasta ${formatoEntero(LIMITES_ACADEMICO.mensual)} al mes)`,
@@ -77,7 +78,7 @@ export const PLANES_V2: PlanV2[] = [
     nombre: 'Premium',
     precio: formatoUsd(PRECIOS_PLAN.premium.usd),
     precioLempiras: formatoLempiras(PRECIOS_PLAN.premium.lempiras),
-    periodo: '/mes',
+    periodo: '/ mes',
     destacado: true,
     descripcion: 'Para el ejercicio activo de la abogacía.',
     caracteristicas: [
@@ -106,7 +107,7 @@ export const PLANES_V2: PlanV2[] = [
     ],
     ctaLabel: 'Solicitar propuesta',
     ctaEstado: 'enlace',
-    ctaHref: 'mailto:contacto@abogadofredypinelfirmalegal.com?subject=Plan%20Bufete%20%E2%80%94%20Maya%20Lex',
+    ctaHref: `${MAILTO_CONTACTO}?subject=Plan%20Bufete%20%E2%80%94%20Maya%20Lex`,
   },
   {
     id: 'universidad',
@@ -122,6 +123,6 @@ export const PLANES_V2: PlanV2[] = [
     ],
     ctaLabel: 'Contactar ventas',
     ctaEstado: 'enlace',
-    ctaHref: 'mailto:contacto@abogadofredypinelfirmalegal.com?subject=Plan%20Universidad%20%E2%80%94%20Maya%20Lex',
+    ctaHref: `${MAILTO_CONTACTO}?subject=Plan%20Universidad%20%E2%80%94%20Maya%20Lex`,
   },
 ];

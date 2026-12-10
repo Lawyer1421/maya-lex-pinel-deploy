@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import PaginaLegal from '@/components/v2/PaginaLegal';
+import { EMPRESA } from '@/lib/config/company';
 
 export const metadata: Metadata = {
   title: 'Términos y Condiciones — MAYA LEX IA',
   description:
-    'Términos y condiciones de uso de MAYA LEX IA PINEL HN, plataforma de inteligencia artificial jurídica para Honduras.',
+    'Términos y condiciones de uso de Maya Lex, plataforma de inteligencia artificial jurídica para Honduras.',
 };
 
-const VIGENCIA = '23 de septiembre de 2026';
+const VIGENCIA = '10 de diciembre de 2026';
 
 export default function Page() {
   return (
@@ -15,17 +16,24 @@ export default function Page() {
       <section>
         <h2>1. Aceptación de los términos</h2>
         <p>
-          Al crear una cuenta o usar MAYA LEX IA PINEL HN ("Maya Lex", "la plataforma"), usted acepta estos
-          Términos y Condiciones y nuestra{' '}
-          <a href="/privacidad">Política de Privacidad</a>. Si no está de acuerdo, no debe usar la plataforma.
+          Al crear una cuenta o usar Maya Lex ("Maya Lex", "la plataforma"), usted acepta estos
+          Términos y Condiciones, nuestra{' '}
+          <a href="/privacidad">Política de Privacidad</a> y la{' '}
+          <a href="/reembolsos">Política de Reembolsos y Cancelación</a>. Si no está de acuerdo, no debe usar la plataforma.
+        </p>
+        <p>
+          <strong>{EMPRESA.razonSocial}</strong>, entidad constituida en {EMPRESA.constitucion}, es la titular y operadora de la
+          plataforma SaaS Maya Lex y la responsable del procesamiento de las suscripciones. Domicilio: {EMPRESA.direccionLegal}{' '}
+          Operación comercial: {EMPRESA.direccionOperacion}.
         </p>
       </section>
 
       <section>
         <h2>2. Descripción del servicio</h2>
         <p>
-          Maya Lex es una herramienta de apoyo a la investigación y el análisis jurídico para el derecho
-          hondureño, impulsada por inteligencia artificial. Maya Lex <strong>no sustituye el criterio profesional
+          Maya Lex provee herramientas tecnológicas de investigación y productividad jurídica para el derecho
+          hondureño, impulsadas por inteligencia artificial. {EMPRESA.razonSocial} <strong>no presta asesoría ni representación legal</strong>
+          y Maya Lex <strong>no sustituye el criterio profesional
           de un abogado colegiado</strong>, no constituye asesoría legal formal y no crea una relación
           abogado-cliente. Las respuestas generadas deben ser revisadas y validadas por un profesional del
           derecho antes de utilizarse en cualquier trámite, gestión o proceso judicial.
@@ -45,9 +53,9 @@ export default function Page() {
         <h2>4. Planes y pagos</h2>
         <ul>
           <li>Ofrecemos un plan gratuito con un número limitado de consultas diarias, sin necesidad de tarjeta.</li>
-          <li>Los planes de pago se facturan de forma recurrente a través de PayPal, según el plan y la periodicidad seleccionados al momento de la suscripción.</li>
-          <li>Puede cancelar su suscripción en cualquier momento desde su cuenta; la cancelación surte efecto al final del período ya pagado.</li>
-          <li>No se realizan reembolsos por períodos parcialmente utilizados, salvo que la ley aplicable indique lo contrario.</li>
+          <li>Los planes de pago se facturan en dólares estadounidenses (USD), de forma recurrente mensual, a través de Stripe y/o PayPal (procesadores de pago autorizados), según el plan seleccionado al momento de la suscripción.</li>
+          <li>Puede cancelar su suscripción en cualquier momento desde el panel de su cuenta o escribiendo a nuestro correo de soporte; la cancelación detiene las renovaciones futuras y surte efecto al concluir el período mensual ya pagado.</li>
+          <li>No se emiten reembolsos prorrateados por períodos iniciados, salvo cobros duplicados, errores técnicos verificables de facturación o cuando una norma imperativa aplicable lo exija. Los detalles y el plazo de respuesta a incidencias de cobro ({EMPRESA.plazoRespuestaCobros}) están en la <a href="/reembolsos">Política de Reembolsos y Cancelación</a>.</li>
           <li>Nos reservamos el derecho de ajustar precios de planes futuros, notificando con antelación razonable.</li>
         </ul>
       </section>
@@ -78,7 +86,7 @@ export default function Page() {
         <h2>7. Propiedad intelectual</h2>
         <p>
           El software, diseño, marca "MAYA LEX" y los materiales editoriales de la plataforma son propiedad de
-          MAYA LEX IA PINEL HN o se usan bajo licencia. No se permite copiar, modificar o distribuir estos
+          {EMPRESA.razonSocial} o se usan bajo licencia. No se permite copiar, modificar o distribuir estos
           materiales sin autorización previa por escrito.
         </p>
       </section>
@@ -92,7 +100,7 @@ export default function Page() {
           <a href="/cobertura-juridica">cobertura jurídica</a> describe el estado real de verificación del corpus.
         </p>
         <p>
-          En la máxima medida permitida por la ley, MAYA LEX IA PINEL HN no será responsable por daños directos,
+          En la máxima medida permitida por la ley, {EMPRESA.razonSocial} no será responsable por daños directos,
           indirectos, incidentales o consecuentes derivados del uso de la plataforma, incluyendo decisiones
           profesionales, judiciales o notariales tomadas con base en su contenido sin la revisión de un
           profesional del derecho.
@@ -130,7 +138,8 @@ export default function Page() {
         <h2>12. Contacto</h2>
         <p>
           Para cualquier duda sobre estos Términos y Condiciones, escriba a{' '}
-          <a href="mailto:abogadofredypinel.firmalegal@gmail.com">abogadofredypinel.firmalegal@gmail.com</a>.
+          <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a>, al teléfono o WhatsApp{' '}
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>.
         </p>
       </section>
     </PaginaLegal>

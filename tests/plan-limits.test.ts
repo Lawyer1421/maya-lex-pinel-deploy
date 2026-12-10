@@ -333,18 +333,18 @@ describe('precios sin cambio y precio de Premium en su tarjeta', () => {
     expect(PRECIOS_PLAN.premium).toEqual({ usd: 15, lempiras: 405 });
     const ac = PLANES_V2.find((p) => p.id === 'academico')!;
     const pr = PLANES_V2.find((p) => p.id === 'profesional')!;
-    expect([ac.precio, ac.precioLempiras]).toEqual(['USD 9', 'L 245']);
-    expect([pr.precio, pr.precioLempiras]).toEqual(['USD 15', 'L 405']);
+    expect([ac.precio, ac.precioLempiras]).toEqual(['USD $9', 'L 245']);
+    expect([pr.precio, pr.precioLempiras]).toEqual(['USD $15', 'L 405']);
   });
   it('la tarjeta Premium muestra el precio (USD 15 y L 405) y los límites reales; Académico igual', () => {
     const html = (id: string) => renderToStaticMarkup(React.createElement(TarjetaPlan, { plan: PLANES_V2.find((p) => p.id === id)!, nivelTitulo: 'h2' }));
     const premium = html('profesional');
     expect(premium).toContain('Premium');
-    expect(premium).toContain('USD 15');
+    expect(premium).toContain('USD $15');
     expect(premium).toContain('L 405');
     expect(premium).toContain('60 consultas/día (hasta 1,200 al mes)');
     const academico = html('academico');
-    expect(academico).toContain('USD 9');
+    expect(academico).toContain('USD $9');
     expect(academico).toContain('L 245');
     expect(academico).toContain('20 consultas/día (hasta 400 al mes)');
   });

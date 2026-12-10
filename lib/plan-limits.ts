@@ -31,7 +31,7 @@ export const PRECIOS_PLAN = Object.freeze({
   premium: Object.freeze({ usd: 15, lempiras: 405 }),
 });
 
-export const formatoUsd = (usd: number): string => `USD ${usd}`;
+export const formatoUsd = (usd: number): string => `USD $${usd}`;
 export const formatoLempiras = (l: number): string => `L ${l}`;
 export const formatoEntero = (n: number): string => n.toLocaleString('en-US');
 

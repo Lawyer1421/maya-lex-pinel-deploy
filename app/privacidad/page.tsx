@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import PaginaLegal from '@/components/v2/PaginaLegal';
+import { EMPRESA } from '@/lib/config/company';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad — MAYA LEX IA',
   description:
-    'Cómo MAYA LEX IA PINEL HN recopila, usa y protege los datos personales y documentos de sus usuarios en Honduras.',
+    'Cómo Maya Lex (Maya Lex Global LLC) recopila, usa y protege los datos personales y documentos de sus usuarios en Honduras.',
 };
 
-const VIGENCIA = '23 de septiembre de 2026';
+const VIGENCIA = '10 de diciembre de 2026';
 
 export default function Page() {
   return (
@@ -15,9 +16,13 @@ export default function Page() {
       <section>
         <h2>1. Responsable del tratamiento</h2>
         <p>
-          MAYA LEX IA PINEL HN es operada por el Abogado Fredy Omar Pinel Flores, con ejercicio profesional en
-          Choluteca, Honduras. Para cualquier consulta sobre esta política o sobre sus datos personales, puede
-          escribir a <a href="mailto:abogadofredypinel.firmalegal@gmail.com">abogadofredypinel.firmalegal@gmail.com</a>.
+          <strong>{EMPRESA.razonSocial}</strong>, entidad constituida en {EMPRESA.constitucion} ({EMPRESA.direccionLegal}), es la titular y
+          operadora de la plataforma SaaS Maya Lex y la responsable del tratamiento de los datos y del procesamiento de las
+          suscripciones, con operación comercial en {EMPRESA.direccionOperacion}. Maya Lex provee herramientas tecnológicas
+          de investigación y productividad jurídica y no presta asesoría ni representación legal. Para cualquier consulta
+          sobre esta política o sobre sus datos personales, puede escribir a{' '}
+          <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a> o al teléfono y WhatsApp{' '}
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>.
         </p>
       </section>
 
@@ -63,13 +68,13 @@ export default function Page() {
         <ul>
           <li>Proveedor de inteligencia artificial (Anthropic, Claude AI) para procesar y generar respuestas a sus consultas.</li>
           <li>Proveedor de base de datos e infraestructura (Supabase) para almacenamiento seguro de cuentas, documentos y consultas.</li>
-          <li>Procesador de pagos (PayPal) para gestionar suscripciones y cobros recurrentes.</li>
+          <li>Procesadores de pago: Stripe y/o PayPal (procesadores de pago autorizados) para gestionar suscripciones y cobros recurrentes. Consulte la <a href="/reembolsos">Política de Reembolsos y Cancelación</a>.</li>
           <li>Proveedor de correo transaccional (Resend) para notificaciones de cuenta.</li>
           <li>Google Analytics para métricas agregadas de uso del sitio.</li>
         </ul>
         <p>
           Podremos divulgar información cuando la ley hondureña lo exija o para proteger los derechos, la
-          seguridad o la propiedad de MAYA LEX IA PINEL HN o de terceros.
+          seguridad o la propiedad de {EMPRESA.razonSocial} o de terceros.
         </p>
       </section>
 
@@ -124,7 +129,8 @@ export default function Page() {
         <h2>11. Contacto</h2>
         <p>
           Para cualquier duda sobre esta Política de Privacidad, escriba a{' '}
-          <a href="mailto:abogadofredypinel.firmalegal@gmail.com">abogadofredypinel.firmalegal@gmail.com</a>.
+          <a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a> o al teléfono y WhatsApp{' '}
+          <a href={EMPRESA.whatsappUrl} rel="noopener noreferrer">{EMPRESA.telefonoVisible}</a>.
         </p>
       </section>
     </PaginaLegal>

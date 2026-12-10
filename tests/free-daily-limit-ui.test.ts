@@ -10,12 +10,12 @@ describe('tarjeta FREE_DAILY_LIMIT', () => {
     const premium = FREE_DAILY_LIMIT_COPY.planes.find((p) => p.id === 'premium');
     expect(academico).toMatchObject({
       label: 'Académico',
-      precio: 'USD 9/mes',
+      precio: 'USD $9 / mes',
       paypalTier: 'academico',
     });
     expect(premium).toMatchObject({
       label: 'Premium',
-      precio: 'USD 15/mes',
+      precio: 'USD $15 / mes',
       paypalTier: 'pro',
     });
     expect(FREE_DAILY_LIMIT_COPY.crearCuenta).toBe('Crear cuenta');

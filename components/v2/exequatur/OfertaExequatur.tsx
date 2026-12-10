@@ -53,8 +53,8 @@ export default function OfertaExequatur({ eligibleTier = false }: { eligibleTier
             <p className="mt-1 text-sm text-ivory-muted">Facturado como Plan Premium — {LIMITES_PREMIUM.diario} consultas/día (hasta {formatoEntero(LIMITES_PREMIUM.mensual)} al mes) incluidas en toda la plataforma.</p>
           </div>
           <p className="flex items-baseline gap-1">
-            <span className="font-serif text-4xl font-bold text-ivory">USD 15</span>
-            <span className="text-sm text-ivory-muted">/mes</span>
+            <span className="font-serif text-4xl font-bold text-ivory">USD $15</span>
+            <span className="text-sm text-ivory-muted">/ mes</span>
           </p>
         </div>
 

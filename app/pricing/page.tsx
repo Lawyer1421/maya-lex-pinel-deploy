@@ -58,7 +58,7 @@ export default function PricingPageV2() {
             <div>
               <p className="font-serif text-lg font-semibold text-ivory">Plan Notarial — Preparación para el Exequátur</p>
               <p className="mt-1 text-sm text-ivory-dim">
-                Incluido en el Plan Premium (USD 15/mes): diagnóstico de colocación, simulador de examen y plan
+                Incluido en el Plan Premium (USD $15 / mes): diagnóstico de colocación, simulador de examen y plan
                 de estudio personalizado para el Exequátur de Notario ante la Corte Suprema de Justicia.
               </p>
             </div>
