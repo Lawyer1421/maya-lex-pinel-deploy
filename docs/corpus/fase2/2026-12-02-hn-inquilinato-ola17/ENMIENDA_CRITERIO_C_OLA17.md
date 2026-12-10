@@ -30,7 +30,7 @@ Escrito para: el Auditor DevOps y el archivo del expediente de OLA 17 (instrumen
 
 ## 3. Hechos medidos contra la Línea Base Oficial
 
-Los 8 IDs afectados **sí estaban presentes** en la línea base (`primary_ids` de `BATERIA_30_ANTES_PROD_OLA17.json`; verificado por código). La pérdida total frente a esa línea base es de **8 citas primarias en 6 combinaciones** de consulta y función:
+Las 8 citas primarias afectadas (6 IDs distintos: `CON:204`, `CC:76`, `CC:1421`, `CPC:821`, `CPC:882` y `LOAT:78`; `CPC:821` y `LOAT:78` se pierden en dos combinaciones cada uno) **sí estaban presentes** en la línea base (`primary_ids` de `BATERIA_30_ANTES_PROD_OLA17.json`; verificado por código). La pérdida total frente a esa línea base es de **8 citas primarias (6 IDs distintos) en 6 combinaciones** de consulta y función. Esta cifra es la pérdida **bruta** frente a la línea base; la reducción **efectiva** medida con el clasificador (1 cita primaria en 4 de estas mismas 6 combinaciones) es otra medida, viñeta correspondiente más abajo:
 
 | Combinación | IDs ausentes tras la carga | Entradas del lote | Rango exacto sin lote (similitud) |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Los 8 IDs afectados **sí estaban presentes** en la línea base (`primary_ids` d
 
 - En v2 `CON:14` hay 2 entradas del lote y 2 salidas. En v2 `CC:1879` la omisión de `CC:1421` ocurre tras la inserción de las 100 filas en el índice HNSW, sin que ninguna fila del lote figure en los resultados ni en el top-25 exacto; v3 conserva `CC:1421` en el rango exacto 10.
 - **v3 devuelve 20/20 resultados en las 30 consultas**, con y sin el lote en la réplica; en v3 los dos únicos ids ausentes (`CPC:821`, `LOAT:78`) estaban en el rango 20, sin pérdidas en el top-15.
-- Con el clasificador de `main`, las filas de `LEY_INQUILINATO` operan como `CONTEXT` (`SIN_INSTRUMENT_ID`, condición C8, hasta el PR R4). La cita primaria efectiva se reduce en 1 solo en 4 combinaciones, en los rangos 19–20 (v2 `CON:14`, v3 `CT:780`, v2 y v3 `LOAT:38`); no cambia en v2 `CC:1879` ni en v2 `CT:780`. Cada cuerpo normativo afectado conserva cobertura primaria en el top-20 tras la carga (medido con el clasificador: `CODIGO_CIVIL` 6 y 9, `CODIGO_PROCESAL_CIVIL` 7 y 8, `CONSTITUCION_REPUBLICA` 11 y 10, `LEY_ORGANIZACION_TRIBUNALES` 8, en v2 y v3 según el caso). No se midió la ruta completa de la aplicación (fusión, rerank, `k` final).
+- Con el clasificador de `main`, las filas de `LEY_INQUILINATO` operan como `CONTEXT` (`SIN_INSTRUMENT_ID`, condición C8, hasta el PR R4). De las 6 combinaciones de la tabla (8 citas primarias perdidas en bruto), la cita primaria efectiva se reduce en 1 solo en 4 de ellas, en los rangos 19–20 (v2 `CON:14`, v3 `CT:780`, v2 y v3 `LOAT:38`); no cambia en las otras 2, v2 `CC:1879` y v2 `CT:780`. Las 4 combinaciones son un subconjunto de las 6; ambas cifras son compatibles y miden cosas distintas (pérdida bruta de citas vs. reducción efectiva tras clasificar). Cada cuerpo normativo afectado conserva cobertura primaria en el top-20 tras la carga (medido con el clasificador: `CODIGO_CIVIL` 6 y 9, `CODIGO_PROCESAL_CIVIL` 7 y 8, `CONSTITUCION_REPUBLICA` 11 y 10, `LEY_ORGANIZACION_TRIBUNALES` 8, en v2 y v3 según el caso). No se midió la ruta completa de la aplicación (fusión, rerank, `k` final).
 - Nota metodológica de `LOAT:38`: la salida de ese caso se truncó en el canal de error; los rangos 18–23 sin lote se verificaron en una consulta complementaria de solo lectura (sin `ts_servidor` propio): 18 `LJC:11`, 19 `LOAT:46`, 20 `LOAT:78` (0.88843), 21 `LOAT:222`, 22 `LOAT:228`, 23 `LOAT:169`. Las listas A y B de ese caso se transcribieron de la salida visible.
 - El escenario «sin lote» de la Opción 3 es un post-filtro sobre un índice que contiene los nodos del lote; no es el estado bit a bit previo a la carga.
 
@@ -59,7 +59,7 @@ Para OLA 17 y olas sucesivas:
 
 > *«Ninguna consulta testigo pierde, por causa atribuible a la incorporación del lote evaluado, una norma primaria relevante ubicada en los primeros 15 rangos exactos (top-15), ni sufre reducción superior a 1 cita primaria efectiva en los rangos 16–20 cuando dicha sustitución obedezca a la entrada de normas vigentes recién incorporadas con mayor similitud coseno verificada en búsqueda exacta. Las diferencias de `buscar_biblioteca_v2` que no dependen de la entrada de filas del lote en los resultados y que desaparecen al ampliar `hnsw.ef_search` (como `CC:1421` en `v2 CC:1879`, que reaparece en el rango 10 con `ef_search` 100 y 200 y que `v3` devuelve en el rango 10) se registran como variabilidad de la aproximación HNSW de `v2` conforme a la regla de §6.»*
 
-Constancia de aplicación a OLA 17: las 4 combinaciones con reducción de 1 cita primaria efectiva se dan en los rangos 19–20 y obedecen a la entrada de una fila del lote con mayor similitud coseno verificada en búsqueda exacta (cumplen la segunda cláusula); siete de los ocho IDs tienen rango exacto sin lote entre 20 y 24, fuera del top-15; `CC:1421` tiene rango exacto 10 y su ausencia en v2 se registra como variabilidad de v2 (§3, diagnóstico). Esta enmienda **no** afirma que dicha ausencia sea anterior a la carga: la línea base sí la devolvía.
+Constancia de aplicación a OLA 17: las 4 combinaciones (de las 6 de §3) con reducción de 1 cita primaria efectiva se dan en los rangos 19–20 y obedecen a la entrada de una fila del lote con mayor similitud coseno verificada en búsqueda exacta (cumplen la segunda cláusula); siete de las ocho citas primarias perdidas (`CON:204`, `CC:76`, `CPC:821` en v2 y v3, `CPC:882`, `LOAT:78` en v2 y v3) tienen rango exacto sin lote entre 20 y 24, fuera del top-15; `CC:1421` tiene rango exacto 10 y su ausencia en v2 se registra como variabilidad de v2 (§3, diagnóstico). Esta enmienda **no** afirma que dicha ausencia sea anterior a la carga: la línea base sí la devolvía.
 
 ## 5. Disposición resolutiva sobre OLA 17
 
@@ -90,7 +90,7 @@ Calculados con código (`hashlib.sha256` sobre los bytes del archivo) el 2026-12
 
 | Archivo | SHA-256 |
 |---|---|
-| `EVIDENCIA_OPCION3_OLA17_PROD.json` | `678b9ae8c0e73b4dbe280514cd0de5e99e98fe9fae68f5fa084ee290c2035542` |
+| `EVIDENCIA_OPCION3_OLA17_PROD.json` | `633361b5417650489a7faa111ff1b09bbfebd54f23db7f6d84afd741048c9e18` |
 | `EVIDENCIA_OPCION3_OLA17_PROD.md` | `b7247176331b75beacce9d0fae221fa0588693316ff48cdf557cec23abb7b136` |
 | `BATERIA_30_ANTES_PROD_OLA17.json` | `a20e9f9f92147503b3538252280876cbc5b956db6d40fb0fbae6fadc589dcc2b` |
 | `BATERIA_30_DESPUES_PROD_OLA17.json` | `9dfa70eaafc5f78101429a16360d9c1d4dfe4a56799dea08f651776fc97e611b` |
@@ -105,7 +105,7 @@ Calculados con código (`hashlib.sha256` sobre los bytes del archivo) el 2026-12
 | `BATERIA_30_ANTES_PROD_OLA17.md` | `2e044312959b8c28ac6620850528ed06bd88136e37b487e6b5c5db639b6b7c1f` |
 | `BATERIA_30_DESPUES_PROD_OLA17.md` | `001ea1e7d44638d3ee573832d51505df8ab3971bf48e95eef7bb2a9d98c845b9` |
 
-Nota de verificación: el SHA-256 de `EVIDENCIA_OPCION3_OLA17_PROD.json` recalculado desde disco es el de la tabla; no coincide con el prefijo `633361b5…` citado en la instrucción de redacción de esta versión, que se descarta por no estar respaldado por el archivo.
+Nota de verificación (fe de erratas): la fila de `EVIDENCIA_OPCION3_OLA17_PROD.json` decía `678b9ae8…`, valor que no corresponde al archivo; el SHA-256 recalculado desde disco (commit `b107272`, sin modificaciones posteriores) es `633361b5…`, y así queda en la tabla. Las demás 13 huellas se recalcularon de nuevo y coinciden. La nota anterior, que sostenía que `633361b5…` carecía de respaldo en el archivo, era errónea y queda sustituida por esta.
 
 ## 8. Firma y condiciones
 
