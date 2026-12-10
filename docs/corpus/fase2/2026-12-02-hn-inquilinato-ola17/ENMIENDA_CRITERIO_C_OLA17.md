@@ -10,6 +10,17 @@ Escrito para: el Auditor DevOps y el archivo del expediente de OLA 17 (instrumen
 | v2 | `28277a7` | 2026-12-09 19:54:08 (UTC-6) = 2026-12-10 01:54:08 UTC | Revisión intermedia realizada 13 minutos después de v1 (12 min 53 s) que introdujo erróneamente el término «preexistentes» bajo la misma firma sin hora. Reemplazada por v3. |
 | **v3** | el commit que contiene este archivo | firma de §8 | **Definitiva. Reemplaza a v1 y a v2**; solo esta versión rige. |
 
+## 0. Fe de erratas
+
+Dos correcciones editoriales, sin efecto jurídico ni sobre la firma de §8, aplicadas en el commit `da086fc` (`da086fcf944e785afec20b5fd99e29ed080adaf1`) sobre el texto de esta enmienda v3 (firmada el 2026-12-10T02:11:16Z; esa firma no se modifica):
+
+1. **Conciliación en §3 y §4 de dos cifras que miden cosas distintas.** Son **8 citas primarias** (6 IDs distintos: `CON:204`, `CC:76`, `CC:1421`, `CPC:821`, `CPC:882` y `LOAT:78`) perdidas en **6 combinaciones** de consulta y función: es la pérdida *bruta* frente a la línea base. La reducción *efectiva* de **1 cita primaria en 4 combinaciones** tras el clasificador es otra medida, y esas 4 combinaciones son un subconjunto de las 6 (no cambia en v2 `CC:1879` ni en v2 `CT:780`). Donde el texto decía «siete de los ocho IDs» debe leerse «siete de las ocho citas primarias perdidas» (`CON:204`, `CC:76`, `CPC:821` en v2 y v3, `CPC:882`, `LOAT:78` en v2 y v3, con rango exacto sin lote entre 20 y 24).
+2. **Corrección de §7.** La huella SHA-256 de `EVIDENCIA_OPCION3_OLA17_PROD.json` decía `678b9ae8…`, valor que no corresponde al archivo. El valor real, verificado desde disco, es `633361b5417650489a7faa111ff1b09bbfebd54f23db7f6d84afd741048c9e18`. La nota de verificación que descartaba el prefijo `633361b5…` era errónea y quedó sustituida.
+
+Las secciones §1 a §8 conservan su contenido sustantivo y la firma de §8 queda como estaba.
+
+**FE DE ERRATAS FIRMADA POR CLO (2026-12-10T19:36:34Z, Abg. y Not. Fredy Omar Pinel Flores, CLO)**
+
 ## 1. Objeto y referencias
 
 | Referencia | Valor |
