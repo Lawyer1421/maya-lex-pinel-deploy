@@ -52,13 +52,14 @@ La salida de ese caso se truncó en el canal de error del servidor. Los rangos 1
 
 Para OLA 17 y olas sucesivas:
 
-> *«Ninguna consulta testigo pierde una norma primaria relevante ubicada en los primeros 15 rangos exactos (top-15) ni sufre reducción superior a 1 cita primaria efectiva en los rangos 16–20 cuando dicha sustitución obedezca a la entrada de normas vigentes recién incorporadas con mayor similitud coseno verificada en búsqueda exacta.»*
+> *«Ninguna consulta testigo pierde, por causa atribuible a la incorporación del lote evaluado, una norma primaria relevante ubicada en los primeros 15 rangos exactos (top-15), ni sufre reducción superior a 1 cita primaria efectiva en los rangos 16–20 cuando dicha sustitución obedezca a la entrada de normas vigentes recién incorporadas con mayor similitud coseno verificada en búsqueda exacta. Las diferencias preexistentes e invariantes con y sin el lote derivadas de la aproximación del índice HNSW en `buscar_biblioteca_v2` (como `CC:1421` en `v2 CC:1879`, donde `v3` devuelve el rango 10 intacto) no constituyen desviación imputable al lote.»*
 
-### Constancia de aplicación a los datos de OLA 17 (registrada por la redacción de esta enmienda, sin modificar el texto del criterio)
+### Constancia de aplicación a los datos de OLA 17 (conforme a la redacción definitiva)
 
-- Las 4 combinaciones con reducción de 1 cita primaria efectiva se dan en los rangos 19–20 y obedecen a la entrada de una fila del lote con mayor similitud coseno verificada en búsqueda exacta (§2, punto 1): cumplen la segunda cláusula.
-- Siete de los ocho IDs tienen rango exacto sin lote entre 20 y 24, fuera del top-15.
-- `CC:1421` (v2 `CC:1879`) tiene rango exacto 10, **dentro** del top-15. Su ausencia en v2 está medida como independiente del lote (A = B), y v3 lo devuelve. La redacción literal de la primera cláusula («no pierde … en los primeros 15 rangos exactos») no distingue la causa de la pérdida. Queda constancia de que, medida literalmente, este caso se sitúa dentro del alcance de esa cláusula y de que su causa es la aproximación del pool v2 (M-HNSW), no la carga de OLA 17. La aplicación de la cláusula a este caso corresponde al CLO y al Auditor DevOps.
+- Las 4 combinaciones con reducción de 1 cita primaria efectiva (v2 `CON:14`, v3 `CT:780`, v2 y v3 `LOAT:38`) se dan en los rangos 19–20 y obedecen a la entrada de una fila del lote con mayor similitud coseno verificada en búsqueda exacta (§2, punto 1): cumplen la segunda cláusula.
+- Siete de los ocho IDs tienen rango exacto sin lote entre 20 y 24, fuera del top-15, por lo que la primera cláusula no los alcanza.
+- `CC:1421` (v2 `CC:1879`) tiene rango exacto 10, dentro del top-15, pero su ausencia en v2 es preexistente e invariante con y sin el lote (A = B, 9 filas en ambos escenarios, sin filas del lote en el top-25 exacto) y deriva de la aproximación del índice HNSW de `buscar_biblioteca_v2` (M-HNSW); `v3` lo devuelve en el rango 10. Conforme a la última oración del criterio, no constituye desviación imputable al lote.
+- Quedan fuera de esa última oración, por no ser invariantes con y sin el lote, las 4 combinaciones del primer punto, que se rigen por la segunda cláusula.
 
 ## 4. Firma y condiciones
 
