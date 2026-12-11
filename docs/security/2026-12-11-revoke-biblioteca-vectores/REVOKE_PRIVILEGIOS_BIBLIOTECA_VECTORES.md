@@ -30,4 +30,15 @@ No se revocó `SELECT` a `anon` ni `authenticated` (no lo tenían), no se alter�
 
 - RLS no protege `TRUNCATE`: antes de este cambio, `anon` y `authenticated` podían vaciar la tabla por la API si PostgREST exponía la operación. El cambio cierra ese riesgo para esta tabla. No se revisaron otras tablas (fuera del alcance de la orden).
 - `rolcanlogin` de `auditor_devops_ro` sigue en `true`: no se cambió (no autorizado). Sin `SELECT` en `biblioteca_vectores` ni en el respaldo C9 el rol ya no lee esas tablas.
+- No se versiona rollback a propósito: re-otorgar `TRUNCATE`/`TRIGGER`/`REFERENCES`/`MAINTAIN` a `anon`/`authenticated` exige orden literal del CLO (ningún workflow de CI exige un archivo por migración).
 - La migración es idempotente; los `REVOKE` ya están aplicados en producción, por lo que al correr la migración no hay cambio. No se aplicó en staging.
+
+## Huellas SHA-256 (calculadas desde disco, texto LF)
+
+| Archivo | SHA-256 |
+|---|---|
+| `20261211041600_revoke_biblioteca_vectores_privileges.sql` | `25de31255e9f5640e5d3d45133f3a27ca2857c8b2eae72e9c22365a62e1f5788` |
+| `REVOKE_PRIVILEGIOS_BIBLIOTECA_VECTORES.sql` | `d666b9023cacdb6f0daf07cbe28007f32575d3803ee13dc508e4e0f0b82c8eb6` |
+| `REVOKE_PRIVILEGIOS_BIBLIOTECA_VECTORES_CRUDA.txt` | `ed673de1f95a2cbc44396b9cc22f7f95fa5c95c793846ef940a8276f6865e871` |
+
+La huella de este `.md` se informa fuera de él (en el PR).

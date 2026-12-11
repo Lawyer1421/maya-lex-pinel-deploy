@@ -15,7 +15,8 @@
 -- docs/security/2026-12-11-revoke-biblioteca-vectores/. Esta migración deja el cambio versionado
 -- y es IDEMPOTENTE: repetirla no produce error ni cambios. No aplicar en staging
 -- (aicakncgtuiiuomflkqj) sin autorización del CLO.
--- Rollback: supabase/rollbacks/20261211041600_revoke_biblioteca_vectores_privileges_rollback.sql
+-- Sin rollback versionado a propósito: re-otorgar TRUNCATE/TRIGGER/REFERENCES/MAINTAIN a anon/authenticated
+-- exige orden literal del CLO.
 -- ═══════════════════════════════════════════════════════════════════════════
 
 REVOKE SELECT ON TABLE public.biblioteca_vectores FROM auditor_devops_ro;
