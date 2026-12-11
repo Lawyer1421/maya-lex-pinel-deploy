@@ -8,7 +8,7 @@ import { PLANES_V2 } from '@/components/v2/planes-data';
 import { pagoConTarjetaDisponible } from '@/lib/billing/tarjeta';
 
 export const metadata: Metadata = {
-  title: 'Planes y Precios — MAYA LEX IA',
+  title: 'Planes y Precios — Maya Lex',
   description: 'Planes para abogados, estudiantes, docentes, bufetes y universidades.',
 };
 

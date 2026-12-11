@@ -9,7 +9,7 @@ import { localizarObjetivo } from '@/lib/exequatur/curriculum/localizar';
 import { enviarDiagnostico } from './actions';
 
 export const metadata: Metadata = {
-  title: 'Diagnóstico · Exequátur · MAYA LEX IA PINEL HN',
+  title: 'Diagnóstico · Exequátur · Maya Lex PINEL HN',
 };
 
 export default function DiagnosticoPage() {

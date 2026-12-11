@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import { CURRICULUM_EXEQUATUR } from '@/lib/exequatur/curriculum/curriculum';
 
 export const metadata: Metadata = {
-  title: 'Módulos · Exequátur · MAYA LEX IA PINEL HN',
+  title: 'Módulos · Exequátur · Maya Lex PINEL HN',
 };
 
 export default function ModulosPage() {

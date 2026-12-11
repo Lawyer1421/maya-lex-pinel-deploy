@@ -14,7 +14,7 @@ export default function FooterV2() {
         <div>
           <p className="font-serif text-lg font-bold text-ivory">MAYA <span className="text-jade">LEX</span></p>
           <p className="mt-2 text-sm text-ivory-muted">
-            Inteligencia jurídica hondureña. Abogado Fredy Omar Pinel Flores, Choluteca, Honduras.
+            {EMPRESA.razonSocial} · Software de investigación jurídica
           </p>
         </div>
         <div>

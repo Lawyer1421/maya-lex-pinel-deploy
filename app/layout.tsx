@@ -5,7 +5,7 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   metadataBase: new URL('https://mayalexhn.com'),
   alternates: { canonical: '/' },
-  title: 'MAYA LEX IA PINEL HN — Asistente Jurídico Hondureño',
+  title: 'Maya Lex PINEL HN — Asistente Jurídico Hondureño',
   description:
     'Plataforma de inteligencia artificial legal para Honduras. Análisis jurídico, redacción de documentos, derecho civil, penal, notarial y laboral. Powered by Claude AI.',
   keywords: [
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Abogado Fredy Omar Pinel Flores', url: 'https://abogadofredypinelfirmalegal.com' }],
   openGraph: {
-    title: 'MAYA LEX IA PINEL HN',
+    title: 'Maya Lex PINEL HN',
     description: 'Asistente jurídico inteligente para Honduras',
     type: 'website',
     locale: 'es_HN',
     url: 'https://mayalexhn.com',
     siteName: 'MAYA LEX',
   },
-  twitter: { card: 'summary_large_image', title: 'MAYA LEX IA PINEL HN', description: 'Asistente jurídico inteligente para Honduras' },
+  twitter: { card: 'summary_large_image', title: 'Maya Lex PINEL HN', description: 'Asistente jurídico inteligente para Honduras' },
   icons: {
     icon: '/favicon.ico',
   },

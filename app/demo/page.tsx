@@ -4,7 +4,7 @@ import FooterV2 from '@/components/v2/FooterV2';
 import DemoInteractiva from './DemoInteractiva';
 
 export const metadata: Metadata = {
-  title: 'Demostración — MAYA LEX IA',
+  title: 'Demostración — Maya Lex',
   description: 'Pruebe Maya Lex con un caso ficticio, sin necesidad de registro.',
   robots: { index: false, follow: true },
 };

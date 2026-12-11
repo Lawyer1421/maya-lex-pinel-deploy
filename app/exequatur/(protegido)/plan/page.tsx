@@ -15,7 +15,7 @@ import {
 } from '@/lib/exequatur/diagnostico/persistencia';
 
 export const metadata: Metadata = {
-  title: 'Plan de estudio · Exequátur · MAYA LEX IA PINEL HN',
+  title: 'Plan de estudio · Exequátur · Maya Lex PINEL HN',
 };
 
 export default async function PlanEstudioPage({
