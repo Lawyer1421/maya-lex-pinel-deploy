@@ -1,0 +1,73 @@
+{
+ "documento": "RESPALDO_C9_OLA18",
+ "proyecto": "thgrhueckkjdutjvcufp",
+ "lote_destino": "OLA18_JCA_1987_01 (detenido; no cargado)",
+ "sql_sha256": "ba58aac31065a4f89d9196400f6eef998cb871fa811dc33d2f56aa9c884dfd0e",
+ "autorizacion": "CLO: unicamente creacion del respaldo C9 de biblioteca_vectores (92,513 filas); cero DML sobre biblioteca_vectores, cero feature_flags, cero paso 99, OLA 18 detenida",
+ "tabla_respaldo": "public.biblioteca_vectores_backup_ola18_20261210",
+ "paso0_del_paquete": {
+  "archivo": "out/ola18-ljca/paquete/prod/00_precheck_y_respaldo_prod.sql",
+  "tabla": "biblioteca_vectores_ola18_jca_1987_01_backup",
+  "alcance": "snapshot de filas legacy del instrumento LJCA (hoy 0 filas), no copia completa",
+  "ejecutado": false,
+  "motivo": "no es una copia de las 92,513 filas y, de ejecutarse, dejaria una tabla vacia que haria fallar el Paso 0 real de la carga («ya existe»); se uso el nombre alternativo autorizado"
+ },
+ "ejecucion": {
+  "tipo": "CREATE TABLE ... AS SELECT * FROM biblioteca_vectores (una transaccion, con guardas), RLS habilitado, REVOKE ALL a anon/authenticated",
+  "inicio_utc": "2026-12-10T16:11:55Z",
+  "incidencia": "el cliente agoto el tiempo; la transaccion siguio activa en el servidor (pid visto en pg_stat_activity) y confirmo; se verifico por lectura y no se reintento",
+  "visible_confirmada_utc": "2026-12-10T16:14:29Z"
+ },
+ "verificacion_solo_lectura": {
+  "transaction_read_only": "on",
+  "now_utc": "2026-12-10T16:15:55Z",
+  "filas_respaldo": 92513,
+  "ids_distintos_respaldo": 92513,
+  "filas_prod": 92513,
+  "prod_ola17": 100,
+  "prod_ola18": 0,
+  "respaldo_ola17": 100,
+  "respaldo_ola18": 0,
+  "desglose_por_coleccion_respaldo": {
+   "mayalex_normativos": 49171,
+   "mayalex_instrumentos": 42378,
+   "mayalex_procedimental": 964
+  },
+  "desglose_por_coleccion_prod": {
+   "mayalex_normativos": 49171,
+   "mayalex_instrumentos": 42378,
+   "mayalex_procedimental": 964
+  },
+  "huella_md5_ids_respaldo": "b36de82bf774d50520c1ca0578ac64bb",
+  "huella_md5_ids_prod": "b36de82bf774d50520c1ca0578ac64bb",
+  "huella_md5_filas_completas_por_coleccion_respaldo": {
+   "mayalex_instrumentos": "e089a065c0033140148d23d608b6247f",
+   "mayalex_normativos": "325cd76f6d07aad68365bcb393b56375",
+   "mayalex_procedimental": "1ec6b03d559535330dc6b213e213b401"
+  },
+  "huella_md5_filas_completas_por_coleccion_prod": {
+   "mayalex_instrumentos": "e089a065c0033140148d23d608b6247f",
+   "mayalex_normativos": "325cd76f6d07aad68365bcb393b56375",
+   "mayalex_procedimental": "1ec6b03d559535330dc6b213e213b401"
+  },
+  "huella_global_sha256_de_las_3_huellas_por_coleccion": "1d5a6d078ff8588e1b6d6b765a091c54bbba6c108c29dfaed187dab8f1435fbf",
+  "metodo_huella_filas": "md5(string_agg(md5(fila::text), '' ORDER BY id)) por coleccion; fila::text incluye todas las columnas y el embedding",
+  "huella_global_metodo": "sha256 de las lineas «coleccion=md5\\n» ordenadas por coleccion",
+  "respaldo_vs_prod_identicos": true,
+  "rls_respaldo": true,
+  "grants_anon_authenticated": 0,
+  "tam_respaldo_mb": 347,
+  "tabla_paso0_existe": false,
+  "md5_v2": "ad99a36b16681b09dc5a4a9f054422d6",
+  "md5_v3": "014170b079719e734134dee986f7b28b",
+  "feature_flags_filas": 9,
+  "feature_flags_huella": "d3ac8ca216813840e9ef9ed7f440a806"
+ },
+ "punto_de_restauracion_confirmado_por_el_clo": {
+  "proyecto": "thgrhueckkjdutjvcufp / maya-lex-ia-pinel-hn PRODUCTION",
+  "punto": "10 Dec 2026 08:19:29 (+0000)",
+  "tipo": "PHYSICAL",
+  "verificado_visualmente": "10:08 CST / 16:08 UTC",
+  "origen": "declarado por el CLO; Claude Code no tiene acceso al panel de Supabase y no lo verifico"
+ }
+}
