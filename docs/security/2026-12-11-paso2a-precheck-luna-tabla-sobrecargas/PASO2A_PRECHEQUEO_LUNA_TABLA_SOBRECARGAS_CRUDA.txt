@@ -1,0 +1,19 @@
+SALIDAS LITERALES DEL CLIENTE (sin editar, salvo omitir el texto de envoltorio del cliente). Una linea por bloque. Omisiones: 0.
+
+== BLOQUE 1 · integridad ANTES ==
+[{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:34.353952+00","bv":92658,"c9":92513,"paso0":0,"ff":9,"ff_huella":"d3ac8ca216813840e9ef9ed7f440a806","md5_prosrc":{"luna_liquidar_costo":"259ac59b9598c2ba2fd1d4aa36064288","luna_reservar_costo":"415f29ee765333cef7ae16cd7bbc4399","buscar_biblioteca_v2":"ad99a36b16681b09dc5a4a9f054422d6","buscar_biblioteca_v3":"014170b079719e734134dee986f7b28b"}}]
+
+== BLOQUE 2 · B-3 luna_costos_diarios ==
+[{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:47.344832+00","owner":"postgres","relrowsecurity":true,"relforcerowsecurity":false,"relacl":"{postgres=arwdDxtm/postgres,service_role=Dxtm/postgres}","role_table_grants":[{"grantee":"postgres","grantable":"YES","privilegio":"DELETE"},{"grantee":"postgres","grantable":"YES","privilegio":"INSERT"},{"grantee":"postgres","grantable":"YES","privilegio":"REFERENCES"},{"grantee":"postgres","grantable":"YES","privilegio":"SELECT"},{"grantee":"postgres","grantable":"YES","privilegio":"TRIGGER"},{"grantee":"postgres","grantable":"YES","privilegio":"TRUNCATE"},{"grantee":"postgres","grantable":"YES","privilegio":"UPDATE"},{"grantee":"service_role","grantable":"NO","privilegio":"REFERENCES"},{"grantee":"service_role","grantable":"NO","privilegio":"TRIGGER"},{"grantee":"service_role","grantable":"NO","privilegio":"TRUNCATE"}],"n_policies":0,"policies":[]}]
+
+== BLOQUE 3 · B-4 roles y duenio de BD ==
+[{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:48.632301+00","roles":[{"rolname":"postgres","rolsuper":false,"rolcreatedb":true,"rolbypassrls":true,"rolcreaterole":true},{"rolname":"supabase_admin","rolsuper":true,"rolcreatedb":true,"rolbypassrls":true,"rolcreaterole":true}],"db":[{"datdba":"postgres","datname":"postgres"}]}]
+
+== BLOQUE 4 · B-5 pg_stat_statements buscar_conocimiento_comunidad (service_role) ==
+[{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:49.950994+00","stats_reset":"2026-07-13 19:27:24.124097+00","n_registros":0,"registros":[]}]
+
+== BLOQUE 4b · sobrecargas y firmas ==
+[{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:51.308028+00","oid":25815,"proname":"buscar_biblioteca","identity_args":"query_embedding vector, coleccion_filtro text, materia_filtro text, limite integer","prosecdef":false,"proconfig":null,"proacl":"{=X/postgres,postgres=X/postgres,service_role=X/postgres}"},{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:51.308028+00","oid":140208,"proname":"buscar_biblioteca_v2","identity_args":"query_embedding vector, coleccion_filtro text, materia_filtro text, limite integer, solo_norma_vigente boolean","prosecdef":false,"proconfig":null,"proacl":null},{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:51.308028+00","oid":139962,"proname":"buscar_conocimiento_comunidad","identity_args":"query_embedding vector, materia_filtro text, tipo_filtro text, limite integer","prosecdef":false,"proconfig":null,"proacl":"{=X/postgres,postgres=X/postgres,service_role=X/postgres}"},{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:51.308028+00","oid":139976,"proname":"buscar_plantilla","identity_args":"query_embedding vector, tipo_filtro text, limite integer","prosecdef":false,"proconfig":null,"proacl":"{=X/postgres,postgres=X/postgres,service_role=X/postgres}"}]
+
+== BLOQUE 5 · integridad DESPUES ==
+[{"transaction_read_only":"on","ts_utc":"2026-12-11 21:38:58.567572+00","bv":92658,"c9":92513,"paso0":0,"ff":9,"ff_huella":"d3ac8ca216813840e9ef9ed7f440a806","md5_prosrc":{"luna_liquidar_costo":"259ac59b9598c2ba2fd1d4aa36064288","luna_reservar_costo":"415f29ee765333cef7ae16cd7bbc4399","buscar_biblioteca_v2":"ad99a36b16681b09dc5a4a9f054422d6","buscar_biblioteca_v3":"014170b079719e734134dee986f7b28b"}}]
