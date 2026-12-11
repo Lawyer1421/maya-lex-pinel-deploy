@@ -34,14 +34,14 @@ export async function generateMetadata({
   const dato = numero ? await obtenerArticuloPorNumero(numero) : null;
 
   if (!dato) {
-    return { title: 'Consulta no encontrada — MAYA LEX IA' };
+    return { title: 'Consulta no encontrada — Maya Lex' };
   }
 
   const pregunta = preguntaParaArticulo(dato.numArticulo);
   const contaminado = esContaminado(dato.numArticulo);
 
   return {
-    title: `${pregunta} | MAYA LEX IA`,
+    title: `${pregunta} | Maya Lex`,
     description: `Respuesta verificada sobre el Artículo ${dato.numArticulo} de la legislación penal hondureña, con análisis jurídico asistido por IA en MAYA LEX.`,
     // /consultas es contenido derivado de /leyes (mismo texto fuente, distinto
     // encuadre) — /leyes es la URL primaria; ver MAYALEX_SEO_CONTAINMENT_PLAN.md

@@ -10,8 +10,9 @@ import InsigniasTarjetas from '@/components/v2/InsigniasTarjetas';
 import TarjetaPlan from '@/components/v2/TarjetaPlan';
 import { PLANES_V2 } from '@/components/v2/planes-data';
 import ReembolsosPage from '@/app/reembolsos/page';
-import TerminosPage from '@/app/terminos/page';
-import PrivacidadPage from '@/app/privacidad/page';
+import TerminosPage, { metadata as terminosMeta } from '@/app/terminos/page';
+import PrivacidadPage, { metadata as privacidadMeta } from '@/app/privacidad/page';
+import { PAGINAS_PRODUCTO, PERFILES_SOLUCIONES } from '@/lib/v2/paginas-marketing';
 
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
 
@@ -59,6 +60,10 @@ describe('pie de página global', () => {
     expect(f).toContain('+504 3362-6207');
     expect(f).toContain('+504 9555-3064');
     expect(f).not.toContain('99999999');
+  });
+  it('presenta a MAYA LEX GLOBAL LLC como software y no atribuye el pie a un abogado personal', () => {
+    expect(f).toContain('MAYA LEX GLOBAL LLC · Software de investigación jurídica');
+    expect(f).not.toContain('Abogado Fredy Omar Pinel Flores');
   });
   it('enlaza a /terminos, /privacidad y /reembolsos', () => {
     for (const ruta of ['/terminos', '/privacidad', '/reembolsos']) expect(f).toContain(`href="${ruta}"`);
@@ -108,6 +113,24 @@ describe('/terminos y /privacidad', () => {
       expect(h).not.toContain('99999999');
     });
   }
+  it('terminos sección 7: hay un espacio entre «de» y la razón social', () => {
+    const h = html(React.createElement(TerminosPage));
+    expect(h).toContain('propiedad de MAYA LEX GLOBAL LLC');
+    expect(h).not.toContain('deMAYA');
+  });
+  it('privacidad sección 5: la divulgación se sujeta a la ley aplicable', () => {
+    const h = html(React.createElement(PrivacidadPage));
+    expect(h).toContain('cuando la ley aplicable lo exija');
+    expect(h).not.toContain('ley hondureña');
+  });
+  it('los títulos de metadata usan Maya Lex y no MAYA LEX IA', () => {
+    expect(terminosMeta.title).toBe('Términos y Condiciones — Maya Lex');
+    expect(privacidadMeta.title).toBe('Política de Privacidad — Maya Lex');
+    for (const pagina of [...Object.values(PAGINAS_PRODUCTO), ...Object.values(PERFILES_SOLUCIONES)]) {
+      expect(pagina.metaTitle).toContain('Maya Lex');
+      expect(pagina.metaTitle).not.toContain('MAYA LEX IA');
+    }
+  });
   it('terminos: contrato con Maya Lex Global LLC (Wyoming) regido por las leyes de Wyoming, sin perjuicio de normas imperativas de consumo', () => {
     const h = html(React.createElement(TerminosPage));
     expect(h).toContain('Entidad contratante, ley aplicable y jurisdicción');

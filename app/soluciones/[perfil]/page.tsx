@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { perfil } = await params;
   const config = PERFILES_SOLUCIONES[perfil];
-  if (!config) return { title: 'Solución no encontrada — MAYA LEX IA' };
+  if (!config) return { title: 'Solución no encontrada — Maya Lex' };
   return { title: config.metaTitle, description: config.metaDescription };
 }
 

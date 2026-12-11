@@ -45,7 +45,7 @@ export const PAGINAS_PRODUCTO: Record<string, ConfigPaginaMarketing> = {
   producto: {
     eyebrow: 'Producto',
     titulo: 'Una plataforma de inteligencia jurídica hondureña',
-    metaTitle: 'Producto — MAYA LEX IA',
+    metaTitle: 'Producto — Maya Lex',
     metaDescription:
       'Qué es Maya Lex: investigación normativa, análisis de documentos, estrategia procesal y generación de escritos para el derecho hondureño, con estado de verificación visible.',
     propuesta:
@@ -75,7 +75,7 @@ export const PAGINAS_PRODUCTO: Record<string, ConfigPaginaMarketing> = {
   herramientas: {
     eyebrow: 'Herramientas',
     titulo: 'Herramientas para el ejercicio del derecho',
-    metaTitle: 'Herramientas — MAYA LEX IA',
+    metaTitle: 'Herramientas — Maya Lex',
     metaDescription:
       'Consulta normativa, análisis de documentos, estrategia procesal y generación de escritos — herramientas diseñadas para acompañar la práctica jurídica hondureña.',
     propuesta:
@@ -103,7 +103,7 @@ export const PAGINAS_PRODUCTO: Record<string, ConfigPaginaMarketing> = {
   'cobertura-juridica': {
     eyebrow: 'Transparencia',
     titulo: 'El estado real de la cobertura jurídica',
-    metaTitle: 'Cobertura jurídica — MAYA LEX IA',
+    metaTitle: 'Cobertura jurídica — Maya Lex',
     metaDescription:
       'Estado real y verificable del corpus normativo de Maya Lex, materia por materia, con verificación profesional visible en cada fuente.',
     propuesta:
@@ -138,7 +138,7 @@ export const PAGINAS_PRODUCTO: Record<string, ConfigPaginaMarketing> = {
   seguridad: {
     eyebrow: 'Seguridad y privacidad',
     titulo: 'Seguridad y privacidad, no como promesa vacía',
-    metaTitle: 'Seguridad y privacidad — MAYA LEX IA',
+    metaTitle: 'Seguridad y privacidad — Maya Lex',
     metaDescription:
       'Cómo protege Maya Lex los documentos, datos y suscripciones: aislamiento de instrumentos privados y control de acceso a nivel de base de datos.',
     propuesta:
@@ -173,7 +173,7 @@ export const PAGINAS_PRODUCTO: Record<string, ConfigPaginaMarketing> = {
   fundador: {
     eyebrow: 'El fundador',
     titulo: 'Construido por un abogado, para abogados',
-    metaTitle: 'El fundador — MAYA LEX IA',
+    metaTitle: 'El fundador — Maya Lex',
     metaDescription:
       'Maya Lex nace del ejercicio profesional real de Fredy Omar Pinel Flores, abogado y notario en Choluteca, Honduras — no de una idea genérica de chatbot legal.',
     propuesta:
@@ -201,7 +201,7 @@ export const PAGINAS_PRODUCTO: Record<string, ConfigPaginaMarketing> = {
   recursos: {
     eyebrow: 'Recursos',
     titulo: 'Recursos para aprender y evaluar Maya Lex',
-    metaTitle: 'Recursos — MAYA LEX IA',
+    metaTitle: 'Recursos — Maya Lex',
     metaDescription:
       'Recursos de Maya Lex: prueba gratuita, artículos de referencia y páginas de transparencia de la plataforma.',
     propuesta:
@@ -237,7 +237,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   abogados: {
     eyebrow: 'Soluciones · Abogados',
     titulo: 'Investigación y análisis para el litigio diario',
-    metaTitle: 'Maya Lex para Abogados — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Abogados — Maya Lex',
     metaDescription:
       'Consulta normativa con verificación visible, análisis de documentos y estrategia procesal para el abogado litigante hondureño.',
     propuesta:
@@ -265,7 +265,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   notarios: {
     eyebrow: 'Soluciones · Notarios',
     titulo: 'Referencia rápida para instrumentos y trámites',
-    metaTitle: 'Maya Lex para Notarios — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Notarios — Maya Lex',
     metaDescription:
       'Consulta normativa de referencia y análisis de documentos para la función notarial hondureña, con privacidad estructural de los instrumentos.',
     propuesta:
@@ -291,7 +291,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   estudiantes: {
     eyebrow: 'Soluciones · Estudiantes',
     titulo: 'Aprenda con casos guiados y explicaciones claras',
-    metaTitle: 'Maya Lex para Estudiantes — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Estudiantes — Maya Lex',
     metaDescription:
       'Casos de estudio guiados, explicaciones paso a paso y formato profesional de análisis para estudiantes de derecho en Honduras.',
     propuesta:
@@ -317,7 +317,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   docentes: {
     eyebrow: 'Soluciones · Docentes',
     titulo: 'Material de apoyo para la enseñanza del derecho',
-    metaTitle: 'Maya Lex para Docentes — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Docentes — Maya Lex',
     metaDescription:
       'Casos estructurados, formato profesional de análisis y transparencia de fuentes como material de apoyo para la docencia jurídica universitaria.',
     propuesta:
@@ -343,7 +343,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   bufetes: {
     eyebrow: 'Soluciones · Bufetes',
     titulo: 'Colaboración y biblioteca compartida de equipo',
-    metaTitle: 'Maya Lex para Bufetes — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Bufetes — Maya Lex',
     metaDescription:
       'Múltiples usuarios con roles, biblioteca privada del bufete y panel de administración para despachos jurídicos hondureños.',
     propuesta:
@@ -370,7 +370,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   universidades: {
     eyebrow: 'Soluciones · Universidades',
     titulo: 'Licencias académicas para facultades de derecho',
-    metaTitle: 'Maya Lex para Universidades — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Universidades — Maya Lex',
     metaDescription:
       'Licencias para profesores y estudiantes, panel de administración académica y analítica de uso para facultades y programas de derecho.',
     propuesta:
@@ -397,7 +397,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   empresas: {
     eyebrow: 'Soluciones · Empresas',
     titulo: 'Investigación jurídica para equipos legales internos',
-    metaTitle: 'Maya Lex para Empresas — MAYA LEX IA',
+    metaTitle: 'Maya Lex para Empresas — Maya Lex',
     metaDescription:
       'Consulta normativa verificada y análisis de documentos para departamentos legales de empresas que operan en Honduras.',
     propuesta:

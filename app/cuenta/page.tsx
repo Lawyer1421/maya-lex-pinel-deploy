@@ -12,7 +12,7 @@ import { proveedorDeFila, puedeCancelar } from '@/lib/billing/proveedor';
 import { buildUserIdentifierFromEmail, fechaDiaHn } from '@/lib/rate-limit';
 
 export const metadata: Metadata = {
-  title: 'Mi Cuenta — MAYA LEX IA PINEL HN',
+  title: 'Mi Cuenta — Maya Lex PINEL HN',
 };
 
 export default async function CuentaPage({
