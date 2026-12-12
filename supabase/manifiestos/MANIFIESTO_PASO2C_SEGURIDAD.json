@@ -1,0 +1,77 @@
+{
+  "ola": "SEGURIDAD_PASO2C",
+  "ingest_batch": "SEC_PASO2C_PERMISOS",
+  "descripcion": "Endurecimiento de permisos en produccion (Pasos 3, 4a, 4b, 4c), fail-closed; los 4 rollbacks individuales figuran como orden 99 y NO los ejecuta el ejecutor (orden literal separada del CLO)",
+  "pliego": "docs/security/2026-12-11-paso2c-ajuste-pre-aplicacion/PASO2C_REPORTE_Y_MANIFIESTO.md",
+  "firma": "PASO2C FIRMADA",
+  "refs": {
+    "staging": "aicakncgtuiiuomflkqj",
+    "prod": "thgrhueckkjdutjvcufp"
+  },
+  "archivos": [
+    {
+      "ruta": "../migrations/20261211120000_paso3_luna_search_path.sql",
+      "bytes": 3036,
+      "sha256": "7218726617af1af2cb67b68eb0b79e044a1d9015e7c7b67b3f69652f2a10bb6e",
+      "destino": "prod",
+      "orden": 1,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "../migrations/20261211120100_paso4a_harden_functions_execute.sql",
+      "bytes": 3936,
+      "sha256": "4b34d4cb025e782218c2adab51a87b03fd6a8a5804452278f21c57aa3291bb71",
+      "destino": "prod",
+      "orden": 2,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "../migrations/20261211120200_paso4b_harden_tables_view_defaults.sql",
+      "bytes": 7714,
+      "sha256": "ca8373c77730affc3a197ebe62363456647888cc01ae6b22f2f01945acf7101f",
+      "destino": "prod",
+      "orden": 3,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "../migrations/20261211120300_paso4c_harden_auditor_devops_ro.sql",
+      "bytes": 3020,
+      "sha256": "9999b6c6dfa6c1977782eceab2d9092ac638f79af9889b6a3ca4a584fc61c030",
+      "destino": "prod",
+      "orden": 4,
+      "requiereFirma": true
+    },
+    {
+      "ruta": "../rollbacks/20261211120000_paso3_luna_search_path_rollback.sql",
+      "bytes": 1487,
+      "sha256": "4b568ecaa4803fc12056c16ec0f98453d982a9d29742b14ffb5d0b68207163dd",
+      "destino": "prod",
+      "orden": 99,
+      "requiereFirma": false
+    },
+    {
+      "ruta": "../rollbacks/20261211120100_paso4a_harden_functions_execute_rollback.sql",
+      "bytes": 3001,
+      "sha256": "9c10ce2b662f0b5f8038ea0faf75621141b82281f36122fb97da79d5cf70bfbe",
+      "destino": "prod",
+      "orden": 99,
+      "requiereFirma": false
+    },
+    {
+      "ruta": "../rollbacks/20261211120200_paso4b_harden_tables_view_defaults_rollback.sql",
+      "bytes": 5310,
+      "sha256": "bb2912aaea8eaa9579e1b1b990b5336d6e237ad645767f6f659d4631ae1ac750",
+      "destino": "prod",
+      "orden": 99,
+      "requiereFirma": false
+    },
+    {
+      "ruta": "../rollbacks/20261211120300_paso4c_harden_auditor_devops_ro_rollback.sql",
+      "bytes": 1570,
+      "sha256": "b719898e3985964b421a6357040d1bb9164bb4ce3f2eaa9ec93a0ced6b1f3799",
+      "destino": "prod",
+      "orden": 99,
+      "requiereFirma": false
+    }
+  ]
+}
