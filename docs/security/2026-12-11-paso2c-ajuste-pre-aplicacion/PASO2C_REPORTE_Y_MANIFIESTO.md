@@ -1,6 +1,6 @@
 # PASO 2C — Ajuste fail-closed, rollbacks y manifiesto SHA-256 (orden t1036u)
 
-**Estado:** PASO2C PENDIENTE DE FIRMA DEL CLO
+**Estado:** PASO2C FIRMADA
 
 Este documento es el pliego del manifiesto `supabase/manifiestos/MANIFIESTO_PASO2C_SEGURIDAD.json`. No ejecuta ni autoriza escrituras en producción ni en staging. El Auditor DevOps no aplica nada: la aplicación y cualquier rollback exigen orden literal separada del CLO.
 
@@ -82,12 +82,12 @@ Rollbacks (orden 99, no los ejecuta el ejecutor):
 
 | Archivo | Bytes | SHA-256 |
 |---|---|---|
-| `supabase/rollbacks/20261211120000_paso3_luna_search_path_rollback.sql` | 1487 | `4b568ecaa4803fc12056c16ec0f98453d982a9d29742b14ffb5d0b68207163dd` |
+| `supabase/rollbacks/20261211120000_paso3_luna_search_path_rollback.sql` | 2316 | `3b3ce8ca510ab6469bb1004b6b7cac5c4ed060fe9b55358476533a33151d452f` |
 | `supabase/rollbacks/20261211120100_paso4a_harden_functions_execute_rollback.sql` | 3001 | `9c10ce2b662f0b5f8038ea0faf75621141b82281f36122fb97da79d5cf70bfbe` |
 | `supabase/rollbacks/20261211120200_paso4b_harden_tables_view_defaults_rollback.sql` | 5310 | `bb2912aaea8eaa9579e1b1b990b5336d6e237ad645767f6f659d4631ae1ac750` |
 | `supabase/rollbacks/20261211120300_paso4c_harden_auditor_devops_ro_rollback.sql` | 1570 | `b719898e3985964b421a6357040d1bb9164bb4ce3f2eaa9ec93a0ced6b1f3799` |
 
-Manifiesto `supabase/manifiestos/MANIFIESTO_PASO2C_SEGURIDAD.json`: 2719 bytes, SHA-256 `f056b46bcfadf7b50283047a6c3fbc2cdbea5bd1c15d591f30cc672045d79125`.
+Manifiesto `supabase/manifiestos/MANIFIESTO_PASO2C_SEGURIDAD.json`: 3303 bytes, SHA-256 `dd5e23c0a64296b27399a7660d6e72751b9af1e0b6f04f38f490d246af1f554c`.
 
 Nota: con `core.autocrlf=true` en Windows, los hashes se calculan sobre bytes LF; verificar siempre desde un checkout LF.
 
