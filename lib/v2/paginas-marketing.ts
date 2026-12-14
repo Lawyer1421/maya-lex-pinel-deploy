@@ -237,7 +237,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   abogados: {
     eyebrow: 'Soluciones · Abogados',
     titulo: 'Investigación y análisis para el litigio diario',
-    metaTitle: 'Maya Lex para Abogados — Maya Lex',
+    metaTitle: 'Maya Lex para Abogados',
     metaDescription:
       'Consulta normativa con verificación visible, análisis de documentos y estrategia procesal para el abogado litigante hondureño.',
     propuesta:
@@ -265,7 +265,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   notarios: {
     eyebrow: 'Soluciones · Notarios',
     titulo: 'Referencia rápida para instrumentos y trámites',
-    metaTitle: 'Maya Lex para Notarios — Maya Lex',
+    metaTitle: 'Maya Lex para Notarios',
     metaDescription:
       'Consulta normativa de referencia y análisis de documentos para la función notarial hondureña, con privacidad estructural de los instrumentos.',
     propuesta:
@@ -291,7 +291,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   estudiantes: {
     eyebrow: 'Soluciones · Estudiantes',
     titulo: 'Aprenda con casos guiados y explicaciones claras',
-    metaTitle: 'Maya Lex para Estudiantes — Maya Lex',
+    metaTitle: 'Maya Lex para Estudiantes',
     metaDescription:
       'Casos de estudio guiados, explicaciones paso a paso y formato profesional de análisis para estudiantes de derecho en Honduras.',
     propuesta:
@@ -317,7 +317,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   docentes: {
     eyebrow: 'Soluciones · Docentes',
     titulo: 'Material de apoyo para la enseñanza del derecho',
-    metaTitle: 'Maya Lex para Docentes — Maya Lex',
+    metaTitle: 'Maya Lex para Docentes',
     metaDescription:
       'Casos estructurados, formato profesional de análisis y transparencia de fuentes como material de apoyo para la docencia jurídica universitaria.',
     propuesta:
@@ -343,7 +343,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   bufetes: {
     eyebrow: 'Soluciones · Bufetes',
     titulo: 'Colaboración y biblioteca compartida de equipo',
-    metaTitle: 'Maya Lex para Bufetes — Maya Lex',
+    metaTitle: 'Maya Lex para Bufetes',
     metaDescription:
       'Múltiples usuarios con roles, biblioteca privada del bufete y panel de administración para despachos jurídicos hondureños.',
     propuesta:
@@ -370,7 +370,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   universidades: {
     eyebrow: 'Soluciones · Universidades',
     titulo: 'Licencias académicas para facultades de derecho',
-    metaTitle: 'Maya Lex para Universidades — Maya Lex',
+    metaTitle: 'Maya Lex para Universidades',
     metaDescription:
       'Licencias para profesores y estudiantes, panel de administración académica y analítica de uso para facultades y programas de derecho.',
     propuesta:
@@ -397,7 +397,7 @@ export const PERFILES_SOLUCIONES: Record<string, ConfigPaginaMarketing> = {
   empresas: {
     eyebrow: 'Soluciones · Empresas',
     titulo: 'Investigación jurídica para equipos legales internos',
-    metaTitle: 'Maya Lex para Empresas — Maya Lex',
+    metaTitle: 'Maya Lex para Empresas',
     metaDescription:
       'Consulta normativa verificada y análisis de documentos para departamentos legales de empresas que operan en Honduras.',
     propuesta:

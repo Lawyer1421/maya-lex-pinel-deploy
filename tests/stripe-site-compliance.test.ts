@@ -49,8 +49,7 @@ describe('datos corporativos centralizados', () => {
 
 describe('pie de página global', () => {
   const f = html(React.createElement(FooterV2));
-  it('muestra la atribución legal, la dirección, el correo, el teléfono y WhatsApp', () => {
-    expect(f).toContain(EMPRESA.atribucion);
+  it('muestra la dirección, el correo, el teléfono y WhatsApp', () => {
     expect(f).toContain('30 N Gould St Ste N, Sheridan, WY 82801, EE. UU.');
     expect(f).toContain('6ta Ave., Zona Colonial, Choluteca, Honduras');
     expect(f).toContain(`href="mailto:${EMPRESA.correo}"`);
@@ -63,7 +62,12 @@ describe('pie de página global', () => {
   });
   it('presenta a MAYA LEX GLOBAL LLC como software y no atribuye el pie a un abogado personal', () => {
     expect(f).toContain('MAYA LEX GLOBAL LLC · Software de investigación jurídica');
+    expect(f).toContain(`© 2026 ${EMPRESA.razonSocial}.`);
+    expect(f.match(/MAYA LEX GLOBAL LLC/g)).toHaveLength(2);
+    expect(f).not.toContain(EMPRESA.atribucion);
     expect(f).not.toContain('Abogado Fredy Omar Pinel Flores');
+    expect(f).not.toContain('PINEL HN');
+    expect(f).not.toContain('MAYA LEX IA');
   });
   it('enlaza a /terminos, /privacidad y /reembolsos', () => {
     for (const ruta of ['/terminos', '/privacidad', '/reembolsos']) expect(f).toContain(`href="${ruta}"`);
@@ -126,9 +130,14 @@ describe('/terminos y /privacidad', () => {
   it('los títulos de metadata usan Maya Lex y no MAYA LEX IA', () => {
     expect(terminosMeta.title).toBe('Términos y Condiciones — Maya Lex');
     expect(privacidadMeta.title).toBe('Política de Privacidad — Maya Lex');
-    for (const pagina of [...Object.values(PAGINAS_PRODUCTO), ...Object.values(PERFILES_SOLUCIONES)]) {
-      expect(pagina.metaTitle).toContain('Maya Lex');
-      expect(pagina.metaTitle).not.toContain('MAYA LEX IA');
+    for (const pagina of Object.values(PAGINAS_PRODUCTO)) {
+      expect(pagina.metaTitle.endsWith(' — Maya Lex')).toBe(true);
+      expect(pagina.metaTitle.indexOf('Maya Lex')).toBe(pagina.metaTitle.lastIndexOf('Maya Lex'));
+    }
+    for (const pagina of Object.values(PERFILES_SOLUCIONES)) {
+      expect(pagina.metaTitle.startsWith('Maya Lex para ')).toBe(true);
+      expect(pagina.metaTitle.endsWith(' — Maya Lex')).toBe(false);
+      expect(pagina.metaTitle.indexOf('Maya Lex')).toBe(pagina.metaTitle.lastIndexOf('Maya Lex'));
     }
   });
   it('terminos: contrato con Maya Lex Global LLC (Wyoming) regido por las leyes de Wyoming, sin perjuicio de normas imperativas de consumo', () => {

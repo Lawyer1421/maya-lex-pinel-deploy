@@ -16,7 +16,7 @@ import { BANCO_DIAGNOSTICO_EXEQUATUR } from '@/lib/exequatur/diagnostico/banco';
 import { evaluarDiagnosticoDemo } from './actions';
 
 export const metadata: Metadata = {
-  title: 'Diagnóstico de demostración · Exequátur · Maya Lex PINEL HN',
+  title: 'Diagnóstico de demostración · Exequátur · Maya Lex',
 };
 
 function parsearEntero(valor: string | undefined): number | null {

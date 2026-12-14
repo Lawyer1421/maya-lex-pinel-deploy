@@ -48,8 +48,7 @@ export default function FooterV2() {
         </div>
       </div>
       <address className="mx-auto mt-10 max-w-7xl border-t border-obsidian-medium pt-6 text-sm not-italic text-ivory-dim">
-        <p className="font-semibold text-ivory">{EMPRESA.atribucion}</p>
-        <ul className="mt-3 space-y-1">
+        <ul className="space-y-1">
           <li>
             Correo:{' '}
             <a href={`mailto:${EMPRESA.correo}`} className="text-jade-light underline underline-offset-2">{EMPRESA.correo}</a>

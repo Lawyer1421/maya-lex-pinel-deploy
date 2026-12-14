@@ -43,5 +43,5 @@ export default function ExequaturEntryPage() {
 }
 
 export const metadata = {
-  title: 'Exequátur · Maya Lex PINEL HN',
+  title: 'Exequátur · Maya Lex',
 };

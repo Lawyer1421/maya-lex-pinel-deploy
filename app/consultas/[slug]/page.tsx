@@ -90,7 +90,7 @@ export default async function ConsultaPage({
       />
       <div className="max-w-2xl mx-auto">
         <Link href="/" className="text-white/40 hover:text-white/60 text-sm">
-          ← MAYA LEX IA
+          ← Maya Lex
         </Link>
 
         <h1 className="font-serif text-2xl font-bold text-gradient-maya mt-4 mb-2">

@@ -22,6 +22,6 @@ export default async function ChatPage() {
 }
 
 export const metadata = {
-  title: 'Consulta Jurídica · Maya Lex PINEL HN',
+  title: 'Consulta Jurídica · Maya Lex',
   description: 'Chat jurídico inteligente para Honduras — Derecho Civil, Penal, Notarial y Laboral',
 };

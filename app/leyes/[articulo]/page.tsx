@@ -60,7 +60,7 @@ export default async function ArticuloPage({
     <main className="min-h-screen bg-navy px-4 py-12">
       <div className="max-w-2xl mx-auto">
         <Link href="/" className="text-white/40 hover:text-white/60 text-sm">
-          ← MAYA LEX IA
+          ← Maya Lex
         </Link>
 
         <h1 className="font-serif text-3xl font-bold text-gradient-maya mt-4 mb-2">
