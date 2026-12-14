@@ -1,0 +1,311 @@
+===== FASE A FRESCA (solo lectura, PASO4A_PRE_Y_POST_SOLO_LECTURA.sql) =====
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "db": "postgres",
+    "huella_v5": 360,
+    "bv": "92658",
+    "backup_ola18": "92513",
+    "backup_jca": "0",
+    "ff": "9",
+    "ff_huella": "d3ac8ca216813840e9ef9ed7f440a806",
+    "n_buscar": 5,
+    "n_luna": 2
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "buscar_biblioteca_v2(vector,text,text,integer,boolean)",
+    "md5_prosrc": "ad99a36b16681b09dc5a4a9f054422d6",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "NULL",
+    "owner": "postgres",
+    "public_exec": true,
+    "anon_exec": true,
+    "authenticated_exec": true,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "buscar_biblioteca_v3(vector,text,text,integer,boolean,text)",
+    "md5_prosrc": "014170b079719e734134dee986f7b28b",
+    "secdef": false,
+    "proconfig": "{\"search_path=public, pg_temp\",hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "buscar_biblioteca(vector,text,text,integer)",
+    "md5_prosrc": "ef294dd346afbc6d28f9557385c05045",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "=X/postgres,postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": true,
+    "anon_exec": true,
+    "authenticated_exec": true,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "buscar_conocimiento_comunidad(vector,text,text,integer)",
+    "md5_prosrc": "ea4914173f890a68135438493325ed09",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "=X/postgres,postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": true,
+    "anon_exec": true,
+    "authenticated_exec": true,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "buscar_plantilla(vector,text,integer)",
+    "md5_prosrc": "8a5aa42c3b16939bd1fb4943f941f368",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "=X/postgres,postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": true,
+    "anon_exec": true,
+    "authenticated_exec": true,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "luna_liquidar_costo(date,text,bigint)",
+    "md5_prosrc": "259ac59b9598c2ba2fd1d4aa36064288",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "funcion": "luna_reservar_costo(date,text,bigint,bigint)",
+    "md5_prosrc": "415f29ee765333cef7ae16cd7bbc4399",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:55:53.741196",
+    "vista_reloptions": "NULL",
+    "vista_relacl": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}",
+    "luna_costos_relacl": "{postgres=arwdDxtm/postgres,service_role=Dxtm/postgres}",
+    "feature_flags_relacl": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=rDxtm/postgres,auditor_devops_ro=r/postgres}",
+    "auditor_rolcanlogin": true
+  }
+]
+ROLLBACK
+
+===== FASE B (--simular --desde 2 --hasta 2, URL ficticia, sin conexión) =====
+Plan SEGURIDAD_PASO2C · SEC_PASO2C_PERMISOS → prod (thgrhueckkjdutjvcufp):
+  2. ../migrations/20261211120100_paso4a_harden_functions_execute.sql  sha256 4b34d4cb025e782218c2adab51a87b03fd6a8a5804452278f21c57aa3291bb71  [firma CLO verificada]
+--simular: no se conecta.
+
+===== FASE C (aplicación real, orden 2 del manifiesto) =====
+UTC_INICIO: 2026-12-14 04:57:07.863 UTC
+Plan SEGURIDAD_PASO2C ┬À SEC_PASO2C_PERMISOS ÔåÆ prod (thgrhueckkjdutjvcufp):
+  2. ../migrations/20261211120100_paso4a_harden_functions_execute.sql  sha256 4b34d4cb025e782218c2adab51a87b03fd6a8a5804452278f21c57aa3291bb71  [firma CLO verificada]
+ÔåÆ ../migrations/20261211120100_paso4a_harden_functions_execute.sql
+UTC_FIN:    2026-12-14 04:57:11.075 UTC
+EXIT_CODE=0
+
+===== FASE D (postcheck solo lectura, mismo archivo SQL) =====
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "db": "postgres",
+    "huella_v5": 360,
+    "bv": "92658",
+    "backup_ola18": "92513",
+    "backup_jca": "0",
+    "ff": "9",
+    "ff_huella": "d3ac8ca216813840e9ef9ed7f440a806",
+    "n_buscar": 5,
+    "n_luna": 2
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "buscar_biblioteca_v2(vector,text,text,integer,boolean)",
+    "md5_prosrc": "ad99a36b16681b09dc5a4a9f054422d6",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "buscar_biblioteca_v3(vector,text,text,integer,boolean,text)",
+    "md5_prosrc": "014170b079719e734134dee986f7b28b",
+    "secdef": false,
+    "proconfig": "{\"search_path=public, pg_temp\",hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "buscar_biblioteca(vector,text,text,integer)",
+    "md5_prosrc": "ef294dd346afbc6d28f9557385c05045",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "buscar_conocimiento_comunidad(vector,text,text,integer)",
+    "md5_prosrc": "ea4914173f890a68135438493325ed09",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "buscar_plantilla(vector,text,integer)",
+    "md5_prosrc": "8a5aa42c3b16939bd1fb4943f941f368",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "luna_liquidar_costo(date,text,bigint)",
+    "md5_prosrc": "259ac59b9598c2ba2fd1d4aa36064288",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "funcion": "luna_reservar_costo(date,text,bigint,bigint)",
+    "md5_prosrc": "415f29ee765333cef7ae16cd7bbc4399",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-14 04:57:12.182935",
+    "vista_reloptions": "NULL",
+    "vista_relacl": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}",
+    "luna_costos_relacl": "{postgres=arwdDxtm/postgres,service_role=Dxtm/postgres}",
+    "feature_flags_relacl": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=rDxtm/postgres,auditor_devops_ro=r/postgres}",
+    "auditor_rolcanlogin": true
+  }
+]
+ROLLBACK
+
