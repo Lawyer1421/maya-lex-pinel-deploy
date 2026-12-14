@@ -1,0 +1,4 @@
+# Textos fuente de la OLA 18 con huella firmada: se conservan con saltos de línea LF en cualquier checkout (Windows incluido).
+docs/corpus/fase2/2026-12-08-hn-ola18-d1/** text eol=lf
+# La captura de Supabase es binaria: no debe normalizarse a LF (la regla anterior la trataba como texto y corrompia la imagen).
+docs/corpus/fase2/2026-12-08-hn-ola18-d1/*.jpg binary

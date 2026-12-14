@@ -1,0 +1,77 @@
+{
+  "descripcion": "Redacciones vigentes de arts. de la Ley de la Jurisdicción de lo Contencioso Administrativo (D.189-87) reformados; texto transcrito de la imagen de La Gaceta 33,336 (D.266-2013) y del art. 211 del Código Tributario. Notas: comillas tal como se imprimen (“ ”); en el art. 82 literal a) La Gaceta imprime «al acto impugnado» y se conserva.",
+  "reformas": [
+    {
+      "articulo": 1,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "Por la presente Ley se regula la Jurisdicción de lo Contencioso-Administrativo encargada de conocer las pretensiones que se deduzcan en relación con los actos de carácter particular o general de la Administración Pública sujetos al Derecho Administrativo.\n\nLa misma no es aplicable a los entes, órganos o unidades de la Administración Pública cuyas solicitudes, procesos o adjudicaciones estén sujetos a medios alternativos de resolución de disputas.",
+      "sha256": "f1770c8c6d4637a2b69f3f074a9dee8800c644417e927b52654f6daae1cd6c4d"
+    },
+    {
+      "articulo": 34,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "La parte demandante legitimada conforme lo dispuesto en el Artículo 14 de esta Ley, puede pretender, además de lo previsto en el Artículo que antecede, el reconocimiento de una situación jurídica individualizada y la adopción de las medidas necesarias para el pleno restablecimiento de la misma, entre ellas la indemnización de los daños reales efectivamente causados, cuando proceda.",
+      "sha256": "cdfbb48d1a42e724e4774382ae3402b39e73ccc362a4030a4792dc4d2a1075b0"
+    },
+    {
+      "articulo": 45,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "Cuando la propia administración autora de algún acto pretendiere demandar su nulidad ante la Jurisdicción de lo Contencioso Administrativo, debe previamente declararlo lesivo a los intereses públicos de carácter económico o de cualquier otra naturaleza, en el plazo de cuatro (4) años, a contar de la fecha en que hubiere sido dictado.\n\nLos actos dictados por un órgano de una Secretaría de Estado o un órgano desconcentrado de la Administración Pública Central, no pueden ser declarados lesivos por otras Secretarías de Estado u órganos desconcentrados, pero sí en virtud de Decreto emanado del Consejo de Secretarios de Estado.",
+      "sha256": "8057e19a772ff9015fadc9d45b2806a34049e3413cd16df1d523521d94a10c89"
+    },
+    {
+      "articulo": 47,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "Al escrito a que se refiere el Artículo anterior se acompañará:\n\na) El documento que acredite la representación del compareciente, cuando no sea el mismo interesado;\n\nb) El documento que acredite la legitimación con que el autor se presente en juicio cuando la ostente por habérsela transmitido otro por herencia o por cualquier otro título;\n\nc) Certificación o copia autorizada del acto impugnado o el ejemplar del Diario Oficial “La Gaceta” en que se haya publicado, y si la publicación se hubiere hecho en cualquier otro periódico nacional, se acompañará el ejemplar de éste;\n\nch) Copia de la demanda y, si los hubiere, de sus anexos. Si no se acompañaren tales documentos o los presentados fueren incompletos y, en general, siempre que el Juzgado estime que no concurren los requisitos necesarios para la validez de la comparecencia, señalará un plazo de cinco días hábiles para que el demandante subsane el defecto, y si no lo hiciere, se tendrá por no presentado el escrito y ordenará archivar las actuaciones. La presentación de los demás documentos se regirá por lo dispuesto en la legislación procesal civil y,\n\nd) En el caso de solicitar el pago del daño real efectivamente causado, a la demanda se acompañará, además, constancia emitida por la Dirección Ejecutiva de Ingresos (DEI) de encontrarse solvente por las obligaciones tributarias de los últimos cinco (5) años, a la fecha de presentación del escrito.",
+      "sha256": "f59b719420d872070dc8a47094d9a93258ff9488c513154c5190175f8bec924b"
+    },
+    {
+      "articulo": 66,
+      "reformado_por": "Código Tributario, Decreto No. 170-2016, art. 211",
+      "fuente": "Código Tributario (Decreto No. 170-2016), art. 211 numeral 1), texto literal del corpus en producción (lote OLA9_CTRIB_2024_01, fila …:211, es_norma_vigente = true)",
+      "cotejo": "literal del corpus; coincide con la fila consolidada SAR (corte 2019) no visible del mismo artículo",
+      "texto": "Las defensas previas no suspenden el plazo para contestar la demanda. Sin embargo, la pieza principal de la demanda se debe mantener en suspenso hasta que el Órgano Jurisdiccional resuelva las defensas previas interpuestas.",
+      "sha256": "d866d9b0bf8b5348e983edba96c70017ce911d86a1cdddd9f8d4147652f7a4ed"
+    },
+    {
+      "articulo": 76,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "En el escrito de conclusiones, el demandante puede solicitar que la sentencia formule pronunciamiento concreto sobre la existencia y cuantía de los daños reales efectivamente causados de cuyo resarcimiento se trate, si constaren ya probados en autos.",
+      "sha256": "7d6f2a88321c9c6107a11d90b8df9b551cea30172d45bc4711a192889815955d"
+    },
+    {
+      "articulo": 82,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "Si la sentencia declarare procedente la acción:\n\na) Pronunciará no ser conforme a derecho, y en su caso, anulará total o parcialmente al acto impugnado;\n\nb) Si se hubieren deducido las pretensiones a que se refiere el Artículo 34, reconocerá la situación jurídica individualizada y adoptará cuantas medidas sean necesarias para su pleno restablecimiento y reconocimiento; y,\n\nc) Si se hubiere pretendido el resarcimiento de daños reales efectivamente causados, la sentencia se limitará a declarar el derecho y quedará diferido al período de ejecución de la sentencia la determinación de la cuantía de los mismos, salvo lo previsto en el Artículo 76.",
+      "sha256": "1eaf05c9278fbe711e02c6ab221b2e6d07af4837f0a056925d03f265ee834665"
+    },
+    {
+      "articulo": 100,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "Aunque la sentencia no lo dispusiere, las cantidades líquidas reconocidas en las sentencias que condenen al Estado o a sus entidades, devengarán el interés legal del dinero de conformidad a la legislación civil o mercantil según la materia de que se trate hasta por un plazo no mayor de doce (12) meses.",
+      "sha256": "f9e19e4673907106cb86edcfc2002df7a4a1d99929187a5709d996f4eb02912b"
+    },
+    {
+      "articulo": 124,
+      "reformado_por": "Decreto No. 266-2013",
+      "fuente": "Decreto No. 266-2013, art. 4 (La Gaceta No. 33,336, 23-ene-2014, págs. A.30–A.32; PDF FAOLEX hon219001.pdf, SHA-256 ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea, págs. 12–14)",
+      "cotejo": "visual contra la imagen de la Gaceta (130 ppi) por Claude Code el 2026-12-09; la lectura del OCR del PDF se descartó",
+      "texto": "Levantada la suspensión al término del proceso o por cualquier otra causa, la administración o persona que pretendiere tener derecho a indemnización de los daños reales efectivamente causados por la suspensión, debe solicitarlo ante el Tribunal por el trámite de los incidentes, dentro de los dos (2) meses siguientes a la fecha del levantamiento de la suspensión, y si no se formulare la solicitud dentro de dicho plazo, o no se acreditare el derecho, se cancelará seguidamente la garantía constituida.\n\nEl Tribunal comunicará la suspensión a la administración que hubiere dictado el acto, siendo aplicable a la efectividad de la suspensión, lo dispuesto en el Capítulo III de este Título.",
+      "sha256": "493f036dbafcaf7ac741c81c2992da561ee33b65c3512afade81ffabaef91c59"
+    }
+  ]
+}

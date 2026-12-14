@@ -1,0 +1,1351 @@
+{
+  "instrumento": "HN:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO",
+  "ingest_batch": "OLA18_JCA_1987_01",
+  "materia": "10_LEYES_REGLAMENTOS",
+  "fuente": "Ley de la Jurisdicción de lo Contencioso Administrativo de Honduras (Decreto No. 189-87)",
+  "fuentes": {
+    "pdf_sha256": "10ab9ac8310b8db9a4e71cdf488071ac297d155f13c981515dd76ba13cfd1379",
+    "texto_preliminar_sha256": "01670c68ec00c0a6c5ec563036428ca029e2554912c7c2db9e4b8d91122c7d57",
+    "texto_parrafos_sha256": "4b027faa21113a696b63315310c603d5a70af4255d269f4c2322988226cec9af",
+    "gaceta_33336_pdf_sha256": "ed9f0d9cd7da6f648a04abc7d021f067d81cc0efe8819ebef52066ca6ee4d5ea",
+    "reformas_texto_cotejado_sha256": "01c8bc91570755c3147df4a4ccfaa719faafec54a4def993783e03aae9938b41"
+  },
+  "texto_sha256": "289a46381f784bfdb463939b3a488c18fd365b0e752fce353c29358994e1298c",
+  "conteos": {
+    "total": 145,
+    "primary": 133,
+    "contextVigente": 0,
+    "contextDerogado": 12,
+    "contextPendiente": 0
+  },
+  "estructura": {
+    "sin_reforma_conocida": 123,
+    "art4_original_con_constancia": 1,
+    "reformados_vigentes": [
+      1,
+      34,
+      45,
+      47,
+      66,
+      76,
+      82,
+      100,
+      124
+    ],
+    "historicas_1987": 9,
+    "superados_context": [
+      39,
+      50
+    ],
+    "derogados_context": [
+      94
+    ]
+  },
+  "articulos_detalle": [
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:1",
+      "numero": "1",
+      "num_articulo_norm": "1",
+      "sha256": "f1770c8c6d4637a2b69f3f074a9dee8800c644417e927b52654f6daae1cd6c4d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 450
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:1-TEXTO-1987",
+      "numero": "1",
+      "num_articulo_norm": null,
+      "sha256": "f062ec575c0fc15a009e3cd505c6f0d0f1be97eefc09365911cb71e920b13b2c",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 256
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:2",
+      "numero": "2",
+      "num_articulo_norm": "2",
+      "sha256": "13b3104b28008cb7af51ca52043a872a2cd3df58b875b8ec5016f6623bf3be21",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 211
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:3",
+      "numero": "3",
+      "num_articulo_norm": "3",
+      "sha256": "aa3117db79dd71ba803fa7ff5260a77a552ac7b602eb3381de6b47fd836d567e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1226
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:4",
+      "numero": "4",
+      "num_articulo_norm": "4",
+      "sha256": "1b4f65d6d25aa0fabd9f6dadfeef00a2f82ef1919aa0baf5ccd6ce2ee643d696",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 645
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:5",
+      "numero": "5",
+      "num_articulo_norm": "5",
+      "sha256": "edf1855f3118d79dc65ba45f5f79f21fc694c0fb610eb7e758130b6121d93bb9",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 425
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:6",
+      "numero": "6",
+      "num_articulo_norm": "6",
+      "sha256": "856ae4cb42acbfd652541ab1a50cf00b389be04f4076f2dff63bef7b30bec3e2",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 831
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:7",
+      "numero": "7",
+      "num_articulo_norm": "7",
+      "sha256": "0ae039a41cceb92140561c0f9e5328dc019d99029af0f94f6968361c5f79cec4",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 572
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:8",
+      "numero": "8",
+      "num_articulo_norm": "8",
+      "sha256": "ef17920f422b171e10a3fef72fe272d732e12069ea5c82252d9bb3a18442db6e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 332
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:9",
+      "numero": "9",
+      "num_articulo_norm": "9",
+      "sha256": "6f6189bde27ff1c0544fb875485115643f4b2f3c5c93091c4135d2758ed582f2",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 170
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:10",
+      "numero": "10",
+      "num_articulo_norm": "10",
+      "sha256": "4febf2a632140313f5ec1d35642e97df0839f8c51ae58e07fafa78d4cd3d35ed",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 167
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:11",
+      "numero": "11",
+      "num_articulo_norm": "11",
+      "sha256": "64384c0a66689eb73d5f0e1e6c61d9bf545c919c8aa8bbaa803aafd7a2b8b82b",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 842
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:12",
+      "numero": "12",
+      "num_articulo_norm": "12",
+      "sha256": "2190a0488358a2a0f82abc1cd6c3f4bdba58bbbd470acd52a52082443814b5e3",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 140
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:13",
+      "numero": "13",
+      "num_articulo_norm": "13",
+      "sha256": "bad4099efb79187b7e3b945aef84cd4480da1873b1223dd28318d1189a7bcd60",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 692
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:14",
+      "numero": "14",
+      "num_articulo_norm": "14",
+      "sha256": "63ba4d5eac0b3ac751c24b39ee20b44239d87212a2d89cee97f5f18de21274bd",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 291
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:15",
+      "numero": "15",
+      "num_articulo_norm": "15",
+      "sha256": "97b6cfb985532eab9118ee109fb82dd198df12b4ab924687e0426873a4c592f8",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 298
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:16",
+      "numero": "16",
+      "num_articulo_norm": "16",
+      "sha256": "512ba1b8e40f3056a54c9a3b161e7655820da85904159ff386ccd89380e54e73",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 302
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:17",
+      "numero": "17",
+      "num_articulo_norm": "17",
+      "sha256": "9856e843bfeb9c2bc2b794829d2f46e19b649065d7a3afb134e2711686025690",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 435
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:18",
+      "numero": "18",
+      "num_articulo_norm": "18",
+      "sha256": "7e7b4973386e3f7fadb55a628fc46affddbfce27094e91843f98175fbe0d1d6d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 195
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:19",
+      "numero": "19",
+      "num_articulo_norm": "19",
+      "sha256": "aa08f0d8d0b8f87f4bad6bba50545ed1e5209dd8401f8e5867e2307765b41789",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 162
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:20",
+      "numero": "20",
+      "num_articulo_norm": "20",
+      "sha256": "780df18bfee8e8142415f400b4e3955a36678806e394383a8a9a1893625d8f82",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 176
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:21",
+      "numero": "21",
+      "num_articulo_norm": "21",
+      "sha256": "9b5f71ac1dce792ceddbd617a46e297cf03d9410b81dae74b0a113780b0738a5",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 210
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:22",
+      "numero": "22",
+      "num_articulo_norm": "22",
+      "sha256": "3551ff8ae92847249b98bc24e76df230d4b4ccd981313acaf01f0f9cb8f7c6ee",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 527
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:23",
+      "numero": "23",
+      "num_articulo_norm": "23",
+      "sha256": "e3a2f9f84271711b04bdf23b4e38abcd9cb20e1af561c9498811232dae08093f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 329
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:24",
+      "numero": "24",
+      "num_articulo_norm": "24",
+      "sha256": "970f21a88e6dfb5bfde2e4d50630d9ef0ab8e21250d3edc4098b98b36e220983",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 830
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:25",
+      "numero": "25",
+      "num_articulo_norm": "25",
+      "sha256": "7d82eb5289c0bf7681242feacea758f48e2ccb8d6df9787d2be79b5935d0dd7f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 803
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:26",
+      "numero": "26",
+      "num_articulo_norm": "26",
+      "sha256": "0f8eeef116ed31e66ad5a250989563c7e88524f52e0c8271a5c05f180f4c3d98",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 127
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:27",
+      "numero": "27",
+      "num_articulo_norm": "27",
+      "sha256": "8c9b0eff1a118e459747ba10c46877011b45fad207f5304d2623caa01de2bcfa",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 361
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:28",
+      "numero": "28",
+      "num_articulo_norm": "28",
+      "sha256": "98b776c53f16fe40f0b3b2bdd6733baac3d56dfa9484c2d7fad6260ec669dd07",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 585
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:29",
+      "numero": "29",
+      "num_articulo_norm": "29",
+      "sha256": "aac5a6d54c3d41bdc3f7deaa150e84bc40872b096d46c1e0632164feba5d86ac",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 492
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:30",
+      "numero": "30",
+      "num_articulo_norm": "30",
+      "sha256": "98472b1c1e0e070f0cbddd5df77db41996e79f398aa93f238bf9f661f289b2a0",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 990
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:31",
+      "numero": "31",
+      "num_articulo_norm": "31",
+      "sha256": "0f62fcc8143e868dcf01313088c26e800245afb313c249d8596caae1a3f84441",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 545
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:32",
+      "numero": "32",
+      "num_articulo_norm": "32",
+      "sha256": "3362ba8cca5f051a076fa23441b2ed94e48af897b100590a169adadfd0a99d7c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 309
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:33",
+      "numero": "33",
+      "num_articulo_norm": "33",
+      "sha256": "02be3042d5b3ac853d8afa9dfe5a93a80659babedabfb1da46116a9ce5f9c578",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 617
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:34",
+      "numero": "34",
+      "num_articulo_norm": "34",
+      "sha256": "cdfbb48d1a42e724e4774382ae3402b39e73ccc362a4030a4792dc4d2a1075b0",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 384
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:34-TEXTO-1987",
+      "numero": "34",
+      "num_articulo_norm": null,
+      "sha256": "7e7629216d713bdaefc624ec19f0940cedf7dfd057e078b94b7bbc466ab1b279",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 367
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:35",
+      "numero": "35",
+      "num_articulo_norm": "35",
+      "sha256": "7f086896c82a0842a07ce8a75266b1dc14851e93f6256460cd8df515e30643ec",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 750
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:36",
+      "numero": "36",
+      "num_articulo_norm": "36",
+      "sha256": "9d6a55a5e1e0a3b7df0605756fcae1b77dd8ada7720b403ec3c298219db3f6c1",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 302
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:37",
+      "numero": "37",
+      "num_articulo_norm": "37",
+      "sha256": "47c2bda8f41a39f28e3f50d0918c3660d65518d9cc71e346f2cd3898b3b47847",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 388
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:38",
+      "numero": "38",
+      "num_articulo_norm": "38",
+      "sha256": "3d1bfa2bfe1016a2f27b9a3ae7b07469ad897bc1a9286c31b1ffdb275e1a09a1",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 272
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:39",
+      "numero": "39",
+      "num_articulo_norm": "39",
+      "sha256": "9de5e28d2ce23df5bc2ed2217c588d1cb336af63aab572c270433feb752f40cc",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 621
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:40",
+      "numero": "40",
+      "num_articulo_norm": "40",
+      "sha256": "8ca730c081b023ca71a2b5c58d8eed6e62de3c49b78ef32f89bb3ecdfc22417f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 429
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:41",
+      "numero": "41",
+      "num_articulo_norm": "41",
+      "sha256": "d28f3f1a1f88cae7c859a05ec25006c03af2026c94e732c7145d6a7f5f015f6f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1157
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:42",
+      "numero": "42",
+      "num_articulo_norm": "42",
+      "sha256": "10920e4fb2dec8c17071e96284a15c517f4ec4593f7697ade842c1e446b0e962",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 322
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:43",
+      "numero": "43",
+      "num_articulo_norm": "43",
+      "sha256": "3b40bf44e266f068c07d104dc16d0dd86029b28408ca6dc0527c39e151841464",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 913
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:44",
+      "numero": "44",
+      "num_articulo_norm": "44",
+      "sha256": "74cd0bfd3382ef94ed43daa33055e758ef76cd9e5bc366f77cd99add4cffbbcc",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 373
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:45",
+      "numero": "45",
+      "num_articulo_norm": "45",
+      "sha256": "8057e19a772ff9015fadc9d45b2806a34049e3413cd16df1d523521d94a10c89",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 629
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:45-TEXTO-1987",
+      "numero": "45",
+      "num_articulo_norm": null,
+      "sha256": "616d483b4e3f39054737477c1cd34754b1a8d65ab14041c294b2c5a508cc6c25",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 688
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:46",
+      "numero": "46",
+      "num_articulo_norm": "46",
+      "sha256": "0c46b35c33e940990247c8bbefe685ba47255f012aff7b0b9a6950f58af24886",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 709
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:47",
+      "numero": "47",
+      "num_articulo_norm": "47",
+      "sha256": "f59b719420d872070dc8a47094d9a93258ff9488c513154c5190175f8bec924b",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1420
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:47-TEXTO-1987",
+      "numero": "47",
+      "num_articulo_norm": null,
+      "sha256": "f654dabf3adc046a66853962a8725736cf1e039440888da816ae8c62edffba2f",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 1124
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:48",
+      "numero": "48",
+      "num_articulo_norm": "48",
+      "sha256": "b39c30b155b005a290d3e6767685af7970a5a263d4a9ed7e13695dd486b9aff4",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 831
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:49",
+      "numero": "49",
+      "num_articulo_norm": "49",
+      "sha256": "d5261eee57b0f1114624cd208a1c1df2491548afce3ecb57575e510c69a01949",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 337
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:50",
+      "numero": "50",
+      "num_articulo_norm": "50",
+      "sha256": "c37f18f4f3ab93d37775982000d8db5e48b35039f171dabd4804fa9d5939136a",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 357
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:51",
+      "numero": "51",
+      "num_articulo_norm": "51",
+      "sha256": "d7d2f3e3f149efb949c08ac0699185a57c8b1abee256064ecda4f48ef3691f4c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 534
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:52",
+      "numero": "52",
+      "num_articulo_norm": "52",
+      "sha256": "a89e6d8f423609f0e8a587bd1cf77e38354ed527842f4d8b45df9d3e3fb9e751",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 798
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:53",
+      "numero": "53",
+      "num_articulo_norm": "53",
+      "sha256": "afa5521c8030f1d4e523f057ee1342ef4a400c3c5e4c114ab8330d9215b3378d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 256
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:54",
+      "numero": "54",
+      "num_articulo_norm": "54",
+      "sha256": "61c5660d8f38f28d181f41bece5889ef099cce283d091c87928c8d16a4b7a041",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 308
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:55",
+      "numero": "55",
+      "num_articulo_norm": "55",
+      "sha256": "08e8be519b8011853da8d2f0c9ac1f87a4c8c6b10cbd43b7ccc5c671d2403168",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 584
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:56",
+      "numero": "56",
+      "num_articulo_norm": "56",
+      "sha256": "60b0a81264ee6ea588792b5c66b48cd0f6f8dd33867368c0ccaa66e7eecb49d9",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 541
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:57",
+      "numero": "57",
+      "num_articulo_norm": "57",
+      "sha256": "5839841dac91085866999e1dbba8983c3c5ad726bdf960fa61c2f9f6c1cb970d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 363
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:58",
+      "numero": "58",
+      "num_articulo_norm": "58",
+      "sha256": "ba18fbc643aa560e4700238b062fc9f1d5207518614df7fe0781c38837f13e18",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 594
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:59",
+      "numero": "59",
+      "num_articulo_norm": "59",
+      "sha256": "bdc7bbbb38a9c59fd9a1e59022e5bd1f15224e5d5d05b8a8daba322edf675d10",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 343
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:60",
+      "numero": "60",
+      "num_articulo_norm": "60",
+      "sha256": "7a97f4ee435e7b81d33d89a1b2aca8597edeae9c20bae4ff83456d68c51c1e3e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 480
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:61",
+      "numero": "61",
+      "num_articulo_norm": "61",
+      "sha256": "86e65edcf3f3bc8d15824afeb5ae5b6b9e6a972fcb1c6bf606067caeb7cc9d3a",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 350
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:62",
+      "numero": "62",
+      "num_articulo_norm": "62",
+      "sha256": "b875bec49304dcccf6d001ff45e5dba95c1c485e63aa9cdae10152c60813e012",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1444
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:63",
+      "numero": "63",
+      "num_articulo_norm": "63",
+      "sha256": "2f3ce8aa4b373b629de89178317d5c6b3483809ee778e9c4dc60ea2b52d46a0f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 547
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:64",
+      "numero": "64",
+      "num_articulo_norm": "64",
+      "sha256": "705498d5394331759c173d47d147af32e28b2590e0f02e362ef2ad30b51518e2",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 476
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:65",
+      "numero": "65",
+      "num_articulo_norm": "65",
+      "sha256": "763ff2a334f0d0d1ed357920617f70e80642579030648ff63e41396bac1feb14",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 117
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:66",
+      "numero": "66",
+      "num_articulo_norm": "66",
+      "sha256": "d866d9b0bf8b5348e983edba96c70017ce911d86a1cdddd9f8d4147652f7a4ed",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 223
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:66-TEXTO-1987",
+      "numero": "66",
+      "num_articulo_norm": null,
+      "sha256": "c3c0acf27f9a5893bff8c9e5d9098feee2789d8f6d376ddbf443fb356498263f",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 71
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:67",
+      "numero": "67",
+      "num_articulo_norm": "67",
+      "sha256": "2b9416bffb816e0b2196b2c4941129eb51c971296738f7c53ac3767c8cc7e1e1",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 171
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:68",
+      "numero": "68",
+      "num_articulo_norm": "68",
+      "sha256": "630c087dc38ad82023b0d5d34caad4e4dff2afa31ee8cb559ba37aff11ef349c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 303
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:69",
+      "numero": "69",
+      "num_articulo_norm": "69",
+      "sha256": "3df3934705adbb69770de14e4ec8f8f0ab83d2d247984e5f1b8943b2351fb602",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 192
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:70",
+      "numero": "70",
+      "num_articulo_norm": "70",
+      "sha256": "853770419713f4090cef92660d622b6d49229c0555543a68dc63ecbe163b9be1",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 1453
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:71",
+      "numero": "71",
+      "num_articulo_norm": "71",
+      "sha256": "0fd0480197d1b077aaf1841229fb381154166758216b1c06c4755d4fb2895b3b",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 375
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:72",
+      "numero": "72",
+      "num_articulo_norm": "72",
+      "sha256": "31d32326d8a5b3e03f6223e0023bf83e2034f45acd4cec3a7b25bac3429609de",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 191
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:73",
+      "numero": "73",
+      "num_articulo_norm": "73",
+      "sha256": "8df1a1d0a6ae10310428c4143f6e31a26ca9e12b7cd0c0892068a2b65c18bcc7",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 161
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:74",
+      "numero": "74",
+      "num_articulo_norm": "74",
+      "sha256": "93ea80775a9bf83b6d57ea6fa58f1f54ec84f86f1e2e73aba906ed20121098e4",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 986
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:75",
+      "numero": "75",
+      "num_articulo_norm": "75",
+      "sha256": "8781c449d5db1e4b692c0c8124836cd0d1f849768e0771c2d3ecb02b46ee1284",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 436
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:76",
+      "numero": "76",
+      "num_articulo_norm": "76",
+      "sha256": "7d6f2a88321c9c6107a11d90b8df9b551cea30172d45bc4711a192889815955d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 250
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:76-TEXTO-1987",
+      "numero": "76",
+      "num_articulo_norm": null,
+      "sha256": "c7e86e566a7521390fe65cd9a7086953932e4e45eadc57995daa3d3d468d2b76",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 233
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:77",
+      "numero": "77",
+      "num_articulo_norm": "77",
+      "sha256": "11fb36a976fa8236471c62326839023717b19cf8012a1c6a2160e51a06dd2022",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 255
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:78",
+      "numero": "78",
+      "num_articulo_norm": "78",
+      "sha256": "7f59724520126d7396fc8a64c234c02dc14e0abb9b92417c80344ef7bfc59b75",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 127
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:79",
+      "numero": "79",
+      "num_articulo_norm": "79",
+      "sha256": "be02ae9ff97a31e113e286591720c09733539188d7eca3426f122e5a08b0b641",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 215
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:80",
+      "numero": "80",
+      "num_articulo_norm": "80",
+      "sha256": "ab510ca04b3a1b4b786bc4f436e036600c43773841f82968614c842d21966cef",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 664
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:81",
+      "numero": "81",
+      "num_articulo_norm": "81",
+      "sha256": "9859a7785287927ae027943100fc9f7b3d18347fc018d2183cee86f1c36573a0",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 286
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:82",
+      "numero": "82",
+      "num_articulo_norm": "82",
+      "sha256": "1eaf05c9278fbe711e02c6ab221b2e6d07af4837f0a056925d03f265ee834665",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 649
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:82-TEXTO-1987",
+      "numero": "82",
+      "num_articulo_norm": null,
+      "sha256": "3d046add4987e7426bd559903e1dc6958fbac4eb3b5b989c607d896c6ddd3b58",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 652
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:83",
+      "numero": "83",
+      "num_articulo_norm": "83",
+      "sha256": "359bf31205ece1b77f78872eb486e847ac575d2b4f80b27dd4bb499c8cf37574",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 224
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:84",
+      "numero": "84",
+      "num_articulo_norm": "84",
+      "sha256": "c651777217183c6b6df9683d9458d795dbee0bb2d7ed0bedbd14b143780d2cb6",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 129
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:85",
+      "numero": "85",
+      "num_articulo_norm": "85",
+      "sha256": "d9f8a750dafded96cb38d50e822262691d0c345bbcb9b1cb7edbc92fa0ebeba4",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 382
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:86",
+      "numero": "86",
+      "num_articulo_norm": "86",
+      "sha256": "f6cd690ce250979581e4864e8ed16a5c575f8e5d0f62f589236f09349998bf43",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 448
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:87",
+      "numero": "87",
+      "num_articulo_norm": "87",
+      "sha256": "24314798e5561749a296202cb0788a43846b02f6b2386cdd16288bbc6e7da328",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 811
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:88",
+      "numero": "88",
+      "num_articulo_norm": "88",
+      "sha256": "a78675a67ced548adb9d27dcbc3292853cb8a26edee9969b2a5782eb0ac61dbf",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 242
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:89",
+      "numero": "89",
+      "num_articulo_norm": "89",
+      "sha256": "4c7abd2e1a0f333abf27c92cf30b4e5be5223fec0b2930334213c3c0aeb1558c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 91
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:90",
+      "numero": "90",
+      "num_articulo_norm": "90",
+      "sha256": "4a907c8b99df2fb270edf55a1141f3d2e4c0638b40386c179fb5921e69619e6a",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 228
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:91",
+      "numero": "91",
+      "num_articulo_norm": "91",
+      "sha256": "c1711c4e17c7b9242305f84bc933e9aa848fca81c6ef0a7d6b1b84df87a35075",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 201
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:92",
+      "numero": "92",
+      "num_articulo_norm": "92",
+      "sha256": "bcb68cd42b2f6e3057c4a352436d01c527e8502ac661d2d0e07066b7546f6fb2",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 172
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:93",
+      "numero": "93",
+      "num_articulo_norm": "93",
+      "sha256": "0cf2186a1383d01fa607b98150b8307ed074e045d9d98e6500a6084264829acc",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 701
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:94",
+      "numero": "94",
+      "num_articulo_norm": "94",
+      "sha256": "9823b8a28e708b6a704b5a2281659b0e0221d895306bc1436391d64e63724696",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 398
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:95",
+      "numero": "95",
+      "num_articulo_norm": "95",
+      "sha256": "69c1bee3c045c40c0d3070b54b25404eb8fd4a1a2d8acbc9961783f7296f6059",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 187
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:96",
+      "numero": "96",
+      "num_articulo_norm": "96",
+      "sha256": "81d21064c43ba5bdcd2e53a19de2576b231164e3570fe9ea1450e1824a880c9d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 575
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:97",
+      "numero": "97",
+      "num_articulo_norm": "97",
+      "sha256": "ec2d22756212e613109b54be8f658b07acc10d513ba5927e321280b283b2d4e3",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 626
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:98",
+      "numero": "98",
+      "num_articulo_norm": "98",
+      "sha256": "ab0f59f42d006b51a9715884f7b3aee559ecddf0d92aca0887bafad3af06b80a",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 356
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:99",
+      "numero": "99",
+      "num_articulo_norm": "99",
+      "sha256": "b8cd5e8919c9ff054bdf8a31575a2e3d054ba83933993967f1ccae5fb3c6c365",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 674
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:100",
+      "numero": "100",
+      "num_articulo_norm": "100",
+      "sha256": "f9e19e4673907106cb86edcfc2002df7a4a1d99929187a5709d996f4eb02912b",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 303
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:100-TEXTO-1987",
+      "numero": "100",
+      "num_articulo_norm": null,
+      "sha256": "8941c0cad698672397133c48fd79dd6320b1868387ac9c45a287f85996b0921c",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 254
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:101",
+      "numero": "101",
+      "num_articulo_norm": "101",
+      "sha256": "d803cda5fb802e66610d5a39d8bd3ecd713cdb1b9da9fcfa55812d47e93caa17",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 503
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:102",
+      "numero": "102",
+      "num_articulo_norm": "102",
+      "sha256": "e1250016665d3be18f61694b6c7458e444dc6efc95f5a30e2803bae7435a4b3c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 649
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:103",
+      "numero": "103",
+      "num_articulo_norm": "103",
+      "sha256": "97af0f39b320d973e36706a410aefeb95d4e4a48ccfc3f89d38ac3ab426838eb",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 352
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:104",
+      "numero": "104",
+      "num_articulo_norm": "104",
+      "sha256": "db4d0ce77d9a69eab7ed558f130c9522ad90d7b12b3cd0e613a12cf65306b85f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 330
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:105",
+      "numero": "105",
+      "num_articulo_norm": "105",
+      "sha256": "e4c5356de15bd644c34864fcd6fc971793a868af48c748e3371fd716865d5e5e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 203
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:106",
+      "numero": "106",
+      "num_articulo_norm": "106",
+      "sha256": "163abe9ac84832995745edc20e260515fa3e60108be7e50dadbc42650f2a7c4a",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 252
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:107",
+      "numero": "107",
+      "num_articulo_norm": "107",
+      "sha256": "fca5c7f0becec063e9851e6b123c98da7bbe7628aafff31b7aa35a7e42c1c857",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 216
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:108",
+      "numero": "108",
+      "num_articulo_norm": "108",
+      "sha256": "5c0acd6335fcd2a5bcef0679005b81bb63c6c75b71ceb3de6c251cb63e2e1e24",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 146
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:109",
+      "numero": "109",
+      "num_articulo_norm": "109",
+      "sha256": "e08a75b57aa7a6a593478dda956253de0e0897aa531d1eb40e5c748f552021b6",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 436
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:110",
+      "numero": "110",
+      "num_articulo_norm": "110",
+      "sha256": "c530d1424ae20d5d1322e3976bf63306854d54520dacff7fda325a8ac57c2d5f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 81
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:111",
+      "numero": "111",
+      "num_articulo_norm": "111",
+      "sha256": "87b9fe04aae6e33801236951e784d3720f835cdf24d95bd54bb3980da7a1f0ec",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 75
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:112",
+      "numero": "112",
+      "num_articulo_norm": "112",
+      "sha256": "ad52c035932d6948986744a40a965f914793575d12d79b32a54eaa63fede8bcb",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 602
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:113",
+      "numero": "113",
+      "num_articulo_norm": "113",
+      "sha256": "c4218907aef48417d1115de37194bc3a0b7566f729a82be29857e4253f01749c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 244
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:114",
+      "numero": "114",
+      "num_articulo_norm": "114",
+      "sha256": "60bd4a288fb6f4a55e7339b34c8f043e42433883c3d22ce403206486176ec297",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 170
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:115",
+      "numero": "115",
+      "num_articulo_norm": "115",
+      "sha256": "bd4a4e53a5437cf5d940e292af340ae95968a27bc5d91ebd1737311f5f6d9993",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 161
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:116",
+      "numero": "116",
+      "num_articulo_norm": "116",
+      "sha256": "1777edb077cd6a02441559b0a249590b4d7e588cca6d00fbdaf01b81b3f4c795",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 117
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:117",
+      "numero": "117",
+      "num_articulo_norm": "117",
+      "sha256": "eefede8c3080a96a6288d05bb754224e3f09c7f15d2a444c1b1b505a1ca7b77a",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 168
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:118",
+      "numero": "118",
+      "num_articulo_norm": "118",
+      "sha256": "82eb062f6733803a21482df7b2b27b3c23cfdc370b24312772319148795a1346",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 79
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:119",
+      "numero": "119",
+      "num_articulo_norm": "119",
+      "sha256": "9c12e1edb68525ded3fcdb505cd45246f2e7f4bffb497126e4f68b0719fbe581",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 85
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:120",
+      "numero": "120",
+      "num_articulo_norm": "120",
+      "sha256": "916b52365f180ea9a94fd78a489db951443bce2898ef3b22353b641878a8e934",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 180
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:121",
+      "numero": "121",
+      "num_articulo_norm": "121",
+      "sha256": "51af5aef4c8ac05571da51c38372d48495d6e93cf3640e41eec2f401da691d6c",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 118
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:122",
+      "numero": "122",
+      "num_articulo_norm": "122",
+      "sha256": "1656f1de623286ad8d9ecd65844e28f293b524f132319df92d091a3645bd09e5",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 318
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:123",
+      "numero": "123",
+      "num_articulo_norm": "123",
+      "sha256": "26531b164cbbb999f9295f8fc5fdf6a06400f21e23bd374f4824c383e4465a97",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 403
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:124",
+      "numero": "124",
+      "num_articulo_norm": "124",
+      "sha256": "493f036dbafcaf7ac741c81c2992da561ee33b65c3512afade81ffabaef91c59",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 690
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:124-TEXTO-1987",
+      "numero": "124",
+      "num_articulo_norm": null,
+      "sha256": "774de2dc82941b4c329a0c7894ff253918862ec136eaacc41b69a85773482ed0",
+      "vigencia": "DEROGADO",
+      "rol": "CONTEXT",
+      "largo": 680
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:125",
+      "numero": "125",
+      "num_articulo_norm": "125",
+      "sha256": "1bdf6fb4d5e67209f75e84313038017f9cb157b9d45e1b5737ba61fd65a1099e",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 196
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:126",
+      "numero": "126",
+      "num_articulo_norm": "126",
+      "sha256": "3aab272fef4187118c65eada647d2ec3f3ae5617a538e06f76d6f8bd0ae3124f",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 327
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:127",
+      "numero": "127",
+      "num_articulo_norm": "127",
+      "sha256": "e29ec9b914aacce942f4277b142b721f2298fcb1b54ca21620ab9e4f81edb4de",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 943
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:128",
+      "numero": "128",
+      "num_articulo_norm": "128",
+      "sha256": "2ae1dccbdfdf6a31fbf210ef83ada95819895e570066bf03d2e27e60becd505d",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 237
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:129",
+      "numero": "129",
+      "num_articulo_norm": "129",
+      "sha256": "d044604a86a76ca62da8d486147156e702b3664b629574eefd43cece6c65a0f4",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 654
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:130",
+      "numero": "130",
+      "num_articulo_norm": "130",
+      "sha256": "2ee98c1f4617cd630171b0263ae843765235b6d04e842a977ace2fbb3fea3010",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 179
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:131",
+      "numero": "131",
+      "num_articulo_norm": "131",
+      "sha256": "b1409f79a67322a7519c7196716d698657f984163d30f259b9afdc0e36379984",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 105
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:132",
+      "numero": "132",
+      "num_articulo_norm": "132",
+      "sha256": "de82d0ab0fcbcbdc2eb62e91f811574732e2ef2847aaf917d4d377027ee34458",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 823
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:133",
+      "numero": "133",
+      "num_articulo_norm": "133",
+      "sha256": "7189bda241d1952cef47b540d69d2c1663229d8d25145e722737954369e2a546",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 474
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:134",
+      "numero": "134",
+      "num_articulo_norm": "134",
+      "sha256": "aee2edcaa46fa5d9805249bf90db60340ffcfc4f1621933697e1fbf2bb158008",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 151
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:135",
+      "numero": "135",
+      "num_articulo_norm": "135",
+      "sha256": "0cacd0f96b9aa253b77ed7778165590f27a29913d13faaed03271a1974d798d8",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 328
+    },
+    {
+      "id": "OLA18_JCA_1987_01:LEY_JURISDICCION_CONTENCIOSO_ADMINISTRATIVO:136",
+      "numero": "136",
+      "num_articulo_norm": "136",
+      "sha256": "1e29e0c73a047e07bab55445ffa4703a381a0e9a17a386215f4e4d18a3099100",
+      "vigencia": "VIGENTE",
+      "rol": "PRIMARY",
+      "largo": 299
+    }
+  ]
+}
