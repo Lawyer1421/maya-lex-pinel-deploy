@@ -49,7 +49,7 @@ const casos: [string, string, string[]][] = [
 
   // Ley con calificador propio: específica, no se extiende el ámbito
   ['Según la ley notarial hondureña, ¿qué procede?', 'SPECIFIC_UNRESOLVED', []],
-  ['Según la ley de adopciones, ¿qué procede?', 'SPECIFIC_UNRESOLVED', []],
+  ['Según la ley de adopciones, ¿qué procede?', 'SPECIFIC_RESOLVED', ['LEY_ESPECIAL_ADOPCIONES']],
   ['Según el decreto hondureño, ¿qué procede?', 'NONE', []],
 
   // B1 — seis consultas reproducidas por el auditor: temáticas, sin referencia específica
@@ -109,7 +109,7 @@ const casos: [string, string, string[]][] = [
   ['Según la resolución de la sociedad, ¿qué procede?', 'NONE', []],
   ['El acuerdo de la sociedad obliga a los socios.', 'NONE', []],
   ['acuerdo de la hipoteca sobre el inmueble', 'NONE', []],
-  ['Ley Especial de Adopciones de 2018', 'SPECIFIC_UNRESOLVED', []],
+  ['Ley Especial de Adopciones de 2018', 'SPECIFIC_RESOLVED', ['LEY_ESPECIAL_ADOPCIONES']],
   // Referencia pendiente junto a una resuelta: el decreto no verificado sigue pendiente
   ['Código Penal y decreto 999-2099', 'SPECIFIC_UNRESOLVED', ['CODIGO_PENAL']],
   // Decreto verificado para el Código Penal: no es referencia pendiente

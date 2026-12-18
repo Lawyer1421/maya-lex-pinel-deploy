@@ -254,6 +254,9 @@ const RE_INSTRUMENTO: Array<[InstrumentoNormalizado, RegExp]> = [
   // lookbehind. Un reglamento extranjero («… de Guatemala») queda sin identidad por NO_EXTRANJERA.
   ['REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS', new RegExp(String.raw`(?:reglamento\s+(?:general\s+)?del?\s+registro\s+de\s+garant[ií]as\s+mobiliarias|${CONECTOR_RLMUN}ley\s+de\s+garant[ií]as\s+mobiliarias)\b${NO_EXTRANJERA}`, 'i')],
   ['LEY_GARANTIAS_MOBILIARIAS', new RegExp(String.raw`(?<!${CONECTOR_RLMUN})ley\s+de\s+garant[ií]as\s+mobiliarias\b${NO_EXTRANJERA}`, 'i')],
+  // Corrección de identidad (2026-12-18): la Ley Especial de Adopciones (D.102-2018, OLA 11) ya estaba en producción como V5 pero el detector exacto no la
+  // conocía. Con o sin «Especial». NO_EXTRANJERA deja sin identidad una ley homónima de otro país («… de España»).
+  ['LEY_ESPECIAL_ADOPCIONES', new RegExp(String.raw`ley\s+(?:especial\s+)?de\s+adopciones\b${NO_EXTRANJERA}`, 'i')],
 ];
 
 /** Detecta el instrumento normativo específico que el usuario mencionó explícitamente, o null si no lo hizo. */
