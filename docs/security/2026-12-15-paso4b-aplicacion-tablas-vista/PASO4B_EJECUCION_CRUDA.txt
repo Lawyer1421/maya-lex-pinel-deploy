@@ -1,0 +1,1400 @@
+===== FASE A FRESCA (solo lectura, PASO4B_PRE_Y_POST_SOLO_LECTURA.sql) =====
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "db": "postgres",
+    "huella_v5": 360,
+    "bv": "92658",
+    "backup_ola18": "92513",
+    "backup_jca": "0",
+    "ff": "9",
+    "ff_huella": "d3ac8ca216813840e9ef9ed7f440a806",
+    "n_buscar": 5,
+    "n_luna": 2
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "buscar_biblioteca_v2(vector,text,text,integer,boolean)",
+    "md5_prosrc": "ad99a36b16681b09dc5a4a9f054422d6",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "buscar_biblioteca_v3(vector,text,text,integer,boolean,text)",
+    "md5_prosrc": "014170b079719e734134dee986f7b28b",
+    "secdef": false,
+    "proconfig": "{\"search_path=public, pg_temp\",hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "buscar_biblioteca(vector,text,text,integer)",
+    "md5_prosrc": "ef294dd346afbc6d28f9557385c05045",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "buscar_conocimiento_comunidad(vector,text,text,integer)",
+    "md5_prosrc": "ea4914173f890a68135438493325ed09",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "buscar_plantilla(vector,text,integer)",
+    "md5_prosrc": "8a5aa42c3b16939bd1fb4943f941f368",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "luna_liquidar_costo(date,text,bigint)",
+    "md5_prosrc": "259ac59b9598c2ba2fd1d4aa36064288",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "funcion": "luna_reservar_costo(date,text,bigint,bigint)",
+    "md5_prosrc": "415f29ee765333cef7ae16cd7bbc4399",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "billing_duplicate_attempts",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "0"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "billing_state_transitions",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "34"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "billing_verification_attempts",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "3"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "consultas",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "167"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "feature_flags",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": true,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,auditor_devops_ro=r/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=rDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "9"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "luna_costos_diarios",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 0,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "0"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "paypal_events",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "71"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "plantillas_juridicas",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "49"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "queries_log",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "92"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "subscriptions",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "13"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "v_biblio_posible_anon_erronea",
+    "tipo": "vista",
+    "owner": "postgres",
+    "rls": false,
+    "force_rls": false,
+    "n_politicas": 0,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": "edb8be5343c6f425044574dd08274304",
+    "n_filas": null
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "objeto": "vectores_conocimiento",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "authenticated_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "0"
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "rol_creador": "postgres",
+    "esquema": "public",
+    "tipo": "f",
+    "acl_catalogo": "{postgres=X/postgres}",
+    "acl_ordenado": "postgres=X/postgres"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "rol_creador": "postgres",
+    "esquema": "public",
+    "tipo": "r",
+    "acl_catalogo": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}",
+    "acl_ordenado": "anon=Dxtm/postgres,authenticated=Dxtm/postgres,postgres=arwdDxtm/postgres,service_role=Dxtm/postgres"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "rol_creador": "postgres",
+    "esquema": "public",
+    "tipo": "S",
+    "acl_catalogo": "{postgres=rwU/postgres}",
+    "acl_ordenado": "postgres=rwU/postgres"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "rol_creador": "supabase_admin",
+    "esquema": "public",
+    "tipo": "f",
+    "acl_catalogo": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+    "acl_ordenado": "anon=X/supabase_admin,authenticated=X/supabase_admin,postgres=X/supabase_admin,service_role=X/supabase_admin"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "rol_creador": "supabase_admin",
+    "esquema": "public",
+    "tipo": "r",
+    "acl_catalogo": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+    "acl_ordenado": "anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,postgres=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "rol_creador": "supabase_admin",
+    "esquema": "public",
+    "tipo": "S",
+    "acl_catalogo": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+    "acl_ordenado": "anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,postgres=rwU/supabase_admin,service_role=rwU/supabase_admin"
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:52:29.612829",
+    "auditor_rolcanlogin": true,
+    "feature_flags_tiene_auditor": true,
+    "auditor_select_ff": true,
+    "auditor_en_nspacl": true,
+    "public_nspacl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner,auditor_devops_ro=U/pg_database_owner}"
+  }
+]
+ROLLBACK
+
+===== FASE B (--simular --desde 3 --hasta 3, URL ficticia, sin conexión) =====
+Plan SEGURIDAD_PASO2C · SEC_PASO2C_PERMISOS → prod (thgrhueckkjdutjvcufp):
+  3. ../migrations/20261211120200_paso4b_harden_tables_view_defaults.sql  sha256 ca8373c77730affc3a197ebe62363456647888cc01ae6b22f2f01945acf7101f  [firma CLO verificada]
+--simular: no se conecta.
+EXIT_CODE=0
+
+===== FASE C (aplicación real, orden 3 del manifiesto) =====
+UTC_INICIO: 2026-12-16 16:55:26.035 UTC
+Plan SEGURIDAD_PASO2C ┬À SEC_PASO2C_PERMISOS ÔåÆ prod (thgrhueckkjdutjvcufp):
+  3. ../migrations/20261211120200_paso4b_harden_tables_view_defaults.sql  sha256 ca8373c77730affc3a197ebe62363456647888cc01ae6b22f2f01945acf7101f  [firma CLO verificada]
+ÔåÆ ../migrations/20261211120200_paso4b_harden_tables_view_defaults.sql
+UTC_FIN:    2026-12-16 16:55:29.839 UTC
+EXIT_CODE=0
+
+===== FASE D (postcheck solo lectura, mismo archivo SQL) =====
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "db": "postgres",
+    "huella_v5": 360,
+    "bv": "92658",
+    "backup_ola18": "92513",
+    "backup_jca": "0",
+    "ff": "9",
+    "ff_huella": "d3ac8ca216813840e9ef9ed7f440a806",
+    "n_buscar": 5,
+    "n_luna": 2
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "buscar_biblioteca_v2(vector,text,text,integer,boolean)",
+    "md5_prosrc": "ad99a36b16681b09dc5a4a9f054422d6",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "buscar_biblioteca_v3(vector,text,text,integer,boolean,text)",
+    "md5_prosrc": "014170b079719e734134dee986f7b28b",
+    "secdef": false,
+    "proconfig": "{\"search_path=public, pg_temp\",hnsw.iterative_scan=relaxed_order,hnsw.max_scan_tuples=10000}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "buscar_biblioteca(vector,text,text,integer)",
+    "md5_prosrc": "ef294dd346afbc6d28f9557385c05045",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "buscar_conocimiento_comunidad(vector,text,text,integer)",
+    "md5_prosrc": "ea4914173f890a68135438493325ed09",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "buscar_plantilla(vector,text,integer)",
+    "md5_prosrc": "8a5aa42c3b16939bd1fb4943f941f368",
+    "secdef": false,
+    "proconfig": "NULL",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "luna_liquidar_costo(date,text,bigint)",
+    "md5_prosrc": "259ac59b9598c2ba2fd1d4aa36064288",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "funcion": "luna_reservar_costo(date,text,bigint,bigint)",
+    "md5_prosrc": "415f29ee765333cef7ae16cd7bbc4399",
+    "secdef": true,
+    "proconfig": "{\"search_path=pg_catalog, pg_temp\"}",
+    "proacl_ordenado": "postgres=X/postgres,service_role=X/postgres",
+    "owner": "postgres",
+    "public_exec": false,
+    "anon_exec": false,
+    "authenticated_exec": false,
+    "service_role_exec": true
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "billing_duplicate_attempts",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "0"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "billing_state_transitions",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "34"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "billing_verification_attempts",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "3"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "consultas",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "167"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "feature_flags",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": true,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "auditor_devops_ro=r/postgres,postgres=arwdDxtm/postgres,service_role=rDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "9"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "luna_costos_diarios",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 0,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "",
+    "md5_definicion_vista": null,
+    "n_filas": "0"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "paypal_events",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "71"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "plantillas_juridicas",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "49"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "queries_log",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "92"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "subscriptions",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "13"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "v_biblio_posible_anon_erronea",
+    "tipo": "vista",
+    "owner": "postgres",
+    "rls": false,
+    "force_rls": false,
+    "n_politicas": 0,
+    "reloptions": "{security_invoker=true}",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": "edb8be5343c6f425044574dd08274304",
+    "n_filas": null
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "objeto": "vectores_conocimiento",
+    "tipo": "tabla",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "n_politicas": 1,
+    "reloptions": "NULL",
+    "relacl_ordenado": "postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres",
+    "anon_privs": "",
+    "authenticated_privs": "",
+    "service_role_privs": "SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN",
+    "md5_definicion_vista": null,
+    "n_filas": "0"
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "rol_creador": "postgres",
+    "esquema": "public",
+    "tipo": "f",
+    "acl_catalogo": "{postgres=X/postgres}",
+    "acl_ordenado": "postgres=X/postgres"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "rol_creador": "postgres",
+    "esquema": "public",
+    "tipo": "r",
+    "acl_catalogo": "{postgres=arwdDxtm/postgres,service_role=Dxtm/postgres}",
+    "acl_ordenado": "postgres=arwdDxtm/postgres,service_role=Dxtm/postgres"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "rol_creador": "postgres",
+    "esquema": "public",
+    "tipo": "S",
+    "acl_catalogo": "{postgres=rwU/postgres}",
+    "acl_ordenado": "postgres=rwU/postgres"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "rol_creador": "supabase_admin",
+    "esquema": "public",
+    "tipo": "f",
+    "acl_catalogo": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+    "acl_ordenado": "anon=X/supabase_admin,authenticated=X/supabase_admin,postgres=X/supabase_admin,service_role=X/supabase_admin"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "rol_creador": "supabase_admin",
+    "esquema": "public",
+    "tipo": "r",
+    "acl_catalogo": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+    "acl_ordenado": "anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,postgres=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin"
+  },
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "rol_creador": "supabase_admin",
+    "esquema": "public",
+    "tipo": "S",
+    "acl_catalogo": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+    "acl_ordenado": "anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,postgres=rwU/supabase_admin,service_role=rwU/supabase_admin"
+  }
+]
+ROLLBACK
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "transaction_read_only": "on",
+    "ts_utc": "2026-12-16 16:55:32.437833",
+    "auditor_rolcanlogin": true,
+    "feature_flags_tiene_auditor": true,
+    "auditor_select_ff": true,
+    "auditor_en_nspacl": true,
+    "public_nspacl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner,auditor_devops_ro=U/pg_database_owner}"
+  }
+]
+ROLLBACK
+
+===== MONITOREO §9 POST-4a · pg_stat_statements por rol (solo lectura) =====
+BEGIN
+[
+  {
+    "transaction_read_only": "on"
+  }
+]
+[
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2246",
+    "query_resumen": "EXPLAIN (ANALYZE, FORMAT JSON) SELECT r.id, r.similarity FROM public.buscar_biblioteca_v3((SELECT embedding FROM public.biblioteca_vectores WHERE id = $1), $4, "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2224",
+    "query_resumen": "EXPLAIN (ANALYZE, FORMAT JSON) SELECT r.id, r.similarity FROM public.buscar_biblioteca_v2((SELECT embedding FROM public.biblioteca_vectores WHERE id = $1), $4, "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "807",
+    "query_resumen": "SELECT r.id, r.similarity FROM public.buscar_biblioteca_v2((SELECT embedding FROM public.biblioteca_vectores WHERE id = $1), $4, $5, $2::int, $3::boolean) r"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "686",
+    "query_resumen": "SELECT r.id, r.similarity FROM public.buscar_biblioteca_v3((SELECT embedding FROM public.biblioteca_vectores WHERE id = $1), $4, $5, $2::int, $3::boolean, $6) r"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "7",
+    "query_resumen": "REVOKE ALL ON FUNCTION public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text) FROM PUBLIC, anon, authenticated"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "7",
+    "query_resumen": "GRANT EXECUTE ON FUNCTION public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text) TO service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "6",
+    "query_resumen": "SELECT jsonb_build_object( $1,$2,$3, now(), $4, current_setting($5), $6, jsonb_build_object( $7, (SELECT count(*) FROM public.biblioteca_vectores), $8, (SELECT "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "4",
+    "query_resumen": "SELECT * FROM buscar_biblioteca_v2($1::vector, $2, $3, $4, $5)"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "4",
+    "query_resumen": "with q(n,cod,solo,e) as (values ($1,$2,$3,$4::vector), ($5,$6,$7,$8::vector), ($9,$10,$11,$12::vector), ($13,$14,$15,$16::vector)), p as ( select q.n, q.cod, q."
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "3",
+    "query_resumen": "CREATE OR REPLACE FUNCTION public.buscar_biblioteca_v3( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL::text, limite integer DE"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "3",
+    "query_resumen": "SELECT jsonb_build_object( $1,$2,$3, now(), $4, current_setting($5), $6, current_setting($7, $8), $9, (SELECT count(*) FROM public.biblioteca_vectores), $10, (S"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "3",
+    "query_resumen": "SELECT num_articulo, fuente, fuente_tipo, jurisdiccion, es_norma_vigente, similarity FROM buscar_biblioteca_v2( (SELECT embedding FROM biblioteca_vectores WHERE"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "3",
+    "query_resumen": "CREATE OR REPLACE FUNCTION public.buscar_biblioteca_v3( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL::text, limite integer DE"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "DO $post$ DECLARE c3 text[]; v2_despues text; BEGIN IF (SELECT md5(prosrc) FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v3(vector, text, text, integer, bo"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "SELECT jsonb_build_object($1,$2,$3, now(), $4, current_setting($5), $6, current_setting($7), $8, (SELECT jsonb_agg(jsonb_build_object($9, q.n, $10, q.id, $11, $"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "DO $pre$ DECLARE v text; b3 text; BEGIN SELECT extversion INTO v FROM pg_extension WHERE extname = 'vector'; IF v IS NULL OR string_to_array(split_part(v, '-', "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "CREATE OR REPLACE FUNCTION public.buscar_biblioteca_v2( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL::text, limite integer DE"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "-- Q2-v3 ┬À LISTAS del pool vigente (ÔÇª, 20, true) y conteo del pool general (ÔÇª, 25, false) de buscar_biblioteca_v3 para las 30 consultas FIJADAS (ids de Q1). SOL"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "explain (analyze, timing on, summary on, format text) select count(*) from public.buscar_biblioteca_v2( (select e.embedding from public.biblioteca_vectores e wh"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "SELECT * FROM buscar_biblioteca( (SELECT embedding FROM biblioteca_vectores WHERE id = $1), $2, $3, $4 )"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "with mats as (select distinct materia from public.biblioteca_vectores where coleccion=$1 and revision_pendiente=$2), ids as (select x.id from mats m cross join "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "2",
+    "query_resumen": "-- Q2-v2 ┬À LISTAS del pool vigente (ÔÇª, 20, true) y conteo del pool general (ÔÇª, 25, false) de buscar_biblioteca_v2 para las 30 consultas FIJADAS (ids de Q1). SOL"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $post$ BEGIN IF (SELECT md5(prosrc) FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v2(vector, text, text, integer, boolean)'::regprocedure) NOT IN ('ad99"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "-- ETAPA 1 (antes del rerank) ÔÇö recuperaci├│n amplia real, misma RPC y mismos -- par├ímetros que buscarEnSupabase() usa en producci├│n (RETRIEVAL_WIDE_K=25). -- Co"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with exacta as ( select n, r.id, r.es_norma_vigente, r.hash_contenido from generate_series($1, $2) n left join lateral public.resolver_articulo_exacto($3, n::te"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with q(k, v) as (values ($1, $2::vector), ($3, $4::vector), ($5, $6::vector), ($7, $8::vector), ($9, $10::vector)) select json_agg(json_build_object($11, k, $12"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $pre$ DECLARE b3 text; BEGIN SELECT md5(prosrc) INTO b3 FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text)'::r"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "REVOKE EXECUTE ON FUNCTION public.buscar_plantilla(public.vector, text, integer) FROM PUBLIC, anon, authenticated"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $post$ DECLARE c2 text[]; c3 text[]; BEGIN IF (SELECT md5(prosrc) FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v2(vector, text, text, integer, boolean)"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "grant execute on function buscar_conocimiento_comunidad to service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "SELECT tipo_instrumento, titulo, similarity FROM buscar_plantilla($1::vector, $2, $3)"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "select num_articulo, fuente_tipo, jurisdiccion, es_norma_vigente, round(similarity::numeric,$1) as similarity, left(contenido,$2) as muestra from buscar_bibliot"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "SELECT num_articulo, es_norma_vigente, similarity FROM buscar_biblioteca_v2( (SELECT embedding FROM biblioteca_vectores WHERE num_articulo = $1 AND fuente = $2 "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with mats as (select distinct materia from public.biblioteca_vectores where coleccion=$1 and revision_pendiente=$2), ids as (select x.id, m.materia from mats m "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "create or replace function buscar_plantilla( query_embedding vector(384), tipo_filtro text default null, limite int default 3 ) returns table ( id uuid, tipo_in"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "GRANT EXECUTE ON FUNCTION buscar_biblioteca TO service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $pre$ DECLARE b2 text; b3 text; BEGIN SELECT md5(prosrc) INTO b2 FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v2(vector, text, text, integer, boolean)'"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "SELECT current_setting($1) AS transaction_read_only, now() AS ts_utc, (SELECT count(*) FROM pg_extension WHERE extname = $2) AS ext_instalada, (SELECT count(*) "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "CREATE OR REPLACE FUNCTION public.buscar_biblioteca_v3( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL::text, limite integer DE"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "REVOKE EXECUTE ON FUNCTION public.buscar_biblioteca_v2(public.vector, text, text, integer, boolean) FROM PUBLIC, anon, authenticated"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "WITH v AS (SELECT embedding FROM public.biblioteca_vectores WHERE id=$1) SELECT (SELECT count(*) FROM public.biblioteca_vectores l JOIN public.biblioteca_vector"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "-- Diagnostico: la misma consulta SIN filtro de materia, para confirmar la -- hipotesis de interaccion HNSW+filtro (indice global vs. WHERE materia). SELECT cou"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with mats as (select distinct materia from public.biblioteca_vectores where coleccion=$1 and revision_pendiente=$2), ids as ( select x.id, m.materia, $3 tipo fr"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "GRANT EXECUTE ON FUNCTION public.buscar_biblioteca_v2(public.vector, text, text, integer, boolean) TO service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "REVOKE EXECUTE ON FUNCTION public.buscar_biblioteca(public.vector, text, text, integer) FROM PUBLIC, anon, authenticated"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "GRANT EXECUTE ON FUNCTION public.buscar_biblioteca(public.vector, text, text, integer) TO service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "select left(contenido,$1) as muestra, num_articulo, fuente_tipo, jurisdiccion, es_norma_vigente, round(similarity::numeric,$2) as similarity from buscar_bibliot"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "REVOKE EXECUTE ON FUNCTION public.buscar_conocimiento_comunidad(public.vector, text, text, integer) FROM PUBLIC, anon, authenticated"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "GRANT EXECUTE ON FUNCTION public.buscar_plantilla(public.vector, text, integer) TO service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "CREATE OR REPLACE FUNCTION public.buscar_biblioteca_v2( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL, limite integer DEFAULT "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with mats as (select distinct materia from public.biblioteca_vectores where coleccion=$1 and revision_pendiente=$2), ids as (select x.id from mats m cross join "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with q as (select id, embedding e from public.biblioteca_vectores where id in ($1,$2,$3)) select $4||q.id k, (select r.id||$5||round(r.similarity::numeric,$6) f"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "CREATE OR REPLACE FUNCTION public.buscar_biblioteca_v2( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL::text, limite integer DE"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "grant execute on function buscar_plantilla to service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $post$ BEGIN IF (SELECT md5(prosrc) FROM pg_proc WHERE oid = 'public.resolver_articulo_exacto(text, text, integer)'::regprocedure) <> '3773538539da7da81472ab"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $pre$ DECLARE v text; b2 text; b3 text; BEGIN SELECT extversion INTO v FROM pg_extension WHERE extname = 'vector'; IF v IS NULL OR string_to_array(split_part"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "select count(*) resultados, count(*) filter (where x.id like $1) historicas, count(distinct b.id) consultas, min(c.n) min_por_consulta, max(c.n) max_por_consult"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with normal as ( select * from buscar_biblioteca_v2( $1::vector, $2, $3, $4, $5 ) ), vigente as ( select * from buscar_biblioteca_v2( $6::vector, $7, $8, $9, $1"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "-- ÔöÇÔöÇ RPC de b├║squeda ÔÇö SOLO documentos aprobados ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ -- Nunca busca en 'pendiente'/'en_revision'/'rechazado' ÔÇö el WHERE -- estado_moderacion='ap"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "-- ÔöÇÔöÇ RPC de b├║squeda sem├íntica ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ -- Filtro anti-contaminaci├│n: materia_filtro a├¡sla penal/civil dentro -- de la colecci├│n compar"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with r47 as (select id, hash_contenido, es_norma_vigente, left(contenido, $1) ini from public.resolver_articulo_exacto($2, $3, $4)), barrido as (select n, (sele"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "select count(*) as resultados, count(*) filter (where r.id in (select id from public.biblioteca_vectores where metadata ? $1)) as en_cuarentena_devueltos from p"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with mats as (select distinct materia from public.biblioteca_vectores where coleccion=$1 and revision_pendiente=$2), ids as (select x.id, m.materia from mats m "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $pre$ DECLARE r text; b text; BEGIN SELECT md5(prosrc) INTO r FROM pg_proc WHERE oid = 'public.resolver_articulo_exacto(text, text, integer)'::regprocedure; "
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "-- ETAPA 1 real (sin filtro de materia, para obtener el pool completo de 20 -- ante el hallazgo HNSW+filtro documentado aparte) + el fetch forzado de -- solo_no"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "WITH v AS (SELECT embedding FROM public.biblioteca_vectores WHERE id=$1) SELECT (SELECT count(*) FROM public.biblioteca_vectores_ola13_rlmun_1993_01_backup) fil"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "-- Simula exactamente esRegistroNoVigenteExcluido() aplicado sobre el resultado crudo del RPC: -- excluye es_norma_vigente=false AND fuente_tipo='codigo' AND ju"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $paso4a_aserciones$ DECLARE s text; oid_f oid; BEGIN FOREACH s IN ARRAY ARRAY[ 'public.buscar_biblioteca_v2(public.vector, text, text, integer, boolean)', 'p"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $post$ DECLARE v2_despues text; BEGIN IF (SELECT md5(prosrc) FROM pg_proc WHERE oid = 'public.buscar_biblioteca_v3(vector, text, text, integer, boolean, text"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "with base as ( select id, materia, coleccion, revision_pendiente, embedding, row_number() over (partition by coleccion, revision_pendiente, coalesce(materia,$1)"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "CREATE FUNCTION public.buscar_biblioteca_v2( query_embedding vector, coleccion_filtro text, materia_filtro text DEFAULT NULL, limite integer DEFAULT 5, solo_nor"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "GRANT EXECUTE ON FUNCTION public.buscar_conocimiento_comunidad(public.vector, text, text, integer) TO service_role"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DO $pre$ DECLARE v text; b2 text; b3 text; BEGIN SELECT extversion INTO v FROM pg_extension WHERE extname = 'vector'; IF v IS NULL OR string_to_array(split_part"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "DROP FUNCTION IF EXISTS public.buscar_biblioteca_v2(vector,text,text,integer,boolean)"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "postgres",
+    "calls": "1",
+    "query_resumen": "select contenido, num_articulo, fuente, round(similarity::numeric, $1) as similarity from buscar_biblioteca( $2::vector, $3, $4, $5 )"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "service_role",
+    "calls": "216",
+    "query_resumen": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"query_embedding\", \"coleccion_filtro\", \"materia_filtro\""
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "service_role",
+    "calls": "216",
+    "query_resumen": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"query_embedding\", \"coleccion_filtro\", \"materia_filtro\""
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "service_role",
+    "calls": "70",
+    "query_resumen": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"query_embedding\", \"coleccion_filtro\", \"materia_filtro\""
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "service_role",
+    "calls": "15",
+    "query_resumen": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"query_embedding\", \"tipo_filtro\", \"limite\" FROM json_to"
+  },
+  {
+    "ts_utc": "2026-12-16 16:52:27.838528",
+    "rolname": "service_role",
+    "calls": "3",
+    "query_resumen": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"query_embedding\", \"coleccion_filtro\", \"materia_filtro\""
+  }
+]
+ROLLBACK
+
+===== MONITOREO §9 POST-4a · Logs Explorer postgres_logs y edge_logs =====
+=== MONITOREO SECCION 9 POST-PASO 4A (SUPABASE LOGS EXPLORER) ===
+Proyecto: thgrhueckkjdutjvcufp
+Ventana consultada: Last 7 days (cubre desde antes de 2026-12-14 04:57:11.075 UTC hasta 2026-12-18 13:38 UTC)
+
+--- 1. postgres_logs (capturado 2026-12-18 12:45 UTC / 06:45 CST) ---
+Consulta ejecutada:
+select
+  timestamp,
+  event_message,
+  log_attributes
+from logs
+where source = 'postgres_logs'
+  and (
+    lower(event_message) like '%42501%'
+    or lower(event_message) like '%permission denied%'
+    or lower(event_message) like '%buscar_biblioteca%'
+    or lower(event_message) like '%buscar_conocimiento_comunidad%'
+    or lower(event_message) like '%buscar_plantilla%'
+  )
+order by timestamp desc
+limit 100
+
+Resultado crudo (1 row):
+2026-12-14T04:57:11.119000 | statement: -- ... 20261211120100_paso4a_harden_functions_execute.sql
+Observacion: unica coincidencia en 7 dias; corresponde a la propia sentencia de aplicacion del Paso 4a. 0 errores 42501 y 0 mensajes "permission denied" posteriores al cierre de 4a.
+
+--- 2. edge_logs (capturado 2026-12-18 13:38 UTC / 07:38 CST) ---
+Consulta ejecutada:
+select
+  timestamp,
+  event_message,
+  log_attributes
+from logs
+where source = 'edge_logs'
+  and lower(event_message) like '%/rest/v1/rpc/buscar_%'
+order by timestamp desc
+limit 100
+
+Resultado crudo (0 rows):
+No results found
+
+--- 3. Salud operativa /api/chat ---
+Estado reportado por CLO tras Paso 4a: sin incidentes, operacion normal via service_role.
+
