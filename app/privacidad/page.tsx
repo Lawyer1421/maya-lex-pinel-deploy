@@ -3,7 +3,7 @@ import PaginaLegal from '@/components/v2/PaginaLegal';
 import { EMPRESA } from '@/lib/config/company';
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidad — MAYA LEX IA',
+  title: 'Política de Privacidad — Maya Lex',
   description:
     'Cómo Maya Lex (MAYA LEX GLOBAL LLC) recopila, usa y protege los datos personales y documentos de sus usuarios en Honduras.',
 };
@@ -74,7 +74,7 @@ export default function Page() {
           <li>Google Analytics para métricas agregadas de uso del sitio.</li>
         </ul>
         <p>
-          Podremos divulgar información cuando la ley hondureña lo exija o para proteger los derechos, la
+          Podremos divulgar información cuando la ley aplicable lo exija o para proteger los derechos, la
           seguridad o la propiedad de {EMPRESA.razonSocial} o de terceros.
         </p>
       </section>

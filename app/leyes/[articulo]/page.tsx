@@ -24,10 +24,10 @@ export async function generateMetadata({
   const dato = await obtenerArticuloPorNumero(articulo);
 
   if (!dato) {
-    return { title: 'Artículo no encontrado — MAYA LEX IA' };
+    return { title: 'Artículo no encontrado — Maya Lex' };
   }
 
-  const titulo = `Artículo ${dato.numArticulo} — Legislación Penal de Honduras | MAYA LEX IA`;
+  const titulo = `Artículo ${dato.numArticulo} — Legislación Penal de Honduras | Maya Lex`;
   const descripcion = `Texto vigente del Artículo ${dato.numArticulo} de la legislación penal hondureña, con análisis jurídico asistido por IA en MAYA LEX.`;
   const contaminado = esContaminado(dato.numArticulo);
 
@@ -60,7 +60,7 @@ export default async function ArticuloPage({
     <main className="min-h-screen bg-navy px-4 py-12">
       <div className="max-w-2xl mx-auto">
         <Link href="/" className="text-white/40 hover:text-white/60 text-sm">
-          ← MAYA LEX IA
+          ← Maya Lex
         </Link>
 
         <h1 className="font-serif text-3xl font-bold text-gradient-maya mt-4 mb-2">

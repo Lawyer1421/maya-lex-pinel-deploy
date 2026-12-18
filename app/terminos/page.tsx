@@ -3,7 +3,7 @@ import PaginaLegal from '@/components/v2/PaginaLegal';
 import { EMPRESA } from '@/lib/config/company';
 
 export const metadata: Metadata = {
-  title: 'Términos y Condiciones — MAYA LEX IA',
+  title: 'Términos y Condiciones — Maya Lex',
   description:
     'Términos y condiciones de uso de Maya Lex, plataforma de inteligencia artificial jurídica para Honduras.',
 };
@@ -85,8 +85,7 @@ export default function Page() {
       <section>
         <h2>7. Propiedad intelectual</h2>
         <p>
-          El software, diseño, marca "MAYA LEX" y los materiales editoriales de la plataforma son propiedad de
-          {EMPRESA.razonSocial} o se usan bajo licencia. No se permite copiar, modificar o distribuir estos
+          El software, diseño, marca "MAYA LEX" y los materiales editoriales de la plataforma son propiedad de {EMPRESA.razonSocial} o se usan bajo licencia. No se permite copiar, modificar o distribuir estos
           materiales sin autorización previa por escrito.
         </p>
       </section>

@@ -14,7 +14,7 @@ import SeccionPreciosResumen from '@/components/v2/SeccionPreciosResumen';
 import FAQV2 from '@/components/v2/FAQV2';
 
 export const metadata: Metadata = {
-  title: 'MAYA LEX IA — Inteligencia jurídica hondureña',
+  title: 'Maya Lex — Inteligencia jurídica hondureña',
   description:
     'Consulte fuentes jurídicas, analice documentos, organice estrategias procesales y utilice herramientas especializadas para la práctica, la enseñanza y la investigación del derecho hondureño.',
 };
