@@ -135,7 +135,7 @@
   "codigoHashes": {
     "app/api/chat/route.ts": "981cd788be7b0fb51c427d18d338aadfa98b85fdfbf27305da2256ac2fa47175",
     "lib/legal-os/jurisdiction/registry.ts": "14916a1ab2ccae48199c35cc28aed4ad7859d05d499724633d09f524763c2fdd",
-    "lib/legal-retrieval/clo-guards.ts": "7c2d51da80b2eb91795a7cf1aed0add1334298c1a6f81833cfd631db23034864",
+    "lib/legal-retrieval/clo-guards.ts": "598212858055ee3195ea697e88fe5c695238a93aa6232e55a4c1ca146c15997e",
     "lib/legal-retrieval/evidence-engine.ts": "fce34f939b44708b64da8b0f686def221c86eca336dbd0dcc81f2bda6ae5e964",
     "lib/legal-retrieval/exact-resolver.ts": "5794f13e46e195e5fafc50cbd4239d58725e8e7a8a331fcf8ac467506deae269",
     "lib/legal-retrieval/instrument-gate.ts": "4bbadaf2fd771758f0cf021e7d05ecb9e4ad3c3cda44612a6c68f56dcfbc578f",
