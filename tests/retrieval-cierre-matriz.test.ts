@@ -49,7 +49,6 @@ const TITULOS_PARTICULARES = [
   'Ley de Propiedad Intelectual',
   'Ley del Contrato de Seguro',
   'Ley Marco de Telecomunicaciones',
-  'Ley de Adopciones',
   'Ley de Inquilinato',
   'Ley de las 8 horas',
 ];
@@ -66,6 +65,8 @@ describe('2 bis — leyes V5 con identidad en el catálogo → SPECIFIC_RESOLVED
   it.each([
     ['Ley de Propiedad', 'LEY_PROPIEDAD'],
     ['Ley de Procedimiento Administrativo', 'LEY_PROCEDIMIENTO_ADMINISTRATIVO'],
+    // 2026-12-18 (P1 identidad): la Ley Especial de Adopciones (OLA 11) ya tiene identidad en el catálogo único.
+    ['Ley de Adopciones', 'LEY_ESPECIAL_ADOPCIONES'],
   ])('%s', (titulo, id) => {
     expect(clasificarIntencionInstrumental(`Según la ${titulo}, ¿qué procede?`)).toMatchObject({ estado: 'SPECIFIC_RESOLVED', identidades: [id] });
   });

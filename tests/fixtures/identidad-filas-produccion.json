@@ -1,0 +1,1659 @@
+{
+ "generadoDesde": "docs/corpus/produccion-ejecutada/*/01_datos_prod.sql + 03_activacion_v5_prod.sql",
+ "lotes": [
+  {
+   "carpeta": "ola1-cpp",
+   "ingestBatch": "OLA1_CPP_2024_01",
+   "normId": "HN:CODIGO_PROCESAL_PENAL",
+   "instrumentoIdColumna": "CODIGO_PROCESAL_PENAL",
+   "fuente": "Código Procesal Penal de Honduras (Decreto 9-99-E)",
+   "fuenteTipo": "codigo",
+   "materia": "01_PENAL",
+   "jurisdiccion": "HN",
+   "filas": 480,
+   "sha256Datos": "8f2dbdc5a9aa0b0854d8a35ccc2a6f5c1d4977288079c0adcedfff9c29e839b2",
+   "vigentesActivacion": 469,
+   "derogadasActivacion": 11
+  },
+  {
+   "carpeta": "ola10-not",
+   "ingestBatch": "OLA10_NOT_2006_01",
+   "normId": "HN:LEY_NOTARIADO",
+   "instrumentoIdColumna": "LEY_NOTARIADO",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "fuenteTipo": "codigo",
+   "materia": "03_NOTARIAL",
+   "jurisdiccion": "HN",
+   "filas": 94,
+   "sha256Datos": "c8aa74fa1df6e7e25479f7f9d84356cc5d00a27ac26c6c056a957ba47f6fc57f",
+   "vigentesActivacion": 90,
+   "derogadasActivacion": 4
+  },
+  {
+   "carpeta": "ola11-adop",
+   "ingestBatch": "OLA11_ADOP_2019_01",
+   "normId": "HN:LEY_ADOPCIONES",
+   "instrumentoIdColumna": "LEY_ADOPCIONES",
+   "fuente": "Ley Especial de Adopciones de Honduras (Decreto No. 102-2018)",
+   "fuenteTipo": "codigo",
+   "materia": "06_FAMILIA",
+   "jurisdiccion": "HN",
+   "filas": 64,
+   "sha256Datos": "d00d1fd4c3b8ed03c7eb3fec3bf84e401aeb3ff01bf91631a0a1af0d705a1314",
+   "vigentesActivacion": 64,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola12-la",
+   "ingestBatch": "OLA12_LA_2015_01",
+   "normId": "HN:LEY_LAVADO_ACTIVOS",
+   "instrumentoIdColumna": "LEY_LAVADO_ACTIVOS",
+   "fuente": "Ley Especial contra el Lavado de Activos de Honduras (Decreto No. 144-2014)",
+   "fuenteTipo": "codigo",
+   "materia": "01_PENAL",
+   "jurisdiccion": "HN",
+   "filas": 93,
+   "sha256Datos": "c7e9f19e4f34e4b69388493bc2d5da30cde024eafc70c2030fb74fd438b723c4",
+   "vigentesActivacion": 93,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola12-ljc",
+   "ingestBatch": "OLA12_LJC_2007_01",
+   "normId": "HN:LEY_JUSTICIA_CONSTITUCIONAL",
+   "instrumentoIdColumna": "LEY_JUSTICIA_CONSTITUCIONAL",
+   "fuente": "Ley sobre Justicia Constitucional de Honduras (Decreto No. 244-2003)",
+   "fuenteTipo": "codigo",
+   "materia": "00_CONSTITUCIONAL",
+   "jurisdiccion": "HN",
+   "filas": 124,
+   "sha256Datos": "408e511edea805dcf38d1237b81462909b99df6e82d670b0a99b7f50e2b50c04",
+   "vigentesActivacion": 124,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola12-loat",
+   "ingestBatch": "OLA12_LOAT_2007_01",
+   "normId": "HN:LEY_ORGANIZACION_TRIBUNALES",
+   "instrumentoIdColumna": "LEY_ORGANIZACION_TRIBUNALES",
+   "fuente": "Ley de Organización y Atribuciones de los Tribunales de Honduras (Decreto No. 76 de 1906)",
+   "fuenteTipo": "codigo",
+   "materia": "09_JUDICIAL",
+   "jurisdiccion": "HN",
+   "filas": 264,
+   "sha256Datos": "78400a2bbf68438d10320b9e890f3f6c2aa239e0b676e34d34737531020bebf1",
+   "vigentesActivacion": 240,
+   "derogadasActivacion": 24
+  },
+  {
+   "carpeta": "ola12-lp",
+   "ingestBatch": "OLA12_LP_2007_01",
+   "normId": "HN:LEY_PROPIEDAD",
+   "instrumentoIdColumna": "LEY_PROPIEDAD",
+   "fuente": "Ley de Propiedad de Honduras (Decreto No. 82-2004)",
+   "fuenteTipo": "codigo",
+   "materia": "02_CIVIL",
+   "jurisdiccion": "HN",
+   "filas": 142,
+   "sha256Datos": "f2bb547b9884d667f305859477829b85050f479d67f45ae0514fb5e929e9d527",
+   "vigentesActivacion": 142,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola13-lmun",
+   "ingestBatch": "OLA13_LMUN_2009_01",
+   "normId": "HN:LEY_MUNICIPALIDADES",
+   "instrumentoIdColumna": "LEY_MUNICIPALIDADES",
+   "fuente": "Ley de Municipalidades de Honduras (Decreto No. 134-90)",
+   "fuenteTipo": "codigo",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "jurisdiccion": "HN",
+   "filas": 162,
+   "sha256Datos": "c09ce5a459bea8185a0a06730c84dc03963917239c27f22a44758b598e50c1b9",
+   "vigentesActivacion": 159,
+   "derogadasActivacion": 3
+  },
+  {
+   "carpeta": "ola13-lpa",
+   "ingestBatch": "OLA13_LPA_2014_01",
+   "normId": "HN:LEY_PROCEDIMIENTO_ADMINISTRATIVO",
+   "instrumentoIdColumna": "LEY_PROCEDIMIENTO_ADMINISTRATIVO",
+   "fuente": "Ley de Procedimiento Administrativo de Honduras (Decreto No. 152-87)",
+   "fuenteTipo": "codigo",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "jurisdiccion": "HN",
+   "filas": 156,
+   "sha256Datos": "ec7ff6e8a5b1805930559390a5f704f828742737c96b522e7ea306943b5a1903",
+   "vigentesActivacion": 156,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola13-rlmun",
+   "ingestBatch": "OLA13_RLMUN_1993_01",
+   "normId": "HN:REGLAMENTO_LEY_MUNICIPALIDADES",
+   "instrumentoIdColumna": "REGLAMENTO_LEY_MUNICIPALIDADES",
+   "fuente": "Reglamento General de la Ley de Municipalidades de Honduras (Acuerdo No. 018-93)",
+   "fuenteTipo": "codigo",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "jurisdiccion": "HN",
+   "filas": 226,
+   "sha256Datos": "23330caef1173e010aaa35592d29e1944ea057e3014015e4b46b47106b856394",
+   "vigentesActivacion": 226,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola14-lgap",
+   "ingestBatch": "OLA14_LGAP_2014_01",
+   "normId": "HN:LEY_GENERAL_ADMINISTRACION_PUBLICA",
+   "instrumentoIdColumna": "LEY_GENERAL_ADMINISTRACION_PUBLICA",
+   "fuente": "Ley General de la Administración Pública de Honduras (Decreto No. 146-86)",
+   "fuenteTipo": "codigo",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "jurisdiccion": "HN",
+   "filas": 131,
+   "sha256Datos": "15efce3344da131edc4de488f8890f4d57ef11f6d18f82ddf12f131b6a31a75f",
+   "vigentesActivacion": 105,
+   "derogadasActivacion": 26
+  },
+  {
+   "carpeta": "ola15-lgm",
+   "ingestBatch": "OLA15_LGM_2016_01",
+   "normId": "HN:LEY_GARANTIAS_MOBILIARIAS",
+   "instrumentoIdColumna": "LEY_GARANTIAS_MOBILIARIAS",
+   "fuente": "Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)",
+   "fuenteTipo": "codigo",
+   "materia": "02_CIVIL",
+   "jurisdiccion": "HN",
+   "filas": 87,
+   "sha256Datos": "a4ac03c0783448dc924e0c5cfe53369244c3eea59da822d3822943e51120567c",
+   "vigentesActivacion": 86,
+   "derogadasActivacion": 1
+  },
+  {
+   "carpeta": "ola16-rrgm",
+   "ingestBatch": "OLA16_RRGM_2020_01",
+   "normId": "HN:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS",
+   "instrumentoIdColumna": "REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS",
+   "fuente": "Reglamento del Registro de Garantías Mobiliarias de Honduras (Acuerdo No. 2074-2010)",
+   "fuenteTipo": "codigo",
+   "materia": "02_CIVIL",
+   "jurisdiccion": "HN",
+   "filas": 32,
+   "sha256Datos": "96632c613770d5df8edc3c6e17eebf5f1e5c93d4a413ede27fded4bcbf2ab458",
+   "vigentesActivacion": 28,
+   "derogadasActivacion": 4
+  },
+  {
+   "carpeta": "ola2-cp",
+   "ingestBatch": "OLA2_CP_2017_01",
+   "normId": "HN:CODIGO_PENAL",
+   "instrumentoIdColumna": "CODIGO_PENAL",
+   "fuente": "Código Penal de Honduras (Decreto 130-2017)",
+   "fuenteTipo": "codigo",
+   "materia": "01_PENAL",
+   "jurisdiccion": "HN",
+   "filas": 638,
+   "sha256Datos": "7ebc9749d03bd413d547ecfc94ecc912bb9d1deb8c827702672609d273790900",
+   "vigentesActivacion": 608,
+   "derogadasActivacion": 30
+  },
+  {
+   "carpeta": "ola3-con",
+   "ingestBatch": "OLA3_CON_2021_01",
+   "normId": "HN:CONSTITUCION_REPUBLICA",
+   "instrumentoIdColumna": "CONSTITUCION_REPUBLICA",
+   "fuente": "Constitución de la República de Honduras (Decreto No. 131 de 1982)",
+   "fuenteTipo": "codigo",
+   "materia": "00_CONSTITUCIONAL",
+   "jurisdiccion": "HN",
+   "filas": 381,
+   "sha256Datos": "88f88a9286ad847f30ef1cadeaa8de5a1cf3f5829618cc8539522e4626d5be0b",
+   "vigentesActivacion": 378,
+   "derogadasActivacion": 3
+  },
+  {
+   "carpeta": "ola4-cc",
+   "ingestBatch": "OLA4_CC_2014_01",
+   "normId": "HN:CODIGO_CIVIL",
+   "instrumentoIdColumna": "CODIGO_CIVIL",
+   "fuente": "Código Civil de Honduras (Decreto del Poder Ejecutivo del 8 de febrero de 1906)",
+   "fuenteTipo": "codigo",
+   "materia": "02_CIVIL",
+   "jurisdiccion": "HN",
+   "filas": 2372,
+   "sha256Datos": "edc5b9008e3683277be1938b6a392fa49d37bf7e118c59da0b586677a70b2ff9",
+   "vigentesActivacion": 1992,
+   "derogadasActivacion": 378
+  },
+  {
+   "carpeta": "ola5-cf",
+   "ingestBatch": "OLA5_CF_2023_01",
+   "normId": "HN:CODIGO_FAMILIA",
+   "instrumentoIdColumna": "CODIGO_FAMILIA",
+   "fuente": "Código de Familia de Honduras (Decreto No. 76-84)",
+   "fuenteTipo": "codigo",
+   "materia": "03_FAMILIA",
+   "jurisdiccion": "HN",
+   "filas": 379,
+   "sha256Datos": "19f857ac6ca4dcaa245763823b1f9426587ea5f2be8f1dd13d025482ab1b95a8",
+   "vigentesActivacion": 299,
+   "derogadasActivacion": 80
+  },
+  {
+   "carpeta": "ola6-cpc",
+   "ingestBatch": "OLA6_CPC_2024_01",
+   "normId": "HN:CODIGO_PROCESAL_CIVIL",
+   "instrumentoIdColumna": "CODIGO_PROCESAL_CIVIL",
+   "fuente": "Código Procesal Civil de Honduras (Decreto No. 211-2006)",
+   "fuenteTipo": "codigo",
+   "materia": "02_CIVIL",
+   "jurisdiccion": "HN",
+   "filas": 932,
+   "sha256Datos": "20aefc16643b6dd7af05d762590edb77e6bcc59b547db57ab2fabc487ff4130b",
+   "vigentesActivacion": 932,
+   "derogadasActivacion": 0
+  },
+  {
+   "carpeta": "ola7-ct",
+   "ingestBatch": "OLA7_CT_2023_01",
+   "normId": "HN:CODIGO_TRABAJO",
+   "instrumentoIdColumna": "CODIGO_TRABAJO",
+   "fuente": "Código del Trabajo de Honduras (Decreto No. 189 de 1959)",
+   "fuenteTipo": "codigo",
+   "materia": "05_LABORAL",
+   "jurisdiccion": "HN",
+   "filas": 877,
+   "sha256Datos": "9d09e5242c6249fb1845268b7360d9b333ec56b99cfccdeb67aabc8f338ba4e9",
+   "vigentesActivacion": 866,
+   "derogadasActivacion": 11
+  },
+  {
+   "carpeta": "ola9-ctrib",
+   "ingestBatch": "OLA9_CTRIB_2024_01",
+   "normId": "HN:CODIGO_TRIBUTARIO",
+   "instrumentoIdColumna": "CODIGO_TRIBUTARIO",
+   "fuente": "Código Tributario de Honduras (Decreto No. 170-2016)",
+   "fuenteTipo": "codigo",
+   "materia": "08_TRIBUTARIO",
+   "jurisdiccion": "HN",
+   "filas": 215,
+   "sha256Datos": "7d0c653bcdf90991a7b12673ac7fd963b58f7dee66a89c5dee6f3cb50c79c6e2",
+   "vigentesActivacion": 215,
+   "derogadasActivacion": 0
+  }
+ ],
+ "filas": [
+  {
+   "id": "OLA1_CPP_2024_01:CODIGO_PROCESAL_PENAL:5",
+   "coleccion": "mayalex_normativos",
+   "materia": "01_PENAL",
+   "contenido": "Protección de los intervinientes en el proceso. El Estado por medio de sus órganos competentes, brindará de oficio asistencia y protección a las víctimas, testigos y demás intervinientes en el proceso que lo requieran.",
+   "num_articulo": "5",
+   "fuente": "Código Procesal Penal de Honduras (Decreto 9-99-E)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_PROCESAL_PENAL",
+    "instrumento_id": "CODIGO_PROCESAL_PENAL",
+    "ingest_batch": "OLA1_CPP_2024_01",
+    "ola": "OLA1",
+    "ordinal": 5,
+    "decreto": "9-99-E",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Compilación consolidada del Centro Electrónico de Documentación e Información Judicial (CEDIJ), Poder Judicial de Honduras -- edición con reformas integradas de los Decretos 14-2006 (Arts. 26-A, 219-A), 22-2015 (Arts. 237-A, 237-B), 70-2015 (Arts. 402-A al 402-G), 74-2013 (Arts. 440-A al 440-O, Flagrancia) y 195-2004 (Arts. 414-417)",
+    "pdf_sha256": "71eb53b174b4fdd1af4e08ba084015caf5cd14c459b4277f34533a83bff391a4",
+    "fragmento_fuente_sha256": "0a011f2211f577a3390790ff0c7d21eace736cc2a80d84afb04d2a958b47286a",
+    "article_sha256": "686fb544b8aa87a58d598f26da7cf69133548bc64a48eb61f1317798a70429e3",
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "REFLUJO_DE_LINEAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:cpp_1999_a5",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_PROCESAL_PENAL",
+   "hash_contenido": "686fb544b8aa87a58d598f26da7cf69133548bc64a48eb61f1317798a70429e3",
+   "ingest_batch": "OLA1_CPP_2024_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola1-cpp"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:2",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "El Notariado es la institución del Estado que garantiza la seguridad jurídica y la perpetua constancia de los actos, contratos y disposiciones entre vivos y por causa de muerte; así como a los asuntos no contenciosos determinados en ésta y en otras leyes, que se sometan voluntariamente al conocimiento y decisión de la función notarial.",
+   "num_articulo": "2",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 2,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "9eaa1cc4cc924cdeab0816032d6d11d84fc35c2ab57532e53328fe64cbab1ff5",
+    "ubicacion": [
+     "SECCIÓN SEGUNDA",
+     "EL NOTARIADO Y LA FUNCIÓN NOTARIAL"
+    ],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a2",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "9eaa1cc4cc924cdeab0816032d6d11d84fc35c2ab57532e53328fe64cbab1ff5",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:11",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Es deber de los Notarios guardar silencio acerca de los actos y contratos o hechos que hayan tenido conocimiento en el ejercicio de su función, y a no revelar información que con carácter confidencial le hayan confiado sus clientes.",
+   "num_articulo": "11",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 11,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "ed40ba702228b93bc8cc56d41cc2ba7b47a1d9ada64eb0a978ff8ae87c2bb95e",
+    "ubicacion": [
+     "SECCIÓN CUARTA",
+     "DERECHOS"
+    ],
+    "constancias": [
+     {
+      "nota": 1,
+      "tipo": "REFORMA",
+      "texto": "Reformado; Mediante Decreto No. 77-2006 de fecha 15 de Agosto del 2006, publicado en el Diario Oficial La Gaceta No. 31,091 del 28 de Agosto del 2006, cuyo texto integro aparece al final como Anexo.",
+      "decretos": [
+       "77-2006"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a11",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "ed40ba702228b93bc8cc56d41cc2ba7b47a1d9ada64eb0a978ff8ae87c2bb95e",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:17",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Los instrumentos públicos deben ser redactados observándose las disposiciones de la presente Ley y demás leyes del país; y los Notarios serán responsables de cualquier irregularidad cometida en su redacción y autorización.",
+   "num_articulo": "17",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 17,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "3648bb8e8f2f356f6b8c351962ec4a242da86636f1182adb74f3dcbacd2e8410",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a17",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "3648bb8e8f2f356f6b8c351962ec4a242da86636f1182adb74f3dcbacd2e8410",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:27",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Los Notarios que fueren requeridos para autenticar en el extranjero firmas o documentos, que deban surtir efectos en el país, si no dispusieren en el lugar del Certificado de Autenticidad, deben hacer constar esta circunstancia y advertirán a los interesados la obligación que tienen de adherir para su eficacia legal el correspondiente certificado de autenticidad y el timbre respectivo, los que deben ser cancelados por la autoridad ante quien se presentaren o hicieren valer los documentos autenticados.",
+   "num_articulo": "27",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 27,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "3140fba04e62509ef117bba6934c146463208fbadf851d028d237e997525c407",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": 3,
+      "tipo": "REFORMA",
+      "texto": "Reformado; Mediante Decreto No. 77-2006 de fecha 15 de Agosto del 2006, publicado en el Diario Oficial La Gaceta No. 31,091 del 28 de Agosto del 2006, cuyo texto integro aparece al final como Anexo.",
+      "decretos": [
+       "77-2006"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a27",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "3140fba04e62509ef117bba6934c146463208fbadf851d028d237e997525c407",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:72",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Derogado.",
+   "num_articulo": "72",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 72,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+    "ubicacion": [
+     "CAPÍTULO VI",
+     "DEL INSTITUTO HONDURENO DE DERECHO NOTARIAL"
+    ],
+    "constancias": [
+     {
+      "nota": 4,
+      "tipo": "REFORMA",
+      "texto": "Reformado; Mediante Decreto No. 77-2006 de fecha 15 de Agosto del 2006, publicado en el Diario Oficial La Gaceta No. 31,091 del 28 de Agosto del 2006, cuyo texto integro aparece al final como Anexo.",
+      "decretos": [
+       "77-2006"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a72",
+    "derogado_por": "edición CEDIJ",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": false,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:73",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Derogado.",
+   "num_articulo": "73",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 73,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": 5,
+      "tipo": "REFORMA",
+      "texto": "Reformado; Mediante Decreto No. 77-2006 de fecha 15 de Agosto del 2006, publicado en el Diario Oficial La Gaceta No. 31,091 del 28 de Agosto del 2006, cuyo texto integro aparece al final como Anexo.",
+      "decretos": [
+       "77-2006"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a73",
+    "derogado_por": "edición CEDIJ",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": false,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:84",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Derogado.",
+   "num_articulo": "84",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 84,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+    "ubicacion": [
+     "CAPÍTULO VIII",
+     "DISPOSICIONES TRANSITORIAS"
+    ],
+    "constancias": [
+     {
+      "nota": 7,
+      "tipo": "DEROGACION_TOTAL",
+      "texto": "Derogado; Mediante Decreto No. 77-2006 de fecha 15 de Agosto del 2006, publicado en el Diario Oficial La Gaceta No. 31,091 del 28 de Agosto del 2006, cuyo texto integro aparece al final como Anexo.",
+      "decretos": [
+       "77-2006"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a84",
+    "derogado_por": "D.77-2006",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": false,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:87",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Derogado.",
+   "num_articulo": "87",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 87,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": 8,
+      "tipo": "DEROGACION_TOTAL",
+      "texto": "Derogado; Mediante Decreto No. 77-2006 de fecha 15 de Agosto del 2006, publicado en el Diario Oficial La Gaceta No. 31,091 del 28 de Agosto del 2006, cuyo texto integro aparece al final como Anexo.",
+      "decretos": [
+       "77-2006"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a87",
+    "derogado_por": "D.77-2006",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "5f7c9f239f2670173686909932357d7be50bff90ea565723c8d7f6e71ae74375",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": false,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA10_NOT_2006_01:LEY_NOTARIADO:93",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_NOTARIAL",
+   "contenido": "Queda derogada la Ley de Notariado, contenida en el Decreto No. 162, emitido por el Congreso Nacional el 26 de marzo de 1930 y sus reformas; las disposiciones contenidas en la Ley del Colegio de Abogados de Honduras que se refieran a los Notarios; y, los artículos 112 al 122 de la Ley de Propiedad, contenida en el Decreto No.82-2004 emitido por el Congreso Nacional el 28 de mayo de 2004.",
+   "num_articulo": "93",
+   "fuente": "Código del Notariado de Honduras (Decreto No. 353-2005)",
+   "metadata": {
+    "norm_id": "HN:LEY_NOTARIADO",
+    "instrumento_id": "LEY_NOTARIADO",
+    "ingest_batch": "OLA10_NOT_2006_01",
+    "ola": "OLA10",
+    "ordinal": 93,
+    "decreto": "353-2005",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Codigo-del-Notariado.pdf», con notas al pie del D.77-2006 y el texto del D.77-2006 anexo.",
+    "pdf_sha256": "efe971f876fa9b9bc23fad82fc3d669aab864f48dab6169a85f202c1dd2513c8",
+    "article_sha256": "b4f1d486fdef1356e92e200d02e4c8b589bbbc5829a55a03eb0dc43d1e0ba8a7",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:codigo_notariado_2005_a93",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_NOTARIADO",
+   "hash_contenido": "b4f1d486fdef1356e92e200d02e4c8b589bbbc5829a55a03eb0dc43d1e0ba8a7",
+   "ingest_batch": "OLA10_NOT_2006_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola10-not"
+  },
+  {
+   "id": "OLA11_ADOP_2019_01:LEY_ADOPCIONES:1",
+   "coleccion": "mayalex_normativos",
+   "materia": "06_FAMILIA",
+   "contenido": "Objeto de la Ley. La presente Ley tiene por objeto establecer el marco jurídico e institucional especial en materia de adopciones, sus disposiciones son de orden público y duración indefinida.",
+   "num_articulo": "1",
+   "fuente": "Ley Especial de Adopciones de Honduras (Decreto No. 102-2018)",
+   "metadata": {
+    "norm_id": "HN:LEY_ADOPCIONES",
+    "instrumento_id": "LEY_ADOPCIONES",
+    "ingest_batch": "OLA11_ADOP_2019_01",
+    "ola": "OLA11",
+    "ordinal": 1,
+    "decreto": "102-2018",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición oficial de la DINAF (Dirección de Niñez, Adolescencia y Familia), primera edición, agosto de 2019; texto íntegro del Decreto No. 102-2018 (La Gaceta No. 34,841, 10-ene-2019).",
+    "pdf_sha256": "add2e69ef751b9344004ed6c3316cf04216a44002a483c140df0f775fdecd4a3",
+    "article_sha256": "796c842db7b4ca20dec18e5b59fa34f28ff10e6e619f1591ac31f2fc269113da",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:adopciones_2018_a1",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_ADOPCIONES",
+   "hash_contenido": "796c842db7b4ca20dec18e5b59fa34f28ff10e6e619f1591ac31f2fc269113da",
+   "ingest_batch": "OLA11_ADOP_2019_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola11-adop"
+  },
+  {
+   "id": "OLA11_ADOP_2019_01:LEY_ADOPCIONES:2",
+   "coleccion": "mayalex_normativos",
+   "materia": "06_FAMILIA",
+   "contenido": "Objeto de la Adopción. La Adopción tiene por objeto incorporar a una persona en una familia distinta de la originaria; en el caso de niñas y niños menores de dieciocho (18) años, el Estado tiene que definir su situación con la finalidad especial de garantizarle cuando se encuentre en estado de adoptabilidad, su derecho a desarrollarse en un entorno familiar idóneo.",
+   "num_articulo": "2",
+   "fuente": "Ley Especial de Adopciones de Honduras (Decreto No. 102-2018)",
+   "metadata": {
+    "norm_id": "HN:LEY_ADOPCIONES",
+    "instrumento_id": "LEY_ADOPCIONES",
+    "ingest_batch": "OLA11_ADOP_2019_01",
+    "ola": "OLA11",
+    "ordinal": 2,
+    "decreto": "102-2018",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición oficial de la DINAF (Dirección de Niñez, Adolescencia y Familia), primera edición, agosto de 2019; texto íntegro del Decreto No. 102-2018 (La Gaceta No. 34,841, 10-ene-2019).",
+    "pdf_sha256": "add2e69ef751b9344004ed6c3316cf04216a44002a483c140df0f775fdecd4a3",
+    "article_sha256": "73546c41530002120f551f3ce454ec56e7224dcd10918c35c0d99f512b0a4f35",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "PALABRAS_PARTIDAS_UNIDAS:2"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:adopciones_2018_a2",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_ADOPCIONES",
+   "hash_contenido": "73546c41530002120f551f3ce454ec56e7224dcd10918c35c0d99f512b0a4f35",
+   "ingest_batch": "OLA11_ADOP_2019_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola11-adop"
+  },
+  {
+   "id": "OLA12_LA_2015_01:LEY_LAVADO_ACTIVOS:11",
+   "coleccion": "mayalex_normativos",
+   "materia": "01_PENAL",
+   "contenido": "DE LOS PRODUCTOS Y SER- VICIOS. Los Sujetos Obligados deben identificar y evaluar los riesgos de lavado de activos y financiamiento del terrorismo relacionados a los productos y servicios, tanto nuevos como existentes, que se pongan a disposición de los clientes y usuarios, adoptando para ello medidas apropiadas para administrar y mitigar estos riesgos.",
+   "num_articulo": "11",
+   "fuente": "Ley Especial contra el Lavado de Activos de Honduras (Decreto No. 144-2014)",
+   "metadata": {
+    "norm_id": "HN:LEY_LAVADO_ACTIVOS",
+    "instrumento_id": "LEY_LAVADO_ACTIVOS",
+    "ingest_batch": "OLA12_LA_2015_01",
+    "ola": "OLA12",
+    "ordinal": 11,
+    "decreto": "144-2014",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "La Gaceta No. 33,718 del 30 de abril de 2015 (PDF nativo, recopilación «LEY-APNFDS-Y-LAVADO-DE-ACTIVOS-HONDURAS.pdf», págs. 9–22 y 63–74), Sección A, págs. A.9–A.34: Decreto No. 144-2014, extraído columna por columna.",
+    "pdf_sha256": "27416d092eb571a18ce45536be6e89fa075542b36fd18ba3fee243ce0efb4f00",
+    "article_sha256": "d536e3f4db0071523d27dc986d2f93010391d03d1891e66b52ea6d39627f2935",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": null,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_LAVADO_ACTIVOS",
+   "hash_contenido": "d536e3f4db0071523d27dc986d2f93010391d03d1891e66b52ea6d39627f2935",
+   "ingest_batch": "OLA12_LA_2015_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola12-la"
+  },
+  {
+   "id": "OLA12_LJC_2007_01:LEY_JUSTICIA_CONSTITUCIONAL:12",
+   "coleccion": "mayalex_normativos",
+   "materia": "00_CONSTITUCIONAL",
+   "contenido": "DEL CONOCIMIENTO A PREVENCIÓN EN CASO DE AMBIGÜEDAD.\n\nCuando la competencia no estuviere claramente establecida, conocerá de la acción de habeas corpus y de amparo, a prevención, el órgano jurisdiccional que, por razón de la materia, tenga jurisdicción en el lugar donde ocurrió la violación o la amenaza de los derechos o en donde haya producido o pudiere producir efectos.",
+   "num_articulo": "12",
+   "fuente": "Ley sobre Justicia Constitucional de Honduras (Decreto No. 244-2003)",
+   "metadata": {
+    "norm_id": "HN:LEY_JUSTICIA_CONSTITUCIONAL",
+    "instrumento_id": "LEY_JUSTICIA_CONSTITUCIONAL",
+    "ingest_batch": "OLA12_LJC_2007_01",
+    "ola": "OLA12",
+    "ordinal": 12,
+    "decreto": "244-2003",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «Ley-Sobre-Justicia-Constitucional.pdf» (Acrobat PDFMaker 7.0, 18-oct-2007), sin notas al pie.",
+    "pdf_sha256": "1edf2274e2aaad5cc44b95208eb90d4a41f0d608e834e48b106384b62be746e6",
+    "article_sha256": "e4469eb4e0a8eac3b49dee512e6737166deb9a882c2dff219a0d0ff57bc51de8",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "v2ljc:mayalex_normativos:12",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_JUSTICIA_CONSTITUCIONAL",
+   "hash_contenido": "e4469eb4e0a8eac3b49dee512e6737166deb9a882c2dff219a0d0ff57bc51de8",
+   "ingest_batch": "OLA12_LJC_2007_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola12-ljc"
+  },
+  {
+   "id": "OLA12_LOAT_2007_01:LEY_ORGANIZACION_TRIBUNALES:1",
+   "coleccion": "mayalex_normativos",
+   "materia": "09_JUDICIAL",
+   "contenido": "La facultad de juzgar y ejecutar lo juzgado pertenece exclusivamente a los Juzgados y Tribunales de Justicia.\n\nLa justicia se administra en nombre de la República.",
+   "num_articulo": "1",
+   "fuente": "Ley de Organización y Atribuciones de los Tribunales de Honduras (Decreto No. 76 de 1906)",
+   "metadata": {
+    "norm_id": "HN:LEY_ORGANIZACION_TRIBUNALES",
+    "instrumento_id": "LEY_ORGANIZACION_TRIBUNALES",
+    "ingest_batch": "OLA12_LOAT_2007_01",
+    "ola": "OLA12",
+    "ordinal": 1,
+    "decreto": "76-1906",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «LEY DE ORGANIZACIÓN Y ATRIBUCIONES DE LOS TRIBUNALES (ACTUALIZADA-07).pdf» (Acrobat PDFMaker 7.0, 10-dic-2007), con notas al pie y decretos de reforma anexos.",
+    "pdf_sha256": "77c0ad2ca8f77e76c3c6f941032aa47300d1c30ad9949c611a19ede2167d3c2a",
+    "article_sha256": "470a561ec73ce6d7544a5854d31cfb9f527f06b7736dfb64441768316084e6aa",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": null,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_ORGANIZACION_TRIBUNALES",
+   "hash_contenido": "470a561ec73ce6d7544a5854d31cfb9f527f06b7736dfb64441768316084e6aa",
+   "ingest_batch": "OLA12_LOAT_2007_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola12-loat"
+  },
+  {
+   "id": "OLA12_LP_2007_01:LEY_PROPIEDAD:6",
+   "coleccion": "mayalex_normativos",
+   "materia": "02_CIVIL",
+   "contenido": "El Instituto de la Propiedad (IP) estará integrado por:\n\n1) El Consejo Directivo, como órgano de dirección;\n\n2) Secretaría Ejecutiva;\n\n3) Direcciones Generales;\n\n4) Programa Nacional de Regularización Predial;\n\n5) La Comisión Nacional de Política y Normativa de la Propiedad (CONAPON);\n\n6) La Inspectoría General; y;\n\n7) La Supertendencia de Recursos.",
+   "num_articulo": "6",
+   "fuente": "Ley de Propiedad de Honduras (Decreto No. 82-2004)",
+   "metadata": {
+    "norm_id": "HN:LEY_PROPIEDAD",
+    "instrumento_id": "LEY_PROPIEDAD",
+    "ingest_batch": "OLA12_LP_2007_01",
+    "ola": "OLA12",
+    "ordinal": 6,
+    "decreto": "82-2004",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición de la Corte Suprema de Justicia «Ley_de_la_Propiedad.pdf» (GNU Ghostscript, 12-abr-2007), sin notas al pie.",
+    "pdf_sha256": "ecdb725f72985a489643669300edee0f702a610bbb9c454f71daa84a6ce31785",
+    "article_sha256": "bd41ea7acec08c8dc656a603970ac301d6e0410822c2325b71b622355b951a7c",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": null,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_PROPIEDAD",
+   "hash_contenido": "bd41ea7acec08c8dc656a603970ac301d6e0410822c2325b71b622355b951a7c",
+   "ingest_batch": "OLA12_LP_2007_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola12-lp"
+  },
+  {
+   "id": "OLA13_LMUN_2009_01:LEY_MUNICIPALIDADES:2",
+   "coleccion": "mayalex_normativos",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "contenido": "El Municipio es una población o asociación de personas residentes en un término municipal, gobernada por una municipalidad que ejerce y extiende su autoridad en su territorio y es la estructura básica territorial del Estado y cause inmediato de participación ciudadana en los asuntos públicos.",
+   "num_articulo": "2",
+   "fuente": "Ley de Municipalidades de Honduras (Decreto No. 134-90)",
+   "metadata": {
+    "norm_id": "HN:LEY_MUNICIPALIDADES",
+    "instrumento_id": "LEY_MUNICIPALIDADES",
+    "ingest_batch": "OLA13_LMUN_2009_01",
+    "ola": "OLA13",
+    "ordinal": 2,
+    "decreto": "134-90",
+    "texto_origen": "PDF_CONSOLIDADO_AMHON_SANEADO",
+    "edicion_fuente": "Edición de la Asociación de Municipios de Honduras (AMHON), «LEY DE MUNICIPALIDADES.pdf» (2011), con reformas integradas hasta el D.143-2009 marcadas en línea y 16 notas al pie; sin el Reglamento General (Acuerdo 018-93).",
+    "pdf_sha256": "b711caf62cc5996650e18a4294ed761501b7a9066060dc9555ff34234ec181ee",
+    "article_sha256": "69c6b38107c612af3a8fd6ce168ae74600f60c3afbb37010df5484b3a33feab3",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": null,
+      "tipo": "REFORMA",
+      "texto": "Según reforma por Decreto 48-91",
+      "decretos": [
+       "48-91"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "MARCAS_EN_LINEA_A_CONSTANCIAS:1"
+    ],
+    "sustituye_id_legacy": null,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_MUNICIPALIDADES",
+   "hash_contenido": "69c6b38107c612af3a8fd6ce168ae74600f60c3afbb37010df5484b3a33feab3",
+   "ingest_batch": "OLA13_LMUN_2009_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola13-lmun"
+  },
+  {
+   "id": "OLA13_LPA_2014_01:LEY_PROCEDIMIENTO_ADMINISTRATIVO:8",
+   "coleccion": "mayalex_normativos",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "contenido": "Si un órgano entiende que le compete el conocimiento de un expediente que trámite cualquier inferior pedirá a éste, las razones que ha tenido para conocer del asunto.\n\nA la vista del informe, que será evacuado en el plazo de tres días hábiles, el superior resolverá lo procedente.",
+   "num_articulo": "8",
+   "fuente": "Ley de Procedimiento Administrativo de Honduras (Decreto No. 152-87)",
+   "metadata": {
+    "norm_id": "HN:LEY_PROCEDIMIENTO_ADMINISTRATIVO",
+    "instrumento_id": "LEY_PROCEDIMIENTO_ADMINISTRATIVO",
+    "ingest_batch": "OLA13_LPA_2014_01",
+    "ola": "OLA13",
+    "ordinal": 8,
+    "decreto": "152-87",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Poder Judicial), «LEY DE PROCEDIMIENTOS ADMINISTRATIVO HONDURAS.pdf», con notas al pie de los D.255-2002 y D.268-2002; arts. 1, 6, 41, 61, 87, 88, 119, 123 y 126 según el D.266-2013 (La Gaceta 33,336).",
+    "pdf_sha256": "89e6a5dc851db2f49ba0b6971798df3eaf805b2f3835df4a8757c6b42c949d5a",
+    "article_sha256": "468711b2604ca1b62bae6f25431a607c8f0e316b9b42dcd7a3d919941d844bbb",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": null,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_PROCEDIMIENTO_ADMINISTRATIVO",
+   "hash_contenido": "468711b2604ca1b62bae6f25431a607c8f0e316b9b42dcd7a3d919941d844bbb",
+   "ingest_batch": "OLA13_LPA_2014_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola13-lpa"
+  },
+  {
+   "id": "OLA13_RLMUN_1993_01:REGLAMENTO_LEY_MUNICIPALIDADES:4",
+   "coleccion": "mayalex_normativos",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "contenido": "Se entenderá por transeúnte, aquel que no reside habitualmente en el término Municipal pero que permanece ocasionalmente dentro del mismo.",
+   "num_articulo": "4",
+   "fuente": "Reglamento General de la Ley de Municipalidades de Honduras (Acuerdo No. 018-93)",
+   "metadata": {
+    "norm_id": "HN:REGLAMENTO_LEY_MUNICIPALIDADES",
+    "instrumento_id": "REGLAMENTO_LEY_MUNICIPALIDADES",
+    "ingest_batch": "OLA13_RLMUN_1993_01",
+    "ola": "OLA13",
+    "ordinal": 4,
+    "decreto": "Acuerdo 018-93",
+    "texto_origen": "PDF_CONSOLIDADO_AMHON_SANEADO",
+    "edicion_fuente": "Edición de la Asociación de Municipios de Honduras (AMHON), «LEY DE MUNICIPALIDADES.pdf» (2011), págs. 112–221: Reglamento General de la Ley de Municipalidades (Acuerdo No. 018-93, La Gaceta del 18-feb-1993), sin reformas anotadas; separado de la Ley (lote OLA13_LMUN_2009_01).",
+    "pdf_sha256": "b711caf62cc5996650e18a4294ed761501b7a9066060dc9555ff34234ec181ee",
+    "article_sha256": "b3f1dc7d39edaf45031f86f026cde1b14af45af0c1002c902faf4d702daee145",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": null,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "REGLAMENTO_LEY_MUNICIPALIDADES",
+   "hash_contenido": "b3f1dc7d39edaf45031f86f026cde1b14af45af0c1002c902faf4d702daee145",
+   "ingest_batch": "OLA13_RLMUN_1993_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola13-rlmun"
+  },
+  {
+   "id": "OLA14_LGAP_2014_01:LEY_GENERAL_ADMINISTRACION_PUBLICA:4",
+   "coleccion": "mayalex_normativos",
+   "materia": "10_LEYES_REGLAMENTOS",
+   "contenido": "La creación, modificación o suspensión de las Secretarías de Estado o de los Organismos o Entidades Desconcentradas, solamente puede ser hecha por el Presidente de la República en Consejo de Secretarios de Estado.",
+   "num_articulo": "4",
+   "fuente": "Ley General de la Administración Pública de Honduras (Decreto No. 146-86)",
+   "metadata": {
+    "norm_id": "HN:LEY_GENERAL_ADMINISTRACION_PUBLICA",
+    "instrumento_id": "LEY_GENERAL_ADMINISTRACION_PUBLICA",
+    "ingest_batch": "OLA14_LGAP_2014_01",
+    "ola": "OLA14",
+    "ordinal": 4,
+    "decreto": "146-86",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición del CEDIJ (Corte Suprema de Justicia), «Ley General de la Administración Pública.pdf» (PDFMaker 2009, mod. 2012), con 38 notas al pie de los D.85-91, D.218-96, D.284-98, D.83-2004 y D.157-2008; arts. 2, 3, 4, 5, 6, 12, 13, 14, 15, 20, 22, 26, 27, 28, 29, 45, 50, 53, 85, 98, 99, 100, 101, 102, 113, 117, 124-C y 124-D según el D.266-2013 (La Gaceta 33,336), que además deroga los arts. 4A, 15A, 82, 104, 105, 124-A y 124-B.",
+    "pdf_sha256": "6d2e24a99413628e0bcfcadfacb94c196a3cdbacbd4ba3e3ae825ceaa8351a3a",
+    "article_sha256": "c44de2a954ee36ab1ac939223e1d14ecf5ead7bd2c9724054ab21271afb5bbbd",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": 2,
+      "tipo": "REFORMA",
+      "texto": "Artículo reformado por Decreto 218-96 de fecha 17 de diciembre de 1996, publicado en el Diario Oficial La Gaceta No. 28,148 del 30 de diciembre de 1996.",
+      "decretos": [
+       "218-96"
+      ]
+     },
+     {
+      "nota": null,
+      "tipo": "REFORMA",
+      "decretos": [
+       "266-2013"
+      ],
+      "texto": "Reformado por el Artículo 1 del Decreto No. 266-2013 (Ley para Optimizar la Administración Pública, Mejorar los Servicios a la Ciudadanía y Fortalecimiento de la Transparencia en el Gobierno), publicado en La Gaceta No. 33,336 del 23 de enero de 2014. Texto tomado de La Gaceta; sustituye al de la edición CEDIJ."
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS",
+     "TEXTO_SUSTITUIDO_POR_REFORMA_POSTERIOR:266-2013"
+    ],
+    "sustituye_id_legacy": null,
+    "texto_edicion_sha256": "e782eb428453e6a80a43355c907c63f08e4d2fdf1a5389f09a1fbacd4024e4a3",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_GENERAL_ADMINISTRACION_PUBLICA",
+   "hash_contenido": "c44de2a954ee36ab1ac939223e1d14ecf5ead7bd2c9724054ab21271afb5bbbd",
+   "ingest_batch": "OLA14_LGAP_2014_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola14-lgap"
+  },
+  {
+   "id": "OLA15_LGM_2016_01:LEY_GARANTIAS_MOBILIARIAS:1",
+   "coleccion": "mayalex_normativos",
+   "materia": "02_CIVIL",
+   "contenido": "ARTÍCULO 1.- OBJETO DE LA LEY. Las normas contenidas en la presente Ley tienen como propósito incrementar el acceso al crédito mediante la ampliación de los bienes, derechos o acciones que pueden ser objeto de garantía simplificando la constitución, publicidad y ejecución de las mismas. Esta Ley será aplicable a la constitución, publicidad y ejecución de garantías mobiliarias sobre obligaciones de toda naturaleza, presentes o futuras, determinadas o determinables y a la constitución y ejecución de todo tipo de acciones, derechos u obligaciones sobre bienes corporales, bienes incorporales, cosas mercantiles, derechos o acciones u obligaciones de otra naturaleza sobre bienes muebles o cosas mercantiles.",
+   "num_articulo": "1",
+   "fuente": "Ley de Garantías Mobiliarias de Honduras (Decreto No. 182-2009)",
+   "metadata": {
+    "norm_id": "HN:LEY_GARANTIAS_MOBILIARIAS",
+    "instrumento_id": "LEY_GARANTIAS_MOBILIARIAS",
+    "ingest_batch": "OLA15_LGM_2016_01",
+    "ola": "OLA15",
+    "ordinal": 1,
+    "decreto": "182-2009",
+    "texto_origen": "GACETA_32125_OCR_COTEJADO_D1",
+    "edicion_fuente": "Sin edición consolidada: texto D1 cotejado de La Gaceta No. 32,125 (tres escaneos: OneDrive, TSC y CCIT) y art. 47 según el art. 10 del D.50-2016 (La Gaceta No. 34,076); expediente D1–D4 y matriz firmados por el CLO el 2026-11-28.",
+    "pdf_sha256": "dc919517a242bbda548171a7ebecb7dbe20b32af5a909eb784bb8a0f917f758c",
+    "article_sha256": "1d97d8cd4b755dbcba0d052838b2401e93740158264445a1d34125ffd387953f",
+    "ubicacion": [
+     "TÍTULO I · ÁMBITO Y APLICACIÓN GENERAL",
+     "CAPÍTULO I · PROPÓSITO DE LA LEY"
+    ],
+    "sustituye_id_legacy": null,
+    "expediente": "docs/corpus/fase2/2026-11-27-hn-lgm-ola15/EXPEDIENTE_D1_D4_LGM_OLA15.md",
+    "matriz_sha256": "15bece3565e2c5c5db92f37b4e7cb1bf0d0d7ef4c3d31d159dd45dc23bed6cb4",
+    "texto_d1_sha256": "84effbdbe0855e103e606fea191989a6f656413648a64cd05e5992578ebfdba1",
+    "reservas": [
+     "R2: barrido complementario de reformas en el CEDIJ y el Congreso Nacional pendiente (D4 firmado con esta reserva)"
+    ],
+    "vigente_desde": "2010-07-28",
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_ESTRUCTURAL_RETIRADO: «CAPÍTULO II SISTEMA UNITARIO DE GARANTÍAS SOBRE LOS BIENES MUEBLES» (rige desde el art. 2 como «CAPÍTULO II · SISTEMA UNITARIO DE GARANTÍAS SOBRE LOS BIENES MUEBLES»)"
+    ],
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "LEY_GARANTIAS_MOBILIARIAS",
+   "hash_contenido": "1d97d8cd4b755dbcba0d052838b2401e93740158264445a1d34125ffd387953f",
+   "ingest_batch": "OLA15_LGM_2016_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola15-lgm"
+  },
+  {
+   "id": "OLA16_RRGM_2020_01:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS:1",
+   "coleccion": "mayalex_normativos",
+   "materia": "02_CIVIL",
+   "contenido": "Artículo 1. Objeto. El presente Reglamento tiene por objeto normar la Ley de Garantías Mobiliarias y regular las operaciones, funciones, procedimientos y prestación de los servicios del Registro de Garantías Mobiliarias, tanto en forma electrónica como en papel. Asimismo, este Reglamento incluye los formularios registrales y los derechos de registro por los servicios que presta el Registro de Garantías Mobiliarias.",
+   "num_articulo": "1",
+   "fuente": "Reglamento del Registro de Garantías Mobiliarias de Honduras (Acuerdo No. 2074-2010)",
+   "metadata": {
+    "norm_id": "HN:REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS",
+    "instrumento_id": "REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS",
+    "ingest_batch": "OLA16_RRGM_2020_01",
+    "ola": "OLA16",
+    "ordinal": 1,
+    "decreto": "Acuerdo 2074-2010",
+    "texto_origen": "GACETA_32466_D1_DOBLE_TESTIGO",
+    "edicion_fuente": "Sin edición consolidada: texto D1 de La Gaceta No. 32,466 cotejado con doble testigo (escaneos de OneDrive/TSC y de la CCIT), consolidado con el Acuerdo No. 001-2020 (La Gaceta No. 35,166, capa nativa); expediente D1–D4 y matriz firmados por el CLO el 2026-11-29.",
+    "pdf_sha256": "0af76a202a4c39069fe6aeacf5cbac4bd168b6a46ff5ee361a680739c190ae71",
+    "article_sha256": "05b998ac61f79f9fe811727edac0636f63bbb25f927099812b3148c10485ca21",
+    "ubicacion": [],
+    "sustituye_id_legacy": null,
+    "expediente": "docs/corpus/fase2/2026-11-28-hn-rrgm-ola16/EXPEDIENTE_D1_D4_RRGM_OLA16.md",
+    "matriz_sha256": "bb25ff37f1c6888d32d02fdc650f205686e762071aaa6dc30abcb7e343b4a291",
+    "texto_d1_sha256": "a2c75b4f6c056432c6e10795720411a23be8f9808c2fbf204e103b1b2c146b52",
+    "reservas": [
+     "R2-RRGM: barrido de reformas al Acuerdo 2074-2010 posteriores al Acuerdo 001-2020 (feb-2020 a nov-2026) no exhaustivo; D4 firmada con esta reserva"
+    ],
+    "correcciones_saneamiento": [],
+    "vigente_desde": "2011-03-14",
+    "testigos_texto_base": [
+     "0af76a202a4c39069fe6aeacf5cbac4bd168b6a46ff5ee361a680739c190ae71",
+     "6ddef96e1a76e5afb3e7ae6c313406a53acb1caf7d650cfb22bce665a5e1cabc"
+    ],
+    "constancias": [],
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS",
+   "hash_contenido": "05b998ac61f79f9fe811727edac0636f63bbb25f927099812b3148c10485ca21",
+   "ingest_batch": "OLA16_RRGM_2020_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola16-rrgm"
+  },
+  {
+   "id": "OLA2_CP_2017_01:CODIGO_PENAL:2",
+   "coleccion": "mayalex_normativos",
+   "materia": "01_PENAL",
+   "contenido": "PRINCIPIO DE LESIVIDAD. Sólo es sancionable la conducta que lesiona o pone en peligro un bien jurídicamente tutelado.\n\nLa actuación del Derecho Penal se debe limitar a los ataques más graves contra los bienes jurídicos más relevantes.",
+   "num_articulo": "2",
+   "fuente": "Código Penal de Honduras (Decreto 130-2017)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_PENAL",
+    "instrumento_id": "CODIGO_PENAL",
+    "ingest_batch": "OLA2_CP_2017_01",
+    "ola": "OLA2",
+    "ordinal": 2,
+    "decreto": "130-2017",
+    "texto_origen": "GACETA_34940",
+    "gaceta_base": {
+     "numero": "34,940",
+     "fecha": "2019-05-10",
+     "pdf_sha256": "469addb5999a144b94f029a48c4bc5745749f3cbb1c4f5871ae679ab21f50228"
+    },
+    "gacetas_reforma": {
+     "pdf_sha256": "0f0b2611186d5a39a8f0bbbc524f6f0ca71ae6d5173d1042d312dbe9421329c6",
+     "decretos": [
+      {
+       "decreto": "93-2021",
+       "gaceta": "35,760",
+       "fecha_gaceta": "2021-11-01",
+       "vigencia": "al día siguiente de su publicación (art. 11), con las derogaciones aprobadas el 5-nov-2019 y el 19-feb-2020 y las reformas del 4-mar-2020 que incorpora (art. 10)"
+      },
+      {
+       "decreto": "43-2023",
+       "gaceta": "36,290",
+       "fecha_gaceta": "2023-07-25",
+       "vigencia": "desde el día de su publicación (art. 6)"
+      },
+      {
+       "decreto": "59-2024",
+       "gaceta": "36,595",
+       "fecha_gaceta": "2024-07-25",
+       "vigencia": "5 de julio de 2024 (art. 2)"
+      }
+     ],
+     "truncados_no_aplicados": [
+      "61-2024"
+     ]
+    },
+    "epigrafe": "PRINCIPIO DE LESIVIDAD",
+    "ubicacion": [
+     "LIBRO I PARTE GENERAL",
+     "TÍTULO I LEY PENAL"
+    ],
+    "constancias": [],
+    "fusiones_elision": [],
+    "correcciones_saneamiento": [],
+    "article_sha256": "1571f4f72bd3b5e0fa0520582f347e7ec2bfee63db017a7880315b96eb99348e",
+    "sustituye_id_legacy": "v2penal:mayalex_normativos:2",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_PENAL",
+   "hash_contenido": "1571f4f72bd3b5e0fa0520582f347e7ec2bfee63db017a7880315b96eb99348e",
+   "ingest_batch": "OLA2_CP_2017_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola2-cp"
+  },
+  {
+   "id": "OLA3_CON_2021_01:CONSTITUCION_REPUBLICA:1",
+   "coleccion": "mayalex_normativos",
+   "materia": "00_CONSTITUCIONAL",
+   "contenido": "Honduras es un Estado de derecho, soberano, constituido como república libre, democrática e independiente para asegurar a sus habitantes el goce de la justicia, la libertad, la cultura y el bienestar económico y social.",
+   "num_articulo": "1",
+   "fuente": "Constitución de la República de Honduras (Decreto No. 131 de 1982)",
+   "metadata": {
+    "norm_id": "HN:CONSTITUCION_REPUBLICA",
+    "instrumento_id": "CONSTITUCION_REPUBLICA",
+    "ingest_batch": "OLA3_CON_2021_01",
+    "ola": "OLA3",
+    "ordinal": 1,
+    "decreto": "131-1982",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada «Constitucion de la Republica (actualizada noviembre 2021).pdf» (Word 2019, 19-may-2023), con notas al pie de cada reforma, interpretación, adición y derogación.",
+    "pdf_sha256": "6d6e8e880a33dafd9b6dd8c4ac07291fb77af9ada0456e1b6cf0b0b17d882482",
+    "article_sha256": "04ef8d1464de31f64f89b35af0a788d9fba8d8782033689691238c68e284c752",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:constitucion_1982_a1",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CONSTITUCION_REPUBLICA",
+   "hash_contenido": "04ef8d1464de31f64f89b35af0a788d9fba8d8782033689691238c68e284c752",
+   "ingest_batch": "OLA3_CON_2021_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola3-con"
+  },
+  {
+   "id": "OLA3_CON_2021_01:CONSTITUCION_REPUBLICA:14",
+   "coleccion": "mayalex_normativos",
+   "materia": "00_CONSTITUCIONAL",
+   "contenido": "Los Estados extranjeros sólo podrán adquirir en el territorio de la República, sobre bases de reciprocidad, los inmuebles necesarios para sede de sus representaciones diplomáticas, sin perjuicio de lo que establezcan los tratados internacionales.",
+   "num_articulo": "14",
+   "fuente": "Constitución de la República de Honduras (Decreto No. 131 de 1982)",
+   "metadata": {
+    "norm_id": "HN:CONSTITUCION_REPUBLICA",
+    "instrumento_id": "CONSTITUCION_REPUBLICA",
+    "ingest_batch": "OLA3_CON_2021_01",
+    "ola": "OLA3",
+    "ordinal": 14,
+    "decreto": "131-1982",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada «Constitucion de la Republica (actualizada noviembre 2021).pdf» (Word 2019, 19-may-2023), con notas al pie de cada reforma, interpretación, adición y derogación.",
+    "pdf_sha256": "6d6e8e880a33dafd9b6dd8c4ac07291fb77af9ada0456e1b6cf0b0b17d882482",
+    "article_sha256": "220b498bad7222677d248e2e01a0966852fdd18f7e3a49163660fa44b0793434",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:constitucion_1982_a14",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CONSTITUCION_REPUBLICA",
+   "hash_contenido": "220b498bad7222677d248e2e01a0966852fdd18f7e3a49163660fa44b0793434",
+   "ingest_batch": "OLA3_CON_2021_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola3-con"
+  },
+  {
+   "id": "OLA3_CON_2021_01:CONSTITUCION_REPUBLICA:351",
+   "coleccion": "mayalex_normativos",
+   "materia": "00_CONSTITUCIONAL",
+   "contenido": "El sistema tributario se regirá por los principios de legalidad, proporcionalidad, generalidad y equidad de acuerdo con la capacidad económica del contribuyente.",
+   "num_articulo": "351",
+   "fuente": "Constitución de la República de Honduras (Decreto No. 131 de 1982)",
+   "metadata": {
+    "norm_id": "HN:CONSTITUCION_REPUBLICA",
+    "instrumento_id": "CONSTITUCION_REPUBLICA",
+    "ingest_batch": "OLA3_CON_2021_01",
+    "ola": "OLA3",
+    "ordinal": 353,
+    "decreto": "131-1982",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada «Constitucion de la Republica (actualizada noviembre 2021).pdf» (Word 2019, 19-may-2023), con notas al pie de cada reforma, interpretación, adición y derogación.",
+    "pdf_sha256": "6d6e8e880a33dafd9b6dd8c4ac07291fb77af9ada0456e1b6cf0b0b17d882482",
+    "article_sha256": "f4038c329c06cb0e0b6a5ba410f2224f0ad3fb1f962cfc27adfb8c1d41660531",
+    "ubicacion": [
+     "CAPITULO IV",
+     "DEL RÉGIMEN FINANCIERO"
+    ],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:constitucion_1982_a351",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CONSTITUCION_REPUBLICA",
+   "hash_contenido": "f4038c329c06cb0e0b6a5ba410f2224f0ad3fb1f962cfc27adfb8c1d41660531",
+   "ingest_batch": "OLA3_CON_2021_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola3-con"
+  },
+  {
+   "id": "OLA3_CON_2021_01:CONSTITUCION_REPUBLICA:200",
+   "coleccion": "mayalex_normativos",
+   "materia": "00_CONSTITUCIONAL",
+   "contenido": "Derogado\n1) Derogado\n2) Derogado\n3) Derogado\n4) Derogado\n5) Derogado",
+   "num_articulo": "200",
+   "fuente": "Constitución de la República de Honduras (Decreto No. 131 de 1982)",
+   "metadata": {
+    "norm_id": "HN:CONSTITUCION_REPUBLICA",
+    "instrumento_id": "CONSTITUCION_REPUBLICA",
+    "ingest_batch": "OLA3_CON_2021_01",
+    "ola": "OLA3",
+    "ordinal": 202,
+    "decreto": "131-1982",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada «Constitucion de la Republica (actualizada noviembre 2021).pdf» (Word 2019, 19-may-2023), con notas al pie de cada reforma, interpretación, adición y derogación.",
+    "pdf_sha256": "6d6e8e880a33dafd9b6dd8c4ac07291fb77af9ada0456e1b6cf0b0b17d882482",
+    "article_sha256": "a867606253b9cba77bbe521c6d03e340edd7777aa31fef90cac8c78ab6f4d1c8",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": 38,
+      "tipo": "DEROGACION_PARCIAL",
+      "texto": "Artículo 200. numerales 1, 2, 3, 4 y 5 Derogados por Decreto No 175-2003 de fecha 28 de octubre del 2003 y publicado en el Diario Oficial La Gaceta No. 30,269 del 19 de diciembre del 2003. Ratificado por Decreto No.105-2004 del 27 de Julio del 2004 y publicado en el Diario Oficial la Gaceta No 30,492 de fecha 11 de septiembre del 2004.",
+      "decretos": [
+       "175-2003",
+       "105-2004"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:constitucion_1982_a200",
+    "derogado_por": "edición CEDIJ",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CONSTITUCION_REPUBLICA",
+   "hash_contenido": "a867606253b9cba77bbe521c6d03e340edd7777aa31fef90cac8c78ab6f4d1c8",
+   "ingest_batch": "OLA3_CON_2021_01",
+   "es_norma_vigente": false,
+   "revision_pendiente": false,
+   "lote": "ola3-con"
+  },
+  {
+   "id": "OLA4_CC_2014_01:CODIGO_CIVIL:39",
+   "coleccion": "mayalex_normativos",
+   "materia": "02_CIVIL",
+   "contenido": "Cuando se dice que un acto debe ejecutarse en o dentro de cierto plazo, se entenderá que vale si se ejecuta antes de la media noche del último día del plazo; y cuando se exige que haya transcurrido un espacio de tiempo para que nazca o expiren ciertos derechos, se entenderá que estos derechos no nacen o expiran sino después de la media noche en que termine el último día de dicho espacio de tiempo.",
+   "num_articulo": "39",
+   "fuente": "Código Civil de Honduras (Decreto del Poder Ejecutivo del 8 de febrero de 1906)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_CIVIL",
+    "instrumento_id": "CODIGO_CIVIL",
+    "ingest_batch": "OLA4_CC_2014_01",
+    "ola": "OLA4",
+    "ordinal": 39,
+    "instrumento": "Decreto del Poder Ejecutivo, 8 de febrero de 1906",
+    "decreto_habilitante_anc": "76 (Asamblea Nacional Constituyente)",
+    "texto_origen": "PDF_CONSOLIDADO_PJ_2014_SANEADO",
+    "edicion_fuente": "Edición consolidada del Poder Judicial de Honduras (www.poderjudicial.gob.hn), \"CodigoCivil(Actualizado2014).pdf\" -- elegida por el CLO sobre la variante \"Código Civil (mayo 2018).pdf\" tras comparación manual línea a línea de las últimas 25 páginas de ambas: cuerpo idéntico Art.1-2372, la única diferencia es que esta edición trae el apéndice \"DEROGACIONES Y REFORMAS SEGÚN FECHAS DE DEROGACION Y REFORMAS\" (pp.422-423), ausente en la variante de mayo 2018. Notas al pie individuales (43, numeración secuencial 1..43) usadas como fuente primaria de cada cita de decreto -- más precisas que el apéndice, que contiene un error verificado (Art.511 listado como derogado en el apéndice, pero reformado según su propia nota al pie 19) y una repetición de imprenta (rango \"276 al 330\" y el número \"262\" aparecen dos veces en el ítem 12 del propio apéndice).",
+    "pdf_sha256": "c1ebf3ce42af93e567f733555a7a1fafbd41748a00852c5edf0f6537c1e1cb34",
+    "fragmento_fuente_sha256": "eddd1844fc331782972b29bcd47df933a8b64cce05ecceb210f2e901f0abe394",
+    "article_sha256": "529aa3c370a2ce06b278d3ae37f37ff816b1ffd1e9dec7c462ce31decd4c87f5",
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "REFLUJO_DE_LINEAS"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:cc_1906_a39",
+    "cotejo_compilacion_csj": 1,
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_CIVIL",
+   "hash_contenido": "529aa3c370a2ce06b278d3ae37f37ff816b1ffd1e9dec7c462ce31decd4c87f5",
+   "ingest_batch": "OLA4_CC_2014_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola4-cc"
+  },
+  {
+   "id": "OLA5_CF_2023_01:CODIGO_FAMILIA:2",
+   "coleccion": "mayalex_normativos",
+   "materia": "03_FAMILIA",
+   "contenido": "Es deber del Estado proteger la familia y las instituciones vinculadasa ella, así como el de garantizar la igualdad jurídica de los cónyuges y de los hijos entre sí.",
+   "num_articulo": "2",
+   "fuente": "Código de Familia de Honduras (Decreto No. 76-84)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_FAMILIA",
+    "instrumento_id": "CODIGO_FAMILIA",
+    "ingest_batch": "OLA5_CF_2023_01",
+    "ola": "OLA5",
+    "ordinal": 2,
+    "decreto": "76-84",
+    "gaceta_original": "24,394",
+    "fecha_gaceta_original": "1984-08-16",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_2023_SANEADO",
+    "edicion_fuente": "Edición consolidada del CEDIJ (Poder Judicial), «Codigo de Familia (Actualizado con Reformas Ley de Adopciones).pdf», Word 2019, 17-oct-2023; notas al pie secuenciales con la cita de cada decreto.",
+    "pdf_sha256": "c0bd8d618d2036a8f2adb2cc7f1ca4a02319db15986d8c1a2371f544a0d89023",
+    "article_sha256": "0a395b92d97d51d52cdd2ac1d2095ce0025caf8c1fc75bc11fafa9128ea8943c",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "v2familia:mayalex_normativos:2",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_FAMILIA",
+   "hash_contenido": "0a395b92d97d51d52cdd2ac1d2095ce0025caf8c1fc75bc11fafa9128ea8943c",
+   "ingest_batch": "OLA5_CF_2023_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola5-cf"
+  },
+  {
+   "id": "OLA6_CPC_2024_01:CODIGO_PROCESAL_CIVIL:17",
+   "coleccion": "mayalex_normativos",
+   "materia": "02_CIVIL",
+   "contenido": "CONCENTRACIÓN. El procedimiento se desarrollará en una o en la menor cantidad de audiencias posibles. Las audiencias que no finalicen a mediodía, continuarán esa misma tarde y, si tampoco hubieren finalizado, el día o días siguientes.",
+   "num_articulo": "17",
+   "fuente": "Código Procesal Civil de Honduras (Decreto No. 211-2006)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_PROCESAL_CIVIL",
+    "instrumento_id": "CODIGO_PROCESAL_CIVIL",
+    "ingest_batch": "OLA6_CPC_2024_01",
+    "ola": "OLA6",
+    "ordinal": 17,
+    "decreto": "211-2006",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada del CEDIJ (Poder Judicial), «Codigo Procesal Civil (2018).pdf», Word 2019, 29-feb-2024; 3 notas al pie con la cita de cada decreto.",
+    "pdf_sha256": "fd872e08e06efc0d5e20ff08f897614796879219d82014514558dafe99eafa65",
+    "article_sha256": "9fc4ebd4500c126e3dee973dd497e25b6ba37633a334849ba5e3feedc7c9b9b6",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "v2civil:mayalex_normativos:17",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_PROCESAL_CIVIL",
+   "hash_contenido": "9fc4ebd4500c126e3dee973dd497e25b6ba37633a334849ba5e3feedc7c9b9b6",
+   "ingest_batch": "OLA6_CPC_2024_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola6-cpc"
+  },
+  {
+   "id": "OLA7_CT_2023_01:CODIGO_TRABAJO:4",
+   "coleccion": "mayalex_normativos",
+   "materia": "05_LABORAL",
+   "contenido": "Trabajador es toda persona natural que preste a otra u otras, naturalo jurídica, servicios materiales, intelectuales o de ambos géneros, mediante el pago de una remuneración y en virtud de un contrato o relación de trabajo.",
+   "num_articulo": "4",
+   "fuente": "Código del Trabajo de Honduras (Decreto No. 189 de 1959)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_TRABAJO",
+    "instrumento_id": "CODIGO_TRABAJO",
+    "ingest_batch": "OLA7_CT_2023_01",
+    "ola": "OLA7",
+    "ordinal": 4,
+    "decreto": "189-1959",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada del CEDIJ (Poder Judicial), «Codigo del Trabajo (mayo 2018).pdf», Word 2019, 23-oct-2023; notas al pie con la cita de cada decreto.",
+    "pdf_sha256": "75265ef93f52cbf3486ed00a7e9cec3a65a851d34162ac9e4a66720aee4d08bf",
+    "article_sha256": "dad32b4aa08d16c1bf6c8d87029e1e219f235939bc59a648381eb774b6dabe55",
+    "ubicacion": [],
+    "constancias": [
+     {
+      "nota": 2,
+      "tipo": "INTERPRETACION_AUTENTICA",
+      "texto": "Interpretación del Artículo No.4 según Decreto 927 del 7 de mayo de 1980, publicada en el Diario Oficial la Gaceta No.23,114 del 29 de mayo de 1980. En el sentido de que: Se considera como trabajador, comprende a los vendedores ambulantes de productos lácteos congelados tales como paletas, vasitos, conos y similares, en vista de que estos vendedores reúnen los requisitos esenciales del Contrato de Trabajo aunque, por la forma de remuneración, se trate de simular o confundir con otra relación diferente a la laboral.",
+      "decretos": [
+       "927"
+      ]
+     }
+    ],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO",
+     "LLAMADAS_DE_NOTA_RETIRADAS"
+    ],
+    "sustituye_id_legacy": "v2trabajo:mayalex_normativos:4",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_TRABAJO",
+   "hash_contenido": "dad32b4aa08d16c1bf6c8d87029e1e219f235939bc59a648381eb774b6dabe55",
+   "ingest_batch": "OLA7_CT_2023_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola7-ct"
+  },
+  {
+   "id": "OLA9_CTRIB_2024_01:CODIGO_TRIBUTARIO:4",
+   "coleccion": "mayalex_normativos",
+   "materia": "08_TRIBUTARIO",
+   "contenido": "IMPUESTO. Impuesto es el tributo cuya obligación tiene como hecho generador y como fundamento jurídico una situación relativa al contribuyente tomando en consideración la capacidad contributiva del mismo, sin estar el Estado obligado a una contraprestación equivalente.",
+   "num_articulo": "4",
+   "fuente": "Código Tributario de Honduras (Decreto No. 170-2016)",
+   "metadata": {
+    "norm_id": "HN:CODIGO_TRIBUTARIO",
+    "instrumento_id": "CODIGO_TRIBUTARIO",
+    "ingest_batch": "OLA9_CTRIB_2024_01",
+    "ola": "OLA9",
+    "ordinal": 4,
+    "decreto": "170-2016",
+    "texto_origen": "PDF_CONSOLIDADO_CEDIJ_SANEADO",
+    "edicion_fuente": "Edición consolidada «Codigo Tributario (2024).pdf» (Word 2019, 2-sep-2024), con notas al pie de fe de erratas y reformas publicadas en La Gaceta.",
+    "pdf_sha256": "f0afc853e49abca6aeb60217791abde434c203ad71d13b62b54389ea871911fc",
+    "article_sha256": "9bf90cc12e3ec46cf3f65a3d7b3e3cf37edd4f6834ee7f671f47c9427a34e494",
+    "ubicacion": [],
+    "constancias": [],
+    "correcciones_saneamiento": [
+     "ENCABEZADO_RETIRADO"
+    ],
+    "sustituye_id_legacy": "mayalex_normativos:tributario_2016_a4",
+    "revision_pendiente": false,
+    "vigencia": "UNKNOWN",
+    "estado_v": "V5"
+   },
+   "jurisdiccion": "HN",
+   "fuente_tipo": "codigo",
+   "instrumento_id": "CODIGO_TRIBUTARIO",
+   "hash_contenido": "9bf90cc12e3ec46cf3f65a3d7b3e3cf37edd4f6834ee7f671f47c9427a34e494",
+   "ingest_batch": "OLA9_CTRIB_2024_01",
+   "es_norma_vigente": true,
+   "revision_pendiente": false,
+   "lote": "ola9-ctrib"
+  }
+ ]
+}

@@ -26,7 +26,8 @@
  */
 import type { FragmentoRAG } from './types';
 import type { InstrumentoNormalizado } from './instrument-identity';
-import { esJurisdiccionV3, parsearInstrumentRef, refCoincideConJurisdiccion, type JurisdiccionV3 } from './instrument-ref';
+import { esJurisdiccionV3, type JurisdiccionV3 } from './instrument-ref';
+import { motivosIdentidad, type MotivoIdentidad } from './instrument-alias';
 
 export type RolEvidencia = 'PRIMARY' | 'CONTEXT';
 export type TipoFuenteClo = 'NORMA' | 'JURISPRUDENCIA' | 'DOCTRINA' | 'PRACTICA_NOTARIAL' | 'DOCUMENTAL';
@@ -35,7 +36,7 @@ export type TipoFuenteClo = 'NORMA' | 'JURISPRUDENCIA' | 'DOCTRINA' | 'PRACTICA_
  * Identificadores de instrumento: los del catálogo único (instrument-identity.ts, que desde 2026-11-26 incluye las leyes V5 de las olas 12–13:
  * LOAT, LP, LA, LPA, LMUN y RLMUN) y dos instrumentos del corpus que el resolver no modela.
  */
-export type InstrumentId = InstrumentoNormalizado | 'LEY_ESPECIAL_ADOPCIONES' | 'DECRETO_77_2006';
+export type InstrumentId = InstrumentoNormalizado | 'DECRETO_77_2006';
 
 /** Lista cerrada de instrument_id válidos. Cualquier otro valor ('', 'UNKNOWN', 'null', texto libre) no identifica nada. */
 export const INSTRUMENT_IDS: readonly InstrumentId[] = Object.freeze([
@@ -74,7 +75,12 @@ export type CodigoBloqueoClo =
   | 'CORPUS_P21_APAGADO'
   | 'FUENTE_EXTERNA_NO_NORMA'
   | 'JURISDICCION_DISTINTA_DEL_OBJETIVO'
-  | 'IDENTIDAD_PAIS_INCONSISTENTE';
+  | 'IDENTIDAD_PAIS_INCONSISTENTE'
+  // Identidad país-calificada: causas diferenciadas (instrument-alias.ts). Antes todas se informaban como IDENTIDAD_PAIS_INCONSISTENTE.
+  | 'IDENTIDAD_INSTRUMENTO_DESCONOCIDO'
+  | 'IDENTIDAD_ID_MAL_FORMADO'
+  | 'IDENTIDAD_FUENTE_INCOMPATIBLE'
+  | 'IDENTIDAD_IDENTIFICADORES_CONTRADICTORIOS';
 
 export const MATERIA_NOTARIAL = '03_NOTARIAL';
 export const COLECCION_DOCUMENTAL = 'mayalex_instrumentos';
@@ -145,6 +151,10 @@ const AVISOS: Readonly<Record<CodigoBloqueoClo, string>> = Object.freeze({
   CORPUS_P21_APAGADO: 'Corpus P21 desactivado (flag_corpus_p21 apagado): solo contexto, nunca fundamento.',
   JURISDICCION_DISTINTA_DEL_OBJETIVO: 'Fuente de un país distinto del consultado (o sin país declarado): no es el derecho aplicable a la consulta; solo contexto.',
   IDENTIDAD_PAIS_INCONSISTENTE: 'La identidad país-calificada del instrumento no coincide con la jurisdicción de la fila o de la consulta: solo contexto, nunca fundamento.',
+  IDENTIDAD_INSTRUMENTO_DESCONOCIDO: 'El identificador del instrumento no está en el catálogo ni es un alias registrado: solo contexto, nunca fundamento.',
+  IDENTIDAD_ID_MAL_FORMADO: 'El identificador del instrumento no tiene la forma país:INSTRUMENTO: solo contexto, nunca fundamento.',
+  IDENTIDAD_FUENTE_INCOMPATIBLE: 'El identificador del instrumento no coincide con la fuente documental real de la fila: solo contexto, nunca fundamento.',
+  IDENTIDAD_IDENTIFICADORES_CONTRADICTORIOS: 'Los identificadores de instrumento del fragmento se contradicen entre sí: solo contexto, nunca fundamento.',
   FUENTE_EXTERNA_NO_NORMA: 'Contenido externo (web o plantilla): no es el corpus normativo; solo contexto, nunca fundamento.',
 });
 
@@ -171,13 +181,25 @@ function objetivoEfectivo(v: unknown): JurisdiccionV3 | null {
   return esJurisdiccionV3(v) ? v : null;
 }
 
-/** ¿Algún identificador país-calificado de la fila contradice su jurisdicción o el objetivo? Ids legados sin prefijo ISO no cuentan. */
-function identidadPaisInconsistente(f: FragmentoClasificable, meta: Record<string, unknown> | null, objetivo: JurisdiccionV3 | null): boolean {
-  const ids = [f.norm_id, meta?.norm_id, f.metadata_clo?.norm_id].filter((x): x is string => typeof x === 'string' && /^[A-Z]{2}:/.test(x));
-  return ids.some((id) => {
-    const r = parsearInstrumentRef(id);
-    return !r.ok || r.pais !== objetivo || !refCoincideConJurisdiccion(id, f.jurisdiccion);
-  });
+const BLOQUEO_POR_MOTIVO_IDENTIDAD: Readonly<Record<MotivoIdentidad, CodigoBloqueoClo>> = Object.freeze({
+  PAIS_INCONSISTENTE: 'IDENTIDAD_PAIS_INCONSISTENTE',
+  INSTRUMENTO_DESCONOCIDO: 'IDENTIDAD_INSTRUMENTO_DESCONOCIDO',
+  ID_MAL_FORMADO: 'IDENTIDAD_ID_MAL_FORMADO',
+  FUENTE_INCOMPATIBLE: 'IDENTIDAD_FUENTE_INCOMPATIBLE',
+  IDENTIFICADORES_CONTRADICTORIOS: 'IDENTIDAD_IDENTIFICADORES_CONTRADICTORIOS',
+});
+
+/**
+ * Bloqueos de identidad país-calificada de la fila (instrument-alias.ts): uno por causa, sin repetir. Cada identificador `XX:INSTRUMENTO` del
+ * fragmento (norm_id, metadata.norm_id, metadata_clo.norm_id) debe tener el país de la fila y del objetivo, formar parte del catálogo o de un
+ * alias registrado, y coincidir con el instrumento que declara la fuente real. Ids legados sin prefijo ISO no cuentan. Solo AGREGA bloqueos:
+ * aceptar la identidad nunca confiere PRIMARY ni identidad de instrumento.
+ */
+function bloqueosDeIdentidad(f: FragmentoClasificable, meta: Record<string, unknown> | null, objetivo: JurisdiccionV3 | null): CodigoBloqueoClo[] {
+  const candidatos = [f.norm_id, meta?.norm_id, f.metadata_clo?.norm_id];
+  // La identidad por fuente NO usa el propio norm_id (sería circular): solo `fuente` y `documento_origen`.
+  const instrumentoPorFuente = desdeFuenteCanonica(f.fuente) ?? desdeFuenteCanonica(f.documento_origen ?? meta?.documento_origen);
+  return motivosIdentidad(candidatos, { jurisdiccionFila: f.jurisdiccion, objetivo, instrumentoPorFuente }).map((m) => BLOQUEO_POR_MOTIVO_IDENTIDAD[m]);
 }
 
 export interface ClasificacionClo {
@@ -391,8 +413,8 @@ export function clasificarFragmentoClo(f: FragmentoClasificable, ctx: ContextoCl
     if ((ctx.corpusP21Habilitado ?? f.corpus_p21_habilitado) !== true && esFilaCorpusP21(f)) bloqueos.push('CORPUS_P21_APAGADO');
   }
 
-  // Identidad país-calificada que contradice la fila o la consulta (solo agrega un bloqueo).
-  if (identidadPaisInconsistente(f, meta, objetivo)) bloqueos.push('IDENTIDAD_PAIS_INCONSISTENTE');
+  // Identidad país-calificada que contradice la fila, la consulta o la fuente real (solo agrega bloqueos, uno por causa).
+  bloqueos.push(...bloqueosDeIdentidad(f, meta, objetivo));
 
   // La fuente real es otro instrumento distinto del solicitado.
   if (instrumentId !== null && solicitado && instrumentId !== solicitado) bloqueos.push('INSTRUMENTO_DISTINTO_DEL_SOLICITADO');
@@ -818,7 +840,19 @@ function instrumentosConocidosMencionados(texto: string): InstrumentId[] {
 }
 const SIGLA_SIN_NUMERO = /(?<![\p{L}\d])(?:[Ll]a|[Ee]l|[Dd]el|[Ll]os|[Ll]as|[Aa]l)\s+([A-ZÁÉÍÓÚÑ]{2,8})(?![\p{L}\d])/gu;
 const SIGLAS_INOCUAS = new Set(['IA', 'AI', 'USD', 'PDF', 'ONU', 'OEA', 'OIT', 'IVA', 'ISR', 'ISV', 'DNI', 'RTN', 'SMS', 'URL', 'API', 'OK', 'UNAH', 'CSJ', 'MP', 'FAQ', 'GPT', 'TSE', 'SAR', 'BCH', 'IHSS']);
-function instrumentosGenericosNoReconocidos(texto: string): string[] {
+/**
+ * Respaldo DOCUMENTAL de una mención genérica (PR216-H02). La etiqueta de cada cita de Luna es la `fuente` real del fragmento
+ * («Constitución de la República de Honduras (Decreto No. 131 de 1982)»), de modo que el decreto impreso en ella forma parte del texto final.
+ * Una mención «Decreto No. 131» solo se acepta si figura, como unidad completa, en la `fuente` (o `documento_origen`) de un fragmento ELEGIBLE
+ * de la propia evidencia. No es una excepción por número: un decreto que ningún fragmento elegible nombra sigue siendo INSTRUMENTO_DESCONOCIDO.
+ */
+const MENCION_DE_INSTRUMENTO = /^(?:leyes|ley|decretos?|reglamentos?|acuerdos?|resoluci\w*|convenci\w*|tratados?|pactos?|estatutos?|codigos?)\b/;
+function respaldadaPorFuente(mencion: string, fuentesNorm: readonly string[]): boolean {
+  if (!MENCION_DE_INSTRUMENTO.test(mencion) || !/\d/.test(mencion)) return false;
+  const re = new RegExp(`(?<![\\p{L}\\d-])${mencion.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d-])`, 'u');
+  return fuentesNorm.some((f) => re.test(f));
+}
+function instrumentosGenericosNoReconocidos(texto: string, fuentesRespaldo: readonly string[] = []): string[] {
   const out: string[] = [];
   const contieneAlias = (frag: string) => TODOS_INSTRUMENTOS.some((id) => ALIAS_INSTRUMENTO[id].some((al) => al.length > 3 && frag.includes(al)));
   for (const m of texto.matchAll(INSTRUMENTO_GENERICO)) {
@@ -840,7 +874,8 @@ function instrumentosGenericosNoReconocidos(texto: string): string[] {
     out.push(`sigla ${s.toLowerCase()}`);
   }
   for (const m of norm(texto).matchAll(ARTICULO_EN_PALABRAS)) out.push(m[0]);
-  return [...new Set(out)];
+  const fuentesNorm = fuentesRespaldo.map(norm).filter((f) => f.length > 0);
+  return [...new Set(out)].filter((m) => !respaldadaPorFuente(m, fuentesNorm));
 }
 
 /** ¿El texto se refiere a una norma concreta? (nombra un artículo, una unidad de artículo, un instrumento —por nombre, sigla o en minúscula— o afirma contenido normativo). */
@@ -866,11 +901,12 @@ function bloquesDe(texto: string): string[] {
  */
 export function mencionesNoValidadas(texto: string, fragmentos: readonly FragmentoRAG[], ctx: ContextoClasificacion = {}): string[] {
   const elegibles = fragmentos.filter((f) => fragmentoCumpleR3(f, [], ctx));
+  const fuentesElegibles = elegibles.flatMap((f) => [f.fuente, f.documento_origen].filter((v): v is string => typeof v === 'string'));
   const problemas: string[] = [];
   for (const bloque of bloquesDe(texto)) {
     const insts = instrumentosConocidosMencionados(bloque);
     const arts = articulosMencionados(bloque);
-    if (instrumentosGenericosNoReconocidos(bloque).length > 0) problemas.push('INSTRUMENTO_DESCONOCIDO');
+    if (instrumentosGenericosNoReconocidos(bloque, fuentesElegibles).length > 0) problemas.push('INSTRUMENTO_DESCONOCIDO');
     for (const id of insts) if (!elegibles.some((f) => instrumentIdDeFragmento(f) === id)) problemas.push(`INSTRUMENTO_SIN_FRAGMENTO:${id}`);
     const respaldados: typeof elegibles = [];
     for (const a of arts) {

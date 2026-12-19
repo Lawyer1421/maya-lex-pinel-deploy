@@ -32,7 +32,9 @@ export type InstrumentoNormalizado =
   // OLA 15 (D8 del pliego D5–D8 de la LGM, firmado el 2026-11-28).
   | 'LEY_GARANTIAS_MOBILIARIAS'
   // OLA 16 (D8 del pliego D5–D8 del RRGM, firmado el 2026-11-29; cerrada en producción en su §10).
-  | 'REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS';
+  | 'REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS'
+  // Catálogo compartido (corrección de identidad del 2026-12-18): antes solo existía en clo-guards.ts y el detector exacto no la conocía.
+  | 'LEY_ESPECIAL_ADOPCIONES';
 
 /**
  * Cierre de los nombres de las leyes V5 en la `fuente` real: nada más que «de Honduras» opcional y luego «(Decreto…)», una coma o el final.
@@ -103,6 +105,9 @@ export const RE_FUENTE_POR_INSTRUMENTO: Record<InstrumentoNormalizado, RegExp> =
   // OLA 16: «Reglamento del Registro de Garantías Mobiliarias de Honduras (Acuerdo No. 2074-2010)». Anclado y cerrado: un comentario, la
   // Ley (que no empieza por «Reglamento») o un reglamento extranjero («… de Guatemala») no coinciden.
   REGLAMENTO_REGISTRO_GARANTIAS_MOBILIARIAS: fuenteV5(String.raw`reglamento\s+del?\s+registro\s+de\s+garant[ií]as\s+mobiliarias`),
+  // OLA 11: «Ley Especial de Adopciones de Honduras (Decreto No. 102-2018)». Anclado y cerrado como las demás leyes V5 (el «Reglamento…» o un
+  // comentario no empiezan por «Ley Especial de Adopciones»; «…de Guatemala» no cierra).
+  LEY_ESPECIAL_ADOPCIONES: fuenteV5(String.raw`ley\s+especial\s+de\s+adopciones`),
 };
 
 /**
