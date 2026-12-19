@@ -17,8 +17,10 @@
 3. **Etiqueta** en los `Record<InstrumentoNormalizado, string>` que existan (p. ej. la página de lecciones de Exequatur); `tsc` lo señala.
 4. **Alias** (`ALIAS_NORM_ID` en `lib/legal-retrieval/instrument-alias.ts`) **solo** si el id ya está almacenado en producción y no se puede renombrar; requiere orden escrita del CLO. El alias es siempre país-calificado, cerrado, y no concede PRIMARY por sí mismo: se contrasta con la `fuente` documental.
 5. **Jurisdicción**: el prefijo del `norm_id` debe coincidir con la jurisdicción de la fila y con la de la consulta, y pertenecer al conjunto v3.
-6. **Encabezado**: si el `contenido` V5 no lleva «Artículo N», evaluar su inclusión en `INSTRUMENTOS_SIN_ENCABEZADO_TEXTUAL` (decisión aparte; ver riesgos del PR de identidad).
-7. **Materia/rol**: confirmar que `materia` y `fuente_tipo` del lote pasan los guardias de `clo-guards.ts` (sin relajarlos).
+6. **Encabezado**: si el `contenido` V5 no lleva «Artículo N.», la ruta exacta no lo devuelve salvo que el instrumento esté en `INSTRUMENTOS_SIN_ENCABEZADO_TEXTUAL`. Esa lista es decisión expresa del CLO (hoy fuera: Notariado, Adopciones, Civil, CPP); no se amplía como parte de un registro de identidad.
+6 bis. **Rótulo de cita de Luna**: la etiqueta es la `fuente` real; R4 solo acepta menciones con número («Decreto No. 131») si figuran en la `fuente` de un fragmento elegible. Un nombre de instrumento que R4 no conozca (tabla `ALIAS_INSTRUMENTO` de `clo-guards.ts`) cierra la respuesta de Luna (fail-closed); registrar el alias de R4 es parte del PR de código del instrumento.
+7. **Forma del id**: `<ISO2>:<NOMBRE>` en mayúsculas, sin blancos. Minúsculas, espacios o prefijo inválido se rechazan (ID_MAL_FORMADO / PAIS_INCONSISTENTE); nunca se ignoran.
+8. **Materia/rol**: confirmar que `materia` y `fuente_tipo` del lote pasan los guardias de `clo-guards.ts` (sin relajarlos).
 
 ## 3. Pruebas obligatorias
 - Añadir el lote a `tests/fixtures/identidad-filas-produccion.json` (filas reales archivadas en `docs/corpus/produccion-ejecutada/…`).

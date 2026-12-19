@@ -26,7 +26,7 @@ import type { InstrumentoNormalizado } from './instrument-identity';
 
 /**
  * Alias de ids almacenados → instrumento canónico del catálogo. Clave: `<ISO2>:<id almacenado>`. Cada entrada corresponde a un lote ya cargado
- * en producción (ver tests/fixtures/identidad-lotes-produccion.ts). Para añadir un alias hace falta la orden del CLO y su prueba de regresión.
+ * en producción (ver tests/fixtures/identidad-filas-produccion.json). Para añadir un alias hace falta la orden del CLO y su prueba de regresión.
  */
 export const ALIAS_NORM_ID: Readonly<Record<string, InstrumentoNormalizado>> = Object.freeze({
   // OLA3_CON_2021_01 (381 filas): «Constitución de la República de Honduras (Decreto No. 131 de 1982)».
@@ -64,8 +64,12 @@ export interface ContextoIdentidad {
 
 const RE_FORMATO = /^([A-Z]{2}):([A-Z][A-Z0-9_]*)$/;
 
-/** ¿El valor «parece» un identificador país-calificado (empieza por dos mayúsculas y `:`)? Los ids legados sin prefijo ISO no cuentan. */
-export const pareceIdPaisCalificado = (v: unknown): v is string => typeof v === 'string' && /^[A-Z]{2}:/.test(v);
+/**
+ * ¿El valor «parece» un identificador país-calificado? Sí si empieza (tras blancos) por 2–3 letras de CUALQUIER caja seguidas de `:`
+ * («HN:», «hn:», « HN:», «HND:», «XX:»). Así un id con minúsculas, espacio inicial o prefijo inválido NO se descarta en silencio como «id legado»:
+ * llega al diagnóstico y se rechaza como ID_MAL_FORMADO o PAIS_INCONSISTENTE (PR216-H03). Los ids legados sin prefijo (`CODIGO_CIVIL`) no cuentan.
+ */
+export const pareceIdPaisCalificado = (v: unknown): v is string => typeof v === 'string' && /^\s*[A-Za-z]{2,3}\s*:/.test(v);
 
 /** Instrumento canónico de un nombre almacenado: el propio nombre si es del catálogo, o su alias registrado para ese país. Null si ninguno. */
 export function instrumentoCanonicoDeNombre(pais: string, nombre: string): InstrumentoNormalizado | null {

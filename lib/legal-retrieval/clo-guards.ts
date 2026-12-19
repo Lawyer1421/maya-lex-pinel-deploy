@@ -840,7 +840,19 @@ function instrumentosConocidosMencionados(texto: string): InstrumentId[] {
 }
 const SIGLA_SIN_NUMERO = /(?<![\p{L}\d])(?:[Ll]a|[Ee]l|[Dd]el|[Ll]os|[Ll]as|[Aa]l)\s+([A-ZÁÉÍÓÚÑ]{2,8})(?![\p{L}\d])/gu;
 const SIGLAS_INOCUAS = new Set(['IA', 'AI', 'USD', 'PDF', 'ONU', 'OEA', 'OIT', 'IVA', 'ISR', 'ISV', 'DNI', 'RTN', 'SMS', 'URL', 'API', 'OK', 'UNAH', 'CSJ', 'MP', 'FAQ', 'GPT', 'TSE', 'SAR', 'BCH', 'IHSS']);
-function instrumentosGenericosNoReconocidos(texto: string): string[] {
+/**
+ * Respaldo DOCUMENTAL de una mención genérica (PR216-H02). La etiqueta de cada cita de Luna es la `fuente` real del fragmento
+ * («Constitución de la República de Honduras (Decreto No. 131 de 1982)»), de modo que el decreto impreso en ella forma parte del texto final.
+ * Una mención «Decreto No. 131» solo se acepta si figura, como unidad completa, en la `fuente` (o `documento_origen`) de un fragmento ELEGIBLE
+ * de la propia evidencia. No es una excepción por número: un decreto que ningún fragmento elegible nombra sigue siendo INSTRUMENTO_DESCONOCIDO.
+ */
+const MENCION_DE_INSTRUMENTO = /^(?:leyes|ley|decretos?|reglamentos?|acuerdos?|resoluci\w*|convenci\w*|tratados?|pactos?|estatutos?|codigos?)\b/;
+function respaldadaPorFuente(mencion: string, fuentesNorm: readonly string[]): boolean {
+  if (!MENCION_DE_INSTRUMENTO.test(mencion) || !/\d/.test(mencion)) return false;
+  const re = new RegExp(`(?<![\\p{L}\\d-])${mencion.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d-])`, 'u');
+  return fuentesNorm.some((f) => re.test(f));
+}
+function instrumentosGenericosNoReconocidos(texto: string, fuentesRespaldo: readonly string[] = []): string[] {
   const out: string[] = [];
   const contieneAlias = (frag: string) => TODOS_INSTRUMENTOS.some((id) => ALIAS_INSTRUMENTO[id].some((al) => al.length > 3 && frag.includes(al)));
   for (const m of texto.matchAll(INSTRUMENTO_GENERICO)) {
@@ -862,7 +874,8 @@ function instrumentosGenericosNoReconocidos(texto: string): string[] {
     out.push(`sigla ${s.toLowerCase()}`);
   }
   for (const m of norm(texto).matchAll(ARTICULO_EN_PALABRAS)) out.push(m[0]);
-  return [...new Set(out)];
+  const fuentesNorm = fuentesRespaldo.map(norm).filter((f) => f.length > 0);
+  return [...new Set(out)].filter((m) => !respaldadaPorFuente(m, fuentesNorm));
 }
 
 /** ¿El texto se refiere a una norma concreta? (nombra un artículo, una unidad de artículo, un instrumento —por nombre, sigla o en minúscula— o afirma contenido normativo). */
@@ -888,11 +901,12 @@ function bloquesDe(texto: string): string[] {
  */
 export function mencionesNoValidadas(texto: string, fragmentos: readonly FragmentoRAG[], ctx: ContextoClasificacion = {}): string[] {
   const elegibles = fragmentos.filter((f) => fragmentoCumpleR3(f, [], ctx));
+  const fuentesElegibles = elegibles.flatMap((f) => [f.fuente, f.documento_origen].filter((v): v is string => typeof v === 'string'));
   const problemas: string[] = [];
   for (const bloque of bloquesDe(texto)) {
     const insts = instrumentosConocidosMencionados(bloque);
     const arts = articulosMencionados(bloque);
-    if (instrumentosGenericosNoReconocidos(bloque).length > 0) problemas.push('INSTRUMENTO_DESCONOCIDO');
+    if (instrumentosGenericosNoReconocidos(bloque, fuentesElegibles).length > 0) problemas.push('INSTRUMENTO_DESCONOCIDO');
     for (const id of insts) if (!elegibles.some((f) => instrumentIdDeFragmento(f) === id)) problemas.push(`INSTRUMENTO_SIN_FRAGMENTO:${id}`);
     const respaldados: typeof elegibles = [];
     for (const a of arts) {
